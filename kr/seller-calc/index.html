@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="스마트스토어·쿠팡 윙·자사몰 판매자를 위한 무료 셀러 마진 계산기. 판매가·원가·배송비·광고비와 판매수수료·결제수수료를 넣으면 1건당 마진과 손익분기 ROAS를 바로 계산합니다. 회원가입·설치 없이 폰에서도 쓰고, 입력값은 이 기기에만 저장됩니다.">
+<meta name="keywords" content="셀러 마진 계산기, 셀러 계산기, 손익분기 ROAS, ROAS 계산기, 스마트스토어 수수료, 스마트스토어 마진 계산, 쿠팡 윙 수수료, 쿠팡 마진 계산, 자사몰 결제수수료, 광고비 계산, 상품 마진 계산, 온라인 셀러, 쇼핑몰 마진, 무료 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='26' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3E%EC%85%80%3C/text%3E%3C/svg%3E">
+<title>무료 셀러 마진 계산기 — 스마트스토어·쿠팡 수수료·손익분기 ROAS</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 셀러 마진 계산기 — 1건당 마진·손익분기 ROAS">
+<meta property="og:description" content="스마트스토어·쿠팡 윙·자사몰 수수료를 넣고 판매가·원가·배송비·광고비만 입력하면 1건당 마진과 손익분기 ROAS가 바로 나옵니다. 무료.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/seller-calc/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/seller-calc/">
+<link rel="alternate" hreflang="ko" href="https://worksheetlabco.github.io/kr/seller-calc/">
+<link rel="alternate" hreflang="en" href="https://worksheetlabco.github.io/en/margin-calc/">
+<link rel="alternate" hreflang="x-default" href="https://worksheetlabco.github.io/en/margin-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 셀러 마진 계산기 — 1건당 마진·손익분기 ROAS">
+<meta name="twitter:description" content="스마트스토어·쿠팡 윙·자사몰 판매수수료와 원가·배송비·광고비로 1건당 마진과 손익분기 ROAS를 바로 계산합니다. 무료.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "무료 셀러 마진·ROAS 계산기",
+  "url": "https://worksheetlabco.github.io/kr/seller-calc/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "스마트스토어·쿠팡 윙·자사몰 판매자의 판매가·원가·배송비·광고비와 판매수수료·결제수수료로 1건당 마진과 손익분기 ROAS를 계산하는 무료 웹 계산기. 입력값은 기기에만 저장됩니다.",
+  "featureList": [
+    "스마트스토어·쿠팡 윙·자사몰 수수료 프리셋과 직접 입력",
+    "판매가·원가·배송비·광고비 기반 1건당 순이익과 마진율",
+    "손익분기 ROAS와 건당 최대 광고비 계산",
+    "판매가 부가세 포함 여부에 따른 공급가 환산",
+    "현재 ROAS와 손익분기 ROAS 비교"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" }
+}
+</script>
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --input:#fffdf7;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --input:#1b2823;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d; --input:#1b2823;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --stamp:#b75a41;
+    --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+  }
+  .topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:12.5px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  .brand h1{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .langBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:700;text-decoration:none;padding:7px 10px;border-radius:999px;
+    line-height:1;white-space:nowrap;
+  }
+  .themeBtn{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+  .livebar{background:var(--accent);color:#f3fbf6}
+  html[data-theme="dark"] .livebar{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .livebar{color:#08130f}}
+  .livebar-in{max-width:1080px;margin:0 auto;padding:7px 14px 8px;display:flex;align-items:baseline;gap:10px;min-width:0}
+  .liveLabel{font-size:10.5px;font-weight:600;letter-spacing:.06em;opacity:.72;white-space:nowrap}
+  .liveValue{margin-left:auto;font-size:15.5px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+  .calc{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:880px){.calc{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start}}
+  .stack{display:grid;gap:12px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 15px 17px;box-shadow:var(--shadow);
+  }
+  .card h2{margin:0 0 3px;font-size:15px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .card h2 .badge{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;
+  }
+  .lead{margin:0 0 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  h3.sec{margin:16px 0 9px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ink-2);text-transform:uppercase}
+
+  /* ---------- fields ---------- */
+  .field{display:grid;gap:6px;margin-bottom:11px}
+  .field > label{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .field .hint{font-weight:500;color:var(--ink-3);font-size:11px}
+  .inputwrap{position:relative;display:flex;align-items:center}
+  input[type="text"]{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--input);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+  input[data-num]{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;padding-right:34px;letter-spacing:-.01em}
+  .inputwrap .unit{position:absolute;right:11px;font-size:11.5px;color:var(--ink-3);pointer-events:none;font-weight:600}
+  .grid2{display:grid;gap:11px;grid-template-columns:1fr}
+  @media (min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+  .check{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink);margin:2px 0 6px;cursor:pointer;line-height:1.45}
+  .check input{width:19px;height:19px;accent-color:var(--accent);margin:0;flex:0 0 auto}
+  .tip{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+  .tip.gap{margin-bottom:12px}
+
+  /* segmented */
+  .seg{display:flex;gap:3px;background:var(--accent-soft);border-radius:11px;padding:3px;margin-bottom:10px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 auto;border:0;background:transparent;color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:600;padding:9px 6px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]{background:#254034;color:#eaf6ee}
+
+  .actions{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    padding:9px 13px;border-radius:9px;
+  }
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- receipt ---------- */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 16px 22px;margin-bottom:12px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 40px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rhead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:11px}
+  .rlabel{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink);text-transform:uppercase}
+  .rdate{font-family:var(--font-mono);font-size:10px;color:var(--paper-ink-2);letter-spacing:.04em}
+  .stamp{
+    position:absolute;right:13px;top:-11px;transform:rotate(-7deg);
+    border:2px solid var(--stamp);color:var(--stamp);border-radius:7px;padding:5px 8px 4px;
+    font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;
+    box-shadow:inset 0 0 0 1px rgba(163,74,52,.35),inset 0 0 0 3px rgba(253,251,243,.85);
+    background:rgba(253,251,243,.72);opacity:.9;white-space:nowrap;
+  }
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12.5px;
+  }
+  .row:last-child{border-bottom:0}
+  .row > span:first-child{color:var(--paper-ink-2);min-width:0}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:5px;padding-top:10px;font-size:13px}
+  .row.total > span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:18px;font-weight:700;color:var(--paper-ink);letter-spacing:-.02em}
+  .row.total.minus .v{color:var(--stamp)}
+  .row.sub{font-size:11.5px;padding:5px 0;border-bottom:0}
+  .row.sub .v{color:var(--paper-ink-2)}
+  .rdiv{height:1px;background:repeating-linear-gradient(90deg,rgba(27,42,35,.32) 0 5px,transparent 5px 10px);margin:12px 0 9px}
+  .rfoot{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+  .rfoot b{color:var(--paper-ink);font-weight:700}
+
+  /* ---------- basis ---------- */
+  details.basis{
+    margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0 14px;overflow:hidden;
+  }
+  details.basis > summary{
+    cursor:pointer;list-style:none;padding:13px 0;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  details.basis > summary::-webkit-details-marker{display:none}
+  details.basis > summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px}
+  details.basis[open] > summary::after{content:"−"}
+  details.basis > summary span{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:999px;padding:2px 7px;letter-spacing:.03em;
+  }
+  .basisBody{padding:0 0 14px}
+  .basisBody table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0 10px}
+  .basisBody th,.basisBody td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+  .basisBody th{color:var(--ink-2);font-weight:600;font-size:11px}
+  .basisBody th:first-child{width:42%}
+  .basisBody td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:normal;text-align:right;overflow-wrap:anywhere}
+  .basisBody p{margin:8px 0;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+  .basisBody ul{margin:6px 0 10px;padding-left:16px;font-size:11.5px;color:var(--ink-2);line-height:1.65}
+  .basisBody li{margin-bottom:3px}
+  .note{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:10px 0 0}
+
+  /* ---------- pro comparison ---------- */
+  section.pro{margin-top:22px}
+  .pro-card{
+    display:grid;gap:12px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);
+  }
+  .pro-head{display:grid;gap:6px}
+  .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;white-space:nowrap;
+  }
+  .pro-head h2{margin:0;font-size:16px;line-height:1.4;letter-spacing:-.01em}
+  .pro-head p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.65}
+  .pro-head p b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+  table.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink)}
+  .cmp th,.cmp td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);vertical-align:top;line-height:1.55}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05);white-space:nowrap}
+  .cmp thead th.procol{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);white-space:normal}
+  .cmp td:first-child,.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:27%}
+  .cmp td.procol{background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:600}
+  .cmp .yes{color:var(--accent);font-weight:700}
+  .cmp .no{color:var(--paper-ink-2);opacity:.7}
+  .cmp-note{font-size:10px;color:var(--paper-ink-2);line-height:1.5}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.55;color:var(--ink-3);margin:0}
+  .cta-note a{color:var(--ink-2)}
+
+  /* ---------- lineup ---------- */
+  .lineup{margin-top:22px}
+  .lineup-head{display:grid;gap:6px;margin-bottom:10px}
+  .lineup-head h2{margin:0;font-size:15px;letter-spacing:-.01em}
+  .lineup-grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:600px){.lineup-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:980px){.lineup-grid{grid-template-columns:repeat(3,1fr)}}
+  a.prod{
+    display:grid;gap:5px;align-content:start;min-width:0;padding:13px 13px 12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+  }
+  a.prod:hover,a.prod:focus-visible{border-color:var(--accent);outline:none}
+  .prod-tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .prod strong{font-size:12.5px;line-height:1.4;word-break:keep-all}
+  .prod-desc{font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .prod-go{margin-top:2px;font-size:11px;font-weight:700;color:var(--accent)}
+
+  /* ---------- about ---------- */
+  .about{margin-top:22px}
+  .about h2{font-size:14px;margin:0 0 8px;letter-spacing:-.01em}
+  .about dl{margin:0;display:grid;gap:8px;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+  .about dt{font-weight:700;color:var(--ink)}
+  .about dd{margin:0 0 2px}
+  .about .more{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7}
+  .about .more a{color:var(--ink-2)}
+  .pagefoot{max-width:1080px;margin:14px auto 0;font-size:10.5px;color:var(--ink-3);line-height:1.7}
+  .pagefoot b{color:var(--ink-2)}
+
+  @media print{.topbar,.actions,.pro,.lineup,.about,details.basis{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">셀러</div>
+      <div>
+        <h1>무료 셀러 마진 계산기</h1>
+        <p>마진 · 손익분기 ROAS · 스마트스토어 · 쿠팡 윙 · 자사몰</p>
+      </div>
+    </div>
+    <a class="langBtn" href="/en/margin-calc/" hreflang="en" lang="en">EN</a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+  <div class="livebar">
+    <div class="livebar-in">
+      <span class="liveLabel">건당 순이익</span>
+      <span class="liveValue num" id="liveValue">—</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="calc">
+    <section class="card" aria-labelledby="calcTitle">
+      <h2 id="calcTitle">셀러 마진 계산 <span class="badge">무료 · 1건 기준</span></h2>
+      <p class="lead">판매 채널을 고르고 판매가·원가·배송비·광고비를 넣으면 1건당 남는 돈과 손익분기 ROAS를 바로 보여 줍니다.</p>
+
+      <h3 class="sec">01 · 판매 채널</h3>
+      <div class="seg" role="group" aria-label="판매 채널 선택">
+        <button type="button" data-channel="smartstore" aria-pressed="true">스마트스토어</button>
+        <button type="button" data-channel="coupang" aria-pressed="false">쿠팡 윙</button>
+        <button type="button" data-channel="own" aria-pressed="false">자사몰 (PG)</button>
+        <button type="button" data-channel="custom" aria-pressed="false">직접 입력</button>
+      </div>
+      <p class="tip gap" id="channelNote">2025-06 개편 판매수수료 2.73%(검색·앱 유입) + 네이버페이 결제수수료 3.3% 기준입니다.</p>
+
+      <h3 class="sec">02 · 판매가와 비용 (1건 기준)</h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="inPrice">판매가</label>
+          <div class="inputwrap">
+            <input id="inPrice" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="29,900">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inCost">상품 원가</label>
+          <div class="inputwrap">
+            <input id="inCost" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="11,800">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inShip">배송비·포장비 <span class="hint">(내가 부담)</span></label>
+          <div class="inputwrap">
+            <input id="inShip" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="3,600">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inAd">건당 광고비</label>
+          <div class="inputwrap">
+            <input id="inAd" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="7,475">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+      <p class="tip">예시 값은 무선 미니 가습기(29,900원·스마트스토어·ROAS 400%) 기준입니다. 광고비는 ‘판매가 ÷ 목표 ROAS’로 계산할 수 있어요.</p>
+
+      <h3 class="sec">03 · 수수료율</h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="inFee">판매수수료</label>
+          <div class="inputwrap">
+            <input id="inFee" data-num data-dec="2" data-keep type="text" inputmode="decimal" autocomplete="off" value="2.73">
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inPay">결제수수료</label>
+          <div class="inputwrap">
+            <input id="inPay" data-num data-dec="2" data-keep type="text" inputmode="decimal" autocomplete="off" value="3.3">
+            <span class="unit">%</span>
+          </div>
+        </div>
+      </div>
+      <label class="check" for="inVat"><input type="checkbox" id="inVat" data-keep> 판매가·수수료에 부가세 10% 포함 (과세 사업자)</label>
+      <p class="tip">체크하면 판매가와 수수료를 ÷1.1한 공급가 기준으로 계산합니다. 상품 원가·배송비·광고비는 부가세 별도 금액으로 봅니다.</p>
+
+      <div class="actions"><button class="btn" type="button" id="resetBtn">입력값 초기화</button></div>
+    </section>
+
+    <div class="stack">
+      <section class="receipt" aria-label="계산 결과">
+        <div class="rhead"><span class="rlabel">셀러 마진 계산서</span><span class="rdate">1건 기준 · 2026.12</span></div>
+        <div class="stamp">무료 계산기</div>
+        <div class="row"><span>판매가</span><span class="v" id="outPrice">—</span></div>
+        <div class="row sub" id="outRevRow"><span>매출 (부가세 제외 공급가)</span><span class="v" id="outRev">—</span></div>
+        <div class="row"><span>판매수수료 (<span id="outFeeLabel">2.73%</span>)</span><span class="v" id="outFee">—</span></div>
+        <div class="row"><span>결제수수료 (<span id="outPayLabel">3.3%</span>)</span><span class="v" id="outPay">—</span></div>
+        <div class="row"><span>상품 원가</span><span class="v" id="outCost">—</span></div>
+        <div class="row"><span>배송비·포장비</span><span class="v" id="outShip">—</span></div>
+        <div class="row"><span>광고비</span><span class="v" id="outAd">—</span></div>
+        <div class="row total" id="netRow"><span>건당 순이익</span><span class="v" id="outNet">—</span></div>
+        <div class="rdiv"></div>
+        <div class="row"><span>마진율 (매출 대비)</span><span class="v" id="outMargin">—</span></div>
+        <div class="row"><span>손익분기 ROAS</span><span class="v" id="outBeRoas">—</span></div>
+        <div class="row"><span>손익분기 광고비 (건당 상한)</span><span class="v" id="outBeAd">—</span></div>
+        <div class="row sub"><span>현재 ROAS</span><span class="v" id="outRoas">—</span></div>
+        <p class="rfoot" id="outFoot">금액을 입력하면 계산됩니다.</p>
+      </section>
+
+      <details class="basis">
+        <summary>계산 기준·수수료 요율 <span>2026.12</span></summary>
+        <div class="basisBody">
+          <table>
+            <tr><th>스마트스토어</th><td class="n">판매 2.73% + 네이버페이 결제 3.3%</td></tr>
+            <tr><th>쿠팡 윙</th><td class="n">카테고리 4~10.8% (예시 7.8%)</td></tr>
+            <tr><th>자사몰 (국내 PG)</th><td class="n">결제 3.2% (계약별 상이)</td></tr>
+            <tr><th>부가세</th><td class="n">10% (과세 사업자)</td></tr>
+            <tr><th>건당 순이익</th><td class="n">매출 − 수수료 − 원가 − 배송·포장 − 광고비</td></tr>
+            <tr><th>마진율</th><td class="n">순이익 ÷ 매출 × 100</td></tr>
+            <tr><th>손익분기 ROAS</th><td class="n">매출 ÷ (매출 − 수수료 − 원가 − 배송·포장) × 100</td></tr>
+            <tr><th>손익분기 광고비</th><td class="n">매출 − 수수료 − 원가 − 배송·포장</td></tr>
+          </table>
+          <ul>
+            <li>수수료율은 2026년 12월 공개 자료를 바탕으로 한 <b>참고값</b>입니다. 카테고리·프로모션·계약에 따라 다르므로 정확한 요율은 판매자센터 정산 내역에서 확인해 직접 입력해 주세요.</li>
+            <li>‘판매가·수수료에 부가세 10% 포함’을 체크하면 판매가와 수수료를 ÷1.1한 공급가 기준으로 계산합니다. 원가·배송비·광고비는 매입세액 공제 전(부가세 별도) 금액으로 봅니다.</li>
+            <li>반품·교환 배송비, 쿠팡 로켓그로스 이용료, 월 구독·서비스 이용료는 들어 있지 않습니다. 필요하면 원가나 배송비에 더해 계산하세요.</li>
+            <li>손익분기 ROAS가 250%라면 광고비 1만 원으로 매출 2만 5천 원은 나와야 본전이라는 뜻입니다.</li>
+          </ul>
+          <p class="note">참고용 계산기입니다. 세금 신고·가격 결정 전에는 실제 정산 자료로 확인하세요. 입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ 셀러 스튜디오 Pro 비교표 + CTA ============ -->
+  <section class="pro" aria-labelledby="proTitle">
+    <div class="pro-card">
+      <div class="pro-head">
+        <span class="cta-kicker">무료 계산기 → 유료 앱</span>
+        <h2 id="proTitle">1건 마진은 여기서. 채널 비교·옵션별 가격표·상세 카피·PDF는 셀러 스튜디오 Pro에서</h2>
+        <p>이 무료 계산기는 <b>단일 상품의 1건 마진과 손익분기 ROAS</b>만 계산합니다. 옵션이 여러 개이고, 채널마다 수수료가 다르고, 상세페이지 문구와 가격표·리포트까지 한 번에 만들고 싶다면 <b>셀러 스튜디오 Pro(14,900원)</b>를 확인하세요. 설치·로그인·구독 없는 오프라인 단일 HTML 앱입니다.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">기능</th><th scope="col">무료 셀러 마진 계산기</th><th scope="col" class="procol">셀러 스튜디오 Pro · 14,900원</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1건당 마진·손익분기 ROAS</td>
+              <td><span class="yes">제공</span> — 단일 상품, 판매수수료·결제수수료·원가·배송비·광고비</td>
+              <td class="procol">반품률·부가세·CPC/CPA 광고비까지 반영, 현재 판매가 ±5·10·20% 가격대 시뮬레이터</td>
+            </tr>
+            <tr>
+              <td>판매 채널</td>
+              <td><span class="yes">제공</span> — 스마트스토어 · 쿠팡 윙 · 자사몰 · 직접 입력</td>
+              <td class="procol">한국 4종 + 영문 5종 프리셋, 채널별 순이익 나란히 비교</td>
+            </tr>
+            <tr>
+              <td>옵션별 가격표</td>
+              <td><span class="no">—</span></td>
+              <td class="procol">색상×사이즈 조합 자동 생성 · 목표 마진 자동가 · 끝수 처리(100·500·1,000·x,900) · CSV 내보내기</td>
+            </tr>
+            <tr>
+              <td>상세 카피 빌더</td>
+              <td><span class="no">—</span></td>
+              <td class="procol">후기 훅·스펙·FAQ·배송 안내를 HTML/Markdown 원클릭 복사, 카피 톤 3종</td>
+            </tr>
+            <tr>
+              <td>PDF 리포트</td>
+              <td><span class="no">—</span></td>
+              <td class="procol">마진 요약·가격 시뮬레이터·옵션 가격표·상세 카피를 A4 리포트로 인쇄·PDF 저장</td>
+            </tr>
+            <tr>
+              <td>다중 상품 저장</td>
+              <td><span class="no">—</span> 브라우저에 현재 입력값 1건만 저장</td>
+              <td class="procol">여러 상품 저장·복제·전환, JSON 백업/복원, 전체 상품 CSV</td>
+            </tr>
+            <tr>
+              <td>가격</td>
+              <td>무료</td>
+              <td class="procol">14,900원 일회 결제 · 설치 없는 단일 HTML 파일 · 오프라인 동작</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">셀러 스튜디오 Pro 화면과 기능은 실제 앱 기준이며, 수수료 프리셋 요율은 참고값으로 앱 안에서 수정할 수 있습니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/ias-a" target="_blank" rel="noopener">셀러 스튜디오 Pro 14,900원 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">실무서식랩 스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">설치·로그인·구독 없음 · 입력 내용은 내 PC 브라우저에만 저장 · 결제는 래피드 스토어에서 이루어집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 다른 무료 계산기 ============ -->
+  <section class="lineup" aria-label="다른 무료 계산기와 도구">
+    <div class="lineup-head">
+      <span class="cta-kicker">실무서식랩 무료 도구</span>
+      <h2>다른 무료 계산기와 도구</h2>
+    </div>
+    <div class="lineup-grid">
+      <a class="prod" href="/kr/">
+        <span class="prod-tag">무료 · 계산기 6종</span>
+        <strong>1인사업자 실무 계산기</strong>
+        <span class="prod-desc">부가세·프리랜서 원천징수(3.3%·2.2%)·최소 견적가 역산·정산 실수령·4대보험·목표 매출을 한 화면에서.</span>
+        <span class="prod-go">무료로 계산하기 →</span>
+      </a>
+      <a class="prod" href="/en/">
+        <span class="prod-tag">Free · 4 calculators</span>
+        <strong>Freelance Money Calculators (EN)</strong>
+        <span class="prod-desc">Quarterly tax reserve, hourly rate &amp; margin, cash runway and net income per invoice — free, no sign-up.</span>
+        <span class="prod-go">Open calculators →</span>
+      </a>
+      <a class="prod" href="https://www.latpeed.com/products/ias-a" target="_blank" rel="noopener">
+        <span class="prod-tag">앱 · 14,900원</span>
+        <strong>셀러 스튜디오 Pro</strong>
+        <span class="prod-desc">채널별 마진 비교, 옵션별 가격표, 상세 카피 빌더, A4 PDF 리포트, 다중 상품 저장까지. 오프라인 단일 HTML 앱.</span>
+        <span class="prod-go">자세히 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 검색 유입용 정적 설명 ============ -->
+  <section class="about" aria-label="무료 셀러 마진 계산기 안내">
+    <h2>무료 셀러 마진·ROAS 계산기 — 무엇을 계산하나요</h2>
+    <dl>
+      <dt>건당 순이익</dt>
+      <dd>판매가에서 판매수수료·결제수수료·상품 원가·배송·포장비·광고비를 뺀 1건당 남는 돈입니다. 반품·교환 배송비는 들어 있지 않습니다.</dd>
+      <dt>마진율</dt>
+      <dd>매출 대비 건당 순이익의 비율입니다. 마진율 = 순이익 ÷ 매출 × 100. 판매가 기준이므로 원가에 30%를 붙였을 때 생기는 23% 착시가 없습니다.</dd>
+      <dt>손익분기 ROAS</dt>
+      <dd>광고비를 쓰기 전 남는 돈(매출 − 수수료 − 원가 − 배송비)을 기준으로 본전이 되는 최소 ROAS입니다. 손익분기 ROAS = 매출 ÷ 광고 제외 남는 돈. 250%라면 광고비 1만 원으로 매출 2만 5천 원은 나와야 본전입니다.</dd>
+      <dt>채널별 기본 수수료</dt>
+      <dd>스마트스토어(판매 2.73% + 네이버페이 3.3%), 쿠팡 윙(카테고리별 4~10.8%, 예시 7.8%), 자사몰 PG(예시 3.2%)를 기본값으로 넣었습니다. 직접 입력으로 실제 요율을 넣을 수 있습니다.</dd>
+    </dl>
+    <p class="more">입력한 값은 서버로 전송되지 않고 이 기기(브라우저)에만 저장됩니다. 부가세·원천징수·견적 계산은 <a href="/kr/">1인사업자 실무 계산기 6종</a>에서 무료로 쓸 수 있습니다.</p>
+  </section>
+
+  <p class="pagefoot">
+    <b>참고용 계산기입니다.</b> 2026년 12월 기준 공개 요율로 만들었고, 수수료율·정산 금액은 판매자센터에서 확인하세요.
+    입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.
+  </p>
+</main>
+
+<noscript><p style="padding:16px;font-size:13px">이 계산기는 자바스크립트가 필요합니다. 브라우저 설정에서 스크립트를 켜 주세요.</p></noscript>
+
+<script id="calc-core">
+/* 순수 계산 코어 — DOM과 분리되어 있어 테스트에서 그대로 불러 쓸 수 있습니다. */
+var SellerCalc = (function(){
+  "use strict";
+
+  /* 판매 채널 프리셋 — 2026년 12월 공개 요율 기반 참고값, 화면에서 수정 가능 */
+  var PRESETS = {
+    smartstore: { label:"스마트스토어", fee:2.73, pay:3.3,
+      note:"2025-06 개편 판매수수료 2.73%(검색·앱 유입) + 네이버페이 결제수수료 3.3% 기준입니다. 영세 사업자는 결제 1.77%대, 마케팅 링크 유입은 판매수수료 0.91%가 적용될 수 있어요." },
+    coupang: { label:"쿠팡 윙", fee:7.8, pay:0,
+      note:"판매수수료는 카테고리별 4~10.8%로, 여기서는 생활용품·가전 예시 7.8%를 넣었습니다. 로켓그로스 이용료는 배송비·포장비에 더해 계산하세요." },
+    own: { label:"자사몰 (PG)", fee:0, pay:3.2,
+      note:"PG 카드 결제수수료 예시 3.2%입니다. 계약 요율로 꼭 바꿔 주세요. 간편결제·ISP 수수료는 별도일 수 있습니다." },
+    custom: { label:"직접 입력", fee:0, pay:0,
+      note:"판매자센터 정산 내역의 실제 수수료율을 넣어 주세요. 판매수수료·결제수수료 칸을 고치면 자동으로 ‘직접 입력’이 됩니다." }
+  };
+
+  function num(v){
+    if (typeof v === "number") return isFinite(v) ? v : 0;
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+
+  /* 1건 기준 계산.
+     vat=true면 판매가·수수료를 ÷1.1 공급가로 환산하고, 원가·배송비·광고비는 입력값 그대로(부가세 별도) 씁니다. */
+  function calc(o){
+    o = o || {};
+    var price = num(o.price), cost = num(o.cost), ship = num(o.ship), ad = num(o.ad);
+    var feeRate = num(o.fee), payRate = num(o.pay);
+    var v = o.vat ? 1.1 : 1;
+    var rev = price / v;
+    var fee = price * feeRate / 100 / v;
+    var pay = price * payRate / 100 / v;
+    var cogs = cost + ship;
+    var contribution = rev - fee - pay - cogs;
+    var net = contribution - ad;
+    var margin = rev > 0 ? net / rev * 100 : null;
+    var beRoas = contribution > 0 ? rev / contribution * 100 : null;
+    var beAd = contribution > 0 ? contribution : null;
+    var currentRoas = ad > 0 ? rev / ad * 100 : null;
+    var verdict;
+    if (rev <= 0) verdict = "none";
+    else if (contribution <= 0) verdict = "negative";
+    else if (ad <= 0) verdict = "no-ad";
+    else verdict = net >= 0 ? "profit" : "loss";
+    return { price:price, v:v, rev:rev, feeRate:feeRate, payRate:payRate, fee:fee, pay:pay, fees:fee+pay,
+      cost:cost, ship:ship, ad:ad, cogs:cogs, contribution:contribution, net:net, margin:margin,
+      beRoas:beRoas, beAd:beAd, currentRoas:currentRoas, verdict:verdict };
+  }
+
+  return { PRESETS: PRESETS, num: num, calc: calc };
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var doc = document.documentElement;
+  var nf;
+  try { nf = new Intl.NumberFormat("ko-KR"); } catch(e){ nf = { format:function(n){ return String(n); } }; }
+  function el(id){ return document.getElementById(id); }
+  function won(v){
+    if(v == null || !isFinite(v)) return "—";
+    return nf.format(Math.round(v));
+  }
+  function rateStr(v){
+    if(v == null || !isFinite(v)) return "—";
+    return String(Math.round(v * 100) / 100) + "%";
+  }
+  function pctStr(v, d){
+    if(v == null || !isFinite(v)) return "—";
+    return v.toFixed(d == null ? 1 : d).replace(/\.0$/, "") + "%";
+  }
+  function roasStr(v){
+    if(v == null || !isFinite(v)) return "—";
+    if(v > 9999) return "10,000%+";
+    return nf.format(Math.round(v)) + "%";
+  }
+  function numVal(id){
+    var n = el(id);
+    return n ? SellerCalc.num(n.value) : 0;
+  }
+  function fmtDigits(input){
+    var dec = input.getAttribute("data-dec");
+    if(dec){
+      var rawD = input.value.replace(/[^0-9.]/g, "");
+      var parts = rawD.split(".");
+      var whole = parts[0].replace(/^0+(?=\d)/, "");
+      var out = whole;
+      if(parts.length > 1){ out += "." + parts.slice(1).join("").slice(0, parseInt(dec, 10) || 1); }
+      input.value = out;
+      return;
+    }
+    var raw = input.value.replace(/[^0-9]/g, "");
+    if(raw === ""){ input.value = ""; return; }
+    input.value = nf.format(Number(raw));
+  }
+
+  var store = {
+    get:function(k){ try { return window.localStorage.getItem("sc:" + k); } catch(e){ return null; } },
+    set:function(k,v){ try { window.localStorage.setItem("sc:" + k, v); } catch(e){} },
+    del:function(k){ try { window.localStorage.removeItem("sc:" + k); } catch(e){} }
+  };
+
+  /* ---------- channel ---------- */
+  var channel = "smartstore";
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-channel]"));
+  function setChannel(id, applyRates){
+    if(!SellerCalc.PRESETS[id]) id = "custom";
+    channel = id;
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-channel") === id ? "true" : "false"); });
+    var p = SellerCalc.PRESETS[id];
+    el("channelNote").textContent = p.note;
+    if(applyRates){
+      el("inFee").value = String(p.fee);
+      el("inPay").value = String(p.pay);
+    }
+  }
+  function syncChannelFromRates(){
+    var f = numVal("inFee"), p = numVal("inPay");
+    var match = "custom";
+    Object.keys(SellerCalc.PRESETS).forEach(function(k){
+      if(k === "custom") return;
+      var pr = SellerCalc.PRESETS[k];
+      if(Math.abs(pr.fee - f) < 1e-9 && Math.abs(pr.pay - p) < 1e-9) match = k;
+    });
+    if(match !== channel) setChannel(match, false);
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-channel");
+      setChannel(id, id !== "custom");
+      saveAll();
+      recalc();
+    });
+  });
+
+  /* ---------- calculation ---------- */
+  function recalc(){
+    var vatEl = el("inVat");
+    var r = SellerCalc.calc({
+      price: numVal("inPrice"), cost: numVal("inCost"), ship: numVal("inShip"), ad: numVal("inAd"),
+      fee: numVal("inFee"), pay: numVal("inPay"), vat: !!(vatEl && vatEl.checked)
+    });
+
+    el("outPrice").textContent = won(r.price) + "원";
+    el("outRevRow").style.display = r.v > 1 ? "" : "none";
+    el("outRev").textContent = won(r.rev) + "원";
+    el("outFeeLabel").textContent = rateStr(r.feeRate);
+    el("outPayLabel").textContent = rateStr(r.payRate);
+    el("outFee").textContent = won(r.fee) + "원";
+    el("outPay").textContent = won(r.pay) + "원";
+    el("outCost").textContent = won(numVal("inCost")) + "원";
+    el("outShip").textContent = won(numVal("inShip")) + "원";
+    el("outAd").textContent = won(numVal("inAd")) + "원";
+    el("outNet").textContent = won(r.net) + "원";
+    var netRow = el("netRow");
+    if(netRow){ if(r.net < 0) netRow.classList.add("minus"); else netRow.classList.remove("minus"); }
+    el("outMargin").textContent = pctStr(r.margin, 1);
+    el("outBeRoas").textContent = roasStr(r.beRoas);
+    el("outBeAd").textContent = r.beAd == null ? "—" : won(r.beAd) + "원";
+    el("outRoas").textContent = r.currentRoas == null ? (r.rev > 0 ? "광고 없음" : "—") : roasStr(r.currentRoas);
+    el("liveValue").textContent = r.price > 0 ? won(r.net) + "원" : "—";
+
+    var foot;
+    if(r.verdict === "none"){
+      foot = "판매가를 입력하면 1건당 남는 돈과 손익분기 ROAS를 계산합니다.";
+    } else if(r.verdict === "negative"){
+      foot = "수수료·원가·배송비를 빼면 남는 금액이 없습니다. 광고를 붙이면 쓸수록 손해이니 판매가를 올리거나 원가를 낮춰 보세요.";
+    } else if(r.verdict === "no-ad"){
+      foot = "광고비 0원 기준으로 건당 " + won(r.net) + "원이 남습니다. 광고비는 건당 " + won(r.beAd) + "원까지 써도 본전(손익분기 ROAS " + roasStr(r.beRoas) + ")입니다.";
+    } else if(r.verdict === "profit"){
+      foot = "광고비 " + won(r.ad) + "원은 손익분기 광고비 " + won(r.beAd) + "원 이하라 건당 " + won(r.net) + "원 흑자입니다. 현재 ROAS " + roasStr(r.currentRoas) + "가 손익분기 " + roasStr(r.beRoas) + "를 넘습니다.";
+    } else {
+      foot = "광고비 " + won(r.ad) + "원이 손익분기 광고비 " + won(r.beAd) + "원보다 커서 건당 " + won(Math.abs(r.net)) + "원 적자입니다. 광고비를 " + won(r.beAd) + "원 아래로 줄이거나 ROAS를 " + roasStr(r.beRoas) + " 이상으로 올려야 합니다.";
+    }
+    el("outFoot").textContent = foot;
+  }
+
+  /* ---------- persistence ---------- */
+  var keeps = Array.prototype.slice.call(document.querySelectorAll("[data-keep]"));
+  var defaults = {};
+  keeps.forEach(function(node){
+    defaults[node.id] = node.type === "checkbox" ? node.checked : node.value;
+  });
+
+  function saveAll(){
+    keeps.forEach(function(node){
+      if(node.type === "checkbox") store.set(node.id, node.checked ? "1" : "0");
+      else store.set(node.id, node.value);
+    });
+  }
+
+  function onField(ev){
+    var t = ev.target;
+    if(!t || !t.id) return;
+    if(t.matches && t.matches("input[data-num]") && t.type === "text") fmtDigits(t);
+    if(t.id.indexOf("in") === 0){
+      store.set(t.id, t.type === "checkbox" ? (t.checked ? "1" : "0") : t.value);
+    }
+    if(t.id === "inFee" || t.id === "inPay") syncChannelFromRates();
+    recalc();
+  }
+  document.addEventListener("input", onField, false);
+  document.addEventListener("change", onField, false);
+
+  /* restore saved inputs */
+  keeps.forEach(function(node){
+    var saved = store.get(node.id);
+    if(saved === null) return;
+    if(node.type === "checkbox"){ node.checked = (saved === "1"); }
+    else { node.value = saved; }
+  });
+
+  /* reset */
+  var resetBtn = el("resetBtn");
+  if(resetBtn){
+    resetBtn.addEventListener("click", function(){
+      keeps.forEach(function(node){
+        var d = defaults[node.id];
+        if(d === undefined) return;
+        if(node.type === "checkbox"){ node.checked = d; } else { node.value = d; }
+        store.del(node.id);
+      });
+      setChannel("smartstore", false);
+      recalc();
+    });
+  }
+
+  /* theme */
+  var themeBtn = el("themeBtn"), themeIcon = el("themeIcon"), themeLabel = el("themeLabel");
+  var modes = ["auto", "light", "dark"];
+  var cur = store.get("theme") || "auto";
+  function applyTheme(m){
+    if(m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    themeIcon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    themeLabel.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    store.set("theme", m);
+    cur = m;
+  }
+  applyTheme(cur);
+  if(themeBtn){
+    themeBtn.addEventListener("click", function(){
+      applyTheme(modes[(modes.indexOf(cur) + 1) % modes.length]);
+    });
+  }
+
+  /* init */
+  syncChannelFromRates();
+  el("channelNote").textContent = SellerCalc.PRESETS[channel].note;
+  recalc();
+})();
+</script>
+</body>
+</html>
