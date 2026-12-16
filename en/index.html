@@ -16,10 +16,11 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Four free calculators for freelancers: tax reserve, rate, runway, take-home">
 <meta property="og:description" content="Work out your quarterly tax set-aside, the hourly rate you actually need, how many months of cash you have, and what an invoice really pays. Free, no sign-up.">
-<!-- After you host the page, uncomment and fill in your address so link previews work:
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/og.png">
--->
+<meta property="og:url" content="https://worksheetlabco.github.io/en/">
+<link rel="canonical" href="https://worksheetlabco.github.io/en/">
+<link rel="alternate" hreflang="en" href="https://worksheetlabco.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://worksheetlabco.github.io/kr/">
+<link rel="alternate" hreflang="x-default" href="https://worksheetlabco.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Four free calculators for freelancers — tax reserve, rate, runway, take-home">
 <meta name="twitter:description" content="No sign-up. Runs in your browser. Built for people who invoice their own hours.">
@@ -28,6 +29,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Freelance Money Calculators",
+  "url": "https://worksheetlabco.github.io/en/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any (web browser)",
   "inLanguage": "en",
@@ -298,6 +300,28 @@
   .cta-note{font-size:10px;line-height:1.55;color:var(--ink-3)}
   .cta-note a{color:var(--ink-2)}
 
+  /* ---------- lineup (full WorkSheetLab product showcase) ---------- */
+  .lineup{max-width:1032px;margin:20px auto 0;padding:0 14px}
+  .lineup-head{display:grid;gap:6px;margin-bottom:10px}
+  .lineup-head h2{font-family:var(--font-serif);font-size:15px;margin:0}
+  .lineup-head .cta-kicker{justify-self:start}
+  .lineup-grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:560px){.lineup-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:920px){.lineup-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:1080px){.lineup-grid{grid-template-columns:repeat(5,1fr)}}
+  a.prod{
+    display:grid;gap:5px;align-content:start;min-width:0;
+    padding:13px 13px 12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+  }
+  a.prod:hover,a.prod:focus-visible{border-color:var(--accent);outline:none}
+  .prod-tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .prod strong{font-size:12.5px;line-height:1.4}
+  .prod-desc{font-size:11px;line-height:1.55;color:var(--ink-2)}
+  .prod-go{margin-top:2px;font-size:11px;font-weight:700;color:var(--accent)}
+  .lineup-foot{margin:10px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7}
+  .lineup-foot a{color:var(--ink-2)}
+
   /* ---------- about + footer ---------- */
   .about{max-width:1032px;margin:20px auto 0;padding:0 14px}
   .about h2{font-family:var(--font-serif);font-size:14px;margin:0 0 8px}
@@ -308,7 +332,7 @@
   .about .more a{color:var(--ink-2)}
   .pagefoot{max-width:1032px;margin:14px auto 0;padding:0 14px;font-size:10.5px;color:var(--ink-3);line-height:1.7}
   .pagefoot b{color:var(--ink-2)}
-  @media print{.topbar,.tabs,.themeBtn,.cta,.about{display:none}body{background:#fff}}
+  @media print{.topbar,.tabs,.themeBtn,.cta,.lineup,.about{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -501,6 +525,20 @@
         <a class="cta-btn ghost" href="https://worksheetlabco.gumroad.com/l/freelancer-small-business-excel-bundle" target="_blank" rel="noopener">Both templates — $24.99</a>
       </div>
       <p class="cta-note">Made by the person who built these calculators · instant download · no macros · all templates at <a href="https://worksheetlabco.gumroad.com" target="_blank" rel="noopener">worksheetlabco.gumroad.com</a></p>
+    </aside>
+
+    <!-- CTA (Quote Studio Pro cross-sell) -->
+    <aside class="cta" aria-label="Quote Studio Pro — offline quote and proposal app">
+      <div class="cta-top">
+        <span class="cta-kicker">Quote Studio Pro · $14</span>
+        <h3>Turn that rate into a quote clients can read and sign</h3>
+      </div>
+      <p><b>Quote Studio Pro</b> is an offline invoice &amp; proposal HTML app — one file, no install, no account, no subscription. Type the job and it builds an A4 page: line items with quantity and unit price, subtotal, discount and VAT (excluded / included / exempt) calculated for you, amount in words, payment terms and a signature line. Add your logo, brand colour and one of five themes, then print or save a clean PDF. Quote and proposal modes, multiple documents with status, item sets, a price helper (hours × rate + costs → minimum quote), 10 currencies, English or Korean documents, autosave and JSON backup.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://worksheetlabco.gumroad.com/l/quote-studio-pro" target="_blank" rel="noopener">Quote Studio Pro — $14 →</a>
+        <a class="cta-btn ghost" href="https://worksheetlabco.gumroad.com" target="_blank" rel="noopener">All products</a>
+      </div>
+      <p class="cta-note">Offline single-file HTML app · works with the internet off · data stays in your browser · instant download at <a href="https://worksheetlabco.gumroad.com" target="_blank" rel="noopener">worksheetlabco.gumroad.com</a></p>
     </aside>
   </section>
 
@@ -701,6 +739,46 @@
     <a class="cta-btn ghost" href="https://worksheetlabco.gumroad.com" target="_blank" rel="noopener">Browse all templates</a>
   </div>
   <p class="cta-note">Instant digital download · Excel, Google Sheets or LibreOffice · a real file you own, not a subscription</p>
+</section>
+
+<section class="lineup" aria-label="All WorkSheetLab products">
+  <div class="lineup-head">
+    <span class="cta-kicker">WorkSheetLab · full lineup</span>
+    <h2>Everything else in the store</h2>
+  </div>
+  <div class="lineup-grid">
+    <a class="prod" href="https://worksheetlabco.gumroad.com/l/freelancer-small-business-excel-bundle" target="_blank" rel="noopener">
+      <span class="prod-tag">Excel · $24.99</span>
+      <strong>Freelancer &amp; Small Business Excel Bundle</strong>
+      <span class="prod-desc">Bookkeeping &amp; tax tracker + cash flow &amp; invoice tracker. Formulas only, no macros, how-to sheet included.</span>
+      <span class="prod-go">View details →</span>
+    </a>
+    <a class="prod" href="https://worksheetlabco.gumroad.com/l/quote-studio-pro" target="_blank" rel="noopener">
+      <span class="prod-tag">App · $14</span>
+      <strong>Quote Studio Pro</strong>
+      <span class="prod-desc">Offline invoice &amp; proposal HTML app. Automatic tax and discounts, logo and themes, A4 PDF, quote &amp; proposal modes.</span>
+      <span class="prod-go">View details →</span>
+    </a>
+    <a class="prod" href="https://worksheetlabco.gumroad.com/l/ai-work-automation-playbook-40-prompts" target="_blank" rel="noopener">
+      <span class="prod-tag">PDF · $14.99</span>
+      <strong>AI Work Automation Playbook &amp; 40 Prompts</strong>
+      <span class="prod-desc">68-page playbook with 40 copy-and-paste prompts across 6 sections: client replies, quotes, tax, marketing, content, operations.</span>
+      <span class="prod-go">View details →</span>
+    </a>
+    <a class="prod" href="https://worksheetlabco.gumroad.com/l/ai-playbook-notion-workspace-bundle" target="_blank" rel="noopener">
+      <span class="prod-tag">Bundle · $21.99</span>
+      <strong>AI Playbook + Notion Workspace Starter Bundle</strong>
+      <span class="prod-desc">The 68-page playbook plus a Notion starter for projects, clients, income &amp; expenses and a content calendar.</span>
+      <span class="prod-go">View details →</span>
+    </a>
+    <a class="prod" href="https://worksheetlabco.gumroad.com/l/glassmorphism-backgrounds-pack-01" target="_blank" rel="noopener">
+      <span class="prod-tag">Design · $12.99</span>
+      <strong>Glassmorphism 3D Backgrounds Pack</strong>
+      <span class="prod-desc">16 high-res abstract 3D backgrounds (3072×2048 PNG) for covers, slides, hero banners and thumbnails.</span>
+      <span class="prod-go">View details →</span>
+    </a>
+  </div>
+  <p class="lineup-foot">Single template trackers and everything else at <a href="https://worksheetlabco.gumroad.com" target="_blank" rel="noopener">worksheetlabco.gumroad.com →</a></p>
 </section>
 
 <section class="about" aria-label="What each calculator does">
