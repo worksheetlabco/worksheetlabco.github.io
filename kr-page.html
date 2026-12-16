@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="부가세(10%)·프리랜서 원천징수(3.3%→2.2%)·최소 견적가·크몽 수수료 실수령·4대보험·퇴직금을 한 화면에서 계산하는 무료 계산기 6종. 설치·회원가입·광고 없이 폰에서 바로 계산하고, 입력값은 이 기기에만 저장됩니다.">
+<meta name="keywords" content="부가세 계산기, 부가세 계산, 원천징수 계산기, 3.3% 계산, 2.2% 계산, 프리랜서 세금 계산, 견적가 계산기, 마진 계산, 크몽 수수료 계산, 정산 실수령, 4대보험 계산기, 퇴직금 계산기, 목표매출 계산, 간편장부, 1인사업자, 소상공인, 무료 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='27' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<title>1인사업자 실무 계산기 — 부가세·원천징수·견적 6종</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1인사업자 실무 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1인사업자 실무 계산기 — 부가세·원천징수·견적·정산 6종 무료">
+<meta property="og:description" content="공급가액 100만원이면 부가세 10만원. 3.3% 실수령, 최소 견적가, 크몽 수수료, 4대보험·퇴직금까지 폰에서 바로 계산합니다. 회원가입·설치 없이 무료.">
+<!-- 호스팅 주소가 생기면 아래 두 줄의 주석을 풀고 og:url·og:image를 실제 주소로 채우세요 (미리보기 카드가 뜹니다).
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/og.png">
+-->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1인사업자 실무 계산기 — 부가세·원천징수·견적·정산 6종 무료">
+<meta name="twitter:description" content="부가세·3.3% 원천징수·최소 견적가·크몽 정산·4대보험·목표매출을 한 화면에서. 회원가입 없이 무료.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "1인사업자 실무 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "부가세, 프리랜서 원천징수(3.3%·2.2%), 최소 견적가 역산, 결제수수료 반영 실수령, 4대보험·퇴직금, 목표 매출 역산을 제공하는 무료 웹 계산기 6종. 입력값은 기기에만 저장됩니다.",
+  "featureList": [
+    "부가세 10% 공급가액·합계금액 양방향 계산 및 예상 납부세액",
+    "프리랜서 원천징수 3.3%·2.2% 실수령액과 역산",
+    "원가·마진 기반 최소 견적가와 손익분기점",
+    "플랫폼 수수료·원천징수·부가세 반영 통장 입금액",
+    "4대보험 근로자·사업주 부담과 퇴직금",
+    "목표 실수령에 필요한 계약금액과 작업 건수"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --input:#fffdf7;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --stamp:#a34a34;
+    --slate:#1b2a2e;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --input:#1b2823;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --stamp:#b75a41;
+      --slate:#0b1a16;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d; --input:#1b2823;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --stamp:#b75a41;
+    --slate:#0b1a16; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;
+    display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;
+    font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.04em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  .brand h1{margin:0;font-size:16.5px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;
+    padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    max-width:1080px;margin:0 auto;padding:9px 14px 10px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:600;line-height:1;
+    padding:10px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .tab .tno{font-family:var(--font-mono);font-size:10.5px;opacity:.55;margin-right:5px}
+  .tab[aria-selected="true"]{background:var(--slate);color:#f2f8f4;border-color:transparent}
+  html[data-theme="dark"] .tab[aria-selected="true"]{background:#dff3e7;color:#0c1b15}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- live result bar ---------- */
+  .livebar{background:var(--accent);color:#f3fbf6}
+  html[data-theme="dark"] .livebar{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .livebar{color:#08130f}}
+  .livebar-in{
+    max-width:1080px;margin:0 auto;padding:7px 14px;
+    display:flex;align-items:baseline;gap:10px;min-width:0;
+  }
+  .liveLabel{font-size:10.5px;font-weight:600;letter-spacing:.06em;opacity:.72;white-space:nowrap}
+  .liveValue{
+    margin-left:auto;font-size:15.5px;font-weight:700;letter-spacing:-.02em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:6px 14px calc(40px + env(safe-area-inset-bottom))}
+  .panel{display:none}
+  .panel.is-on{display:block;animation:rise .22s ease-out}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.panel.is-on{animation:none}}
+  .calc{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:880px){
+    html[data-wide] .calc{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start}
+  }
+  .stack{display:grid;gap:12px;min-width:0}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 15px 17px;box-shadow:var(--shadow);
+  }
+  .card h2{
+    margin:0 0 3px;font-size:15px;letter-spacing:-.01em;
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;
+  }
+  .lead{margin:0 0 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  h3.sec{
+    margin:16px 0 9px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ink-2);
+    text-transform:uppercase;
+  }
+  .rule{height:1px;background:var(--line);border:0;margin:16px 0 0}
+
+  /* ---------- fields ---------- */
+  .field{display:grid;gap:6px;margin-bottom:11px}
+  .field > label{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .field .hint{font-weight:500;color:var(--ink-3);font-size:11px}
+  .inputwrap{position:relative;display:flex;align-items:center}
+  input[type="text"],input[type="date"],select{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--input);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;min-height:44px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+    background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  input[type="text"]:focus,select:focus,input[type="date"]:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);
+  }
+  input[data-num]{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;padding-right:30px;letter-spacing:-.01em}
+  input[readonly]{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-2);background:var(--bg-2)}
+  .inputwrap .unit{
+    position:absolute;right:11px;font-size:11.5px;color:var(--ink-3);pointer-events:none;font-weight:600;
+  }
+  .grid2{display:grid;gap:11px;grid-template-columns:1fr}
+  @media (min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+  .check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);margin:2px 0 12px;cursor:pointer}
+  .check input{width:19px;height:19px;accent-color:var(--accent);margin:0}
+  .tip{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+
+  /* segmented */
+  .seg{display:flex;gap:3px;background:var(--accent-soft);border-radius:11px;padding:3px;margin-bottom:13px}
+  .seg button{
+    flex:1;border:0;background:transparent;color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:600;padding:9px 6px;border-radius:9px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]{background:#254034;color:#eaf6ee}
+
+  .actions{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    padding:9px 13px;border-radius:9px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#f2fbf5}
+  .btn.primary:hover{background:var(--accent-2)}
+
+  /* ---------- receipt ---------- */
+  .receipt{
+    position:relative;
+    background:var(--paper);
+    color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;
+    padding:15px 16px 22px;
+    margin-bottom:12px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 40px -26px rgba(10,20,15,.7);
+    min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rhead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:11px}
+  .rlabel{
+    font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    color:var(--paper-ink);text-transform:uppercase;
+  }
+  .rdate{font-family:var(--font-mono);font-size:10px;color:var(--paper-ink-2);letter-spacing:.04em}
+  .stamp{
+    position:absolute;right:13px;top:-11px;transform:rotate(-7deg);
+    border:2px solid var(--stamp);color:var(--stamp);
+    border-radius:7px;padding:5px 8px 4px;
+    font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;
+    box-shadow:inset 0 0 0 1px rgba(163,74,52,.35),inset 0 0 0 3px rgba(253,251,243,.85);
+    background:rgba(253,251,243,.72);
+    opacity:.9;white-space:nowrap;
+  }
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);
+    font-size:12.5px;
+  }
+  .row:last-child{border-bottom:0}
+  .row > span:first-child{color:var(--paper-ink-2);min-width:0}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{
+    border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:5px;padding-top:10px;
+    font-size:13px;
+  }
+  .row.total > span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:18px;font-weight:700;color:var(--paper-ink);letter-spacing:-.02em}
+  .row.total.minus .v{color:var(--stamp)}
+  .row.sub{font-size:11.5px;padding:5px 0;border-bottom:0}
+  .row.sub .v{color:var(--paper-ink-2)}
+  .rdiv{height:1px;background:repeating-linear-gradient(90deg,rgba(27,42,35,.32) 0 5px,transparent 5px 10px);margin:12px 0 9px}
+  .rfoot{
+    margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--paper-ink-2);
+    border-top:1px dashed rgba(27,42,35,.2);padding-top:9px;
+  }
+  .rfoot b{color:var(--paper-ink);font-weight:700}
+  .empty{color:var(--paper-ink-2);font-size:11.5px}
+
+  /* ---------- basis ---------- */
+  details.basis{
+    margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0 14px;overflow:hidden;
+  }
+  details.basis > summary{
+    cursor:pointer;list-style:none;padding:13px 0;
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  details.basis > summary::-webkit-details-marker{display:none}
+  details.basis > summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px}
+  details.basis[open] > summary::after{content:"−"}
+  details.basis > summary span{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:999px;padding:2px 7px;letter-spacing:.03em;
+  }
+  .basisBody{padding:0 0 14px}
+  .basisBody table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0 10px}
+  .basisBody th,.basisBody td{
+    text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;
+  }
+  .basisBody th{color:var(--ink-2);font-weight:600;font-size:11px}
+  .basisBody th:first-child{width:42%}
+  .basisBody td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:normal;text-align:right;overflow-wrap:anywhere}
+  .basisBody p{margin:8px 0;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+  .basisBody ul{margin:6px 0 10px;padding-left:16px;font-size:11.5px;color:var(--ink-2);line-height:1.65}
+  .basisBody li{margin-bottom:3px}
+  .note{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:10px 0 0}
+
+  .warnbox{
+    margin:10px 0 0;padding:9px 11px;border-radius:9px;
+    background:color-mix(in srgb,var(--warn) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--warn) 32%,transparent);
+    color:var(--warn);font-size:11.5px;line-height:1.5;display:none;
+  }
+  .warnbox.on{display:block}
+  .pagefoot{
+    max-width:1080px;margin:8px auto 0;padding:0 14px;
+    font-size:10.5px;color:var(--ink-3);line-height:1.7;
+  }
+  .pagefoot b{color:var(--ink-2)}
+  /* ---------- CTA (엑셀 템플릿) ---------- */
+  .cta{
+    margin-top:14px;padding:15px 15px 16px;
+    display:grid;gap:10px;min-width:0;
+    background:var(--card);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid var(--line);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .cta-wide{max-width:1052px;margin:20px 14px 0;padding:18px 16px}
+  @media (min-width:1080px){.cta-wide{margin-left:auto;margin-right:auto}}
+  .cta-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cta-kicker{
+    font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:4px 8px;white-space:nowrap;
+  }
+  .cta h3{margin:0;font-size:13.5px;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+  .cta p{margin:0;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+  .cta p b{color:var(--ink);font-weight:700}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;
+    padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+    background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.55;color:var(--ink-3)}
+  .cta-note a{color:var(--ink-2)}
+
+  /* ---------- about (검색 유입용 정적 설명) ---------- */
+  .about{max-width:1080px;margin:20px auto 0;padding:0 14px}
+  .about h2{font-size:13px;margin:0 0 8px;letter-spacing:-.01em}
+  .about dl{margin:0;display:grid;gap:7px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+  .about dt{font-weight:700;color:var(--ink)}
+  .about dd{margin:0 0 2px}
+  .about .more{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7}
+  .about .more a{color:var(--ink-2)}
+
+  @media print{.topbar,.tabs,.themeBtn,.cta,.about{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">실무</div>
+      <div>
+        <h1>1인사업자 실무 계산기</h1>
+        <p>부가세 · 원천징수 · 견적 · 정산 · 4대보험</p>
+      </div>
+    </div>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-p-vat" aria-controls="p-vat" aria-selected="true" data-tab="p-vat"><span class="tno">01</span>부가세</button>
+    <button class="tab" role="tab" id="tab-p-wt" aria-controls="p-wt" aria-selected="false" tabindex="-1" data-tab="p-wt"><span class="tno">02</span>원천징수</button>
+    <button class="tab" role="tab" id="tab-p-quote" aria-controls="p-quote" aria-selected="false" tabindex="-1" data-tab="p-quote"><span class="tno">03</span>견적가 역산</button>
+    <button class="tab" role="tab" id="tab-p-pay" aria-controls="p-pay" aria-selected="false" tabindex="-1" data-tab="p-pay"><span class="tno">04</span>정산 실수령</button>
+    <button class="tab" role="tab" id="tab-p-ins" aria-controls="p-ins" aria-selected="false" tabindex="-1" data-tab="p-ins"><span class="tno">05</span>4대보험·퇴직금</button>
+    <button class="tab" role="tab" id="tab-p-goal" aria-controls="p-goal" aria-selected="false" tabindex="-1" data-tab="p-goal"><span class="tno">06</span>목표 매출</button>
+  </nav>
+  <div class="livebar">
+    <div class="livebar-in">
+      <span class="liveLabel" id="liveLabel">합계금액</span>
+      <span class="liveValue num" id="liveValue">1,100,000원</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 01 부가세 ============ -->
+  <section class="panel is-on" id="p-vat" role="tabpanel" aria-labelledby="tab-p-vat">
+    <div class="calc">
+      <div class="card">
+        <h2>부가세 계산 <span class="badge">VAT 10%</span></h2>
+        <p class="lead">공급가액과 합계금액을 양방향으로 바꾸고, 이번 신고 때 낼 세액까지 한 번에 확인합니다.</p>
+
+        <div class="seg" role="group" aria-label="계산 방향">
+          <button type="button" data-vatmode="supply" aria-pressed="true">공급가액 → 합계</button>
+          <button type="button" data-vatmode="total" aria-pressed="false">합계 → 공급가액</button>
+        </div>
+
+        <div class="field">
+          <label for="vatAmount" id="vatAmountLabel">공급가액</label>
+          <div class="inputwrap">
+            <input id="vatAmount" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="1,000,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <p class="tip" id="vatHint">공급가액을 넣으면 부가세와 합계금액을 계산합니다.</p>
+
+        <hr class="rule">
+        <h3 class="sec">이번 신고 예상 납부세액</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="vatSales">매출 합계금액 <span class="hint">(세금계산서·카드·현금)</span></label>
+            <div class="inputwrap">
+              <input id="vatSales" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="11,000,000">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vatPurchase">매입 합계금액 <span class="hint">(공제되는 것만)</span></label>
+            <div class="inputwrap">
+              <input id="vatPurchase" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="3,300,000">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <p class="tip">매입세액은 세금계산서·카드·현금영수증을 받은 것만 공제됩니다. 접대비·비영업용 승용차 등 불공제분은 빼고 넣으세요.</p>
+
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">부가세 계산서</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp">VAT 10%</div>
+          <div class="row"><span>공급가액</span><span class="v" id="vatOutSupply">—</span></div>
+          <div class="row"><span>부가세</span><span class="v" id="vatOutTax">—</span></div>
+          <div class="row total"><span>합계금액</span><span class="v" id="vatOutTotal">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>매출세액</span><span class="v" id="vatOutSaleTax">—</span></div>
+          <div class="row"><span>매입세액 (공제)</span><span class="v" id="vatOutBuyTax">—</span></div>
+          <div class="row total" id="vatDueRow"><span id="vatDueLabel">납부세액</span><span class="v" id="vatOutDue">—</span></div>
+          <p class="rfoot" id="vatOutFoot">금액을 입력하면 계산됩니다.</p>
+        </div>
+
+        <details class="basis">
+          <summary>기준·요율표 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <table>
+              <tr><th>부가세율</th><td class="n">10%</td></tr>
+              <tr><th>합계 → 부가세</th><td class="n">합계 ÷ 11</td></tr>
+              <tr><th>합계 → 공급가액</th><td class="n">합계 ÷ 1.1</td></tr>
+              <tr><th>일반과세자 신고</th><td class="n">1기 7.25 · 2기 다음해 1.25</td></tr>
+              <tr><th>간이과세자 신고</th><td class="n">다음해 1.25 (연 1회)</td></tr>
+              <tr><th>간이과세 기준</th><td class="n">직전연도 공급대가 1억 400만 미만</td></tr>
+              <tr><th>납부 면제</th><td class="n">공급대가 4,800만 미만 (신고는 필수)</td></tr>
+              <tr><th>예정고지 생략</th><td class="n">고지세액 50만 미만</td></tr>
+            </table>
+            <ul>
+              <li>신고기한이 토·일·공휴일이면 다음 영업일까지입니다(국세기본법 제5조).</li>
+              <li>개인 일반과세자는 4월·10월 예정고지(직전 6개월 납부세액의 50%)가 나옵니다.</li>
+              <li>간이과세자는 업종별 부가가치율(15~40%)을 곱해 실효 1.5~4%로 계산하고, 매입은 공급대가의 0.5%만 공제됩니다.</li>
+            </ul>
+            <p class="note">근거: 부가가치세법 제30조·제48조·제61조·제63조·제69조, 국세청 부가세 신고안내. 계산 결과는 참고용이며 신고 전 홈택스에서 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>계산만 하지 말고, 엑셀로 1분 만에 자동 집계하세요</h3>
+      </div>
+      <p>매출·매입을 한 줄씩 적으면 분기 부가세와 납부세액이 대시보드에서 바로 나옵니다. 세금계산서·카드·현금 구분과 공제·불공제 매입까지 수식으로 처리되고, 연도만 바꾸면 1기·2기·연간 합계가 함께 갱신됩니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+  <!-- ============ 02 원천징수 ============ -->
+  <section class="panel" id="p-wt" role="tabpanel" aria-labelledby="tab-p-wt">
+    <div class="calc">
+      <div class="card">
+        <h2>프리랜서 원천징수 <span class="badge">3.3% → 2.2%</span></h2>
+        <p class="lead">계약금액에서 떼는 세금과 실수령액을 계산합니다. 2027년 1월 지급분부터는 2.2%가 적용됩니다.</p>
+
+        <div class="seg" role="group" aria-label="계산 방향">
+          <button type="button" data-wtmode="gross" aria-pressed="true">계약금액 → 실수령</button>
+          <button type="button" data-wtmode="net" aria-pressed="false">실수령 → 계약금액</button>
+        </div>
+
+        <div class="field">
+          <label for="wtAmount" id="wtAmountLabel">계약금액 (공급가액)</label>
+          <div class="inputwrap">
+            <input id="wtAmount" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="3,000,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="wtRate">원천징수 세율</label>
+          <select id="wtRate" data-keep>
+            <option value="3.3">3.3% — 2026.12.31까지 지급분</option>
+            <option value="2.2">2.2% — 2027.1.1 이후 지급분</option>
+          </select>
+        </div>
+        <label class="check" for="wtVat"><input type="checkbox" id="wtVat" data-keep> 부가세 별도 청구 (일반과세자)</label>
+        <p class="tip">세율은 일한 날이 아니라 <b>대금을 지급받는 날</b> 기준입니다. 12월에 일했어도 1월에 받으면 2.2%입니다.</p>
+
+        <hr class="rule">
+        <h3 class="sec">두 세율 비교</h3>
+        <div class="grid2">
+          <div class="field">
+            <label>3.3% 기준 실수령</label>
+            <div class="inputwrap"><input id="wtOut33" type="text" readonly value="—" tabindex="-1" aria-label="3.3% 기준 실수령"></div>
+          </div>
+          <div class="field">
+            <label>2.2% 기준 실수령</label>
+            <div class="inputwrap"><input id="wtOut22" type="text" readonly value="—" tabindex="-1" aria-label="2.2% 기준 실수령"></div>
+          </div>
+        </div>
+        <p class="tip" id="wtDiff">차액을 계산합니다.</p>
+
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">원천징수 명세</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp" id="wtStamp">3.3%</div>
+          <div class="row"><span>계약금액 (공급가액)</span><span class="v" id="wtOutGross">—</span></div>
+          <div class="row"><span>부가세 (별도 청구)</span><span class="v" id="wtOutVat">—</span></div>
+          <div class="row sub"><span>청구 합계액</span><span class="v" id="wtOutInvoice">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>소득세 (3% / 2%)</span><span class="v" id="wtOutInc">—</span></div>
+          <div class="row"><span>지방소득세 (0.3% / 0.2%)</span><span class="v" id="wtOutLocal">—</span></div>
+          <div class="row sub"><span>원천징수 합계 <b id="wtRateEcho">3.3%</b></span><span class="v" id="wtOutWh">—</span></div>
+          <div class="row total"><span>실수령액</span><span class="v" id="wtOutNet">—</span></div>
+          <p class="rfoot" id="wtOutFoot">원천징수는 세금을 미리 떼는 것입니다. 최종 세액은 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
+        </div>
+
+        <details class="basis">
+          <summary>기준·요율표 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <table>
+              <tr><th>2026.12.31까지 지급</th><td class="n">3.3% = 3% + 0.3%</td></tr>
+              <tr><th>2027.1.1 이후 지급</th><td class="n">2.2% = 2% + 0.2%</td></tr>
+              <tr><th>의료보건 용역</th><td class="n">3.3% 유지</td></tr>
+              <tr><th>보험모집인·방문판매원·음료품 배달원</th><td class="n">3.3% 유지</td></tr>
+              <tr><th>외국인 프로선수</th><td class="n">22%</td></tr>
+              <tr><th>기타소득 (강연료·원고료)</th><td class="n">8.8%</td></tr>
+            </table>
+            <ul>
+              <li>100만원 지급 시: 3.3% → 3만 3,000원 떼고 96만 7,000원 / 2.2% → 2만 2,000원 떼고 97만 8,000원.</li>
+              <li>세율 인하는 <b>미리 떼는 돈</b>이 줄어드는 것이지, 1년 세금이 줄어드는 것이 아닙니다. 5월 신고 때 환급은 줄고 더 낼 수도 있습니다.</li>
+              <li>직원을 두거나 사업용 시설을 갖춰 과세사업자가 되면 원천징수 대상이 아닙니다(사업소득 신고 대상).</li>
+              <li>세금계산서를 발급하는 일반과세자 프리랜서는 부가세를 따로 청구합니다(공급가액의 10%).</li>
+            </ul>
+            <p class="note">근거: 소득세법 제127조·제129조 제1항 제3호, 2026년 12월 2일 국회 본회의 의결 개정안(2027.1.1 이후 지급분부터 적용). 2026.12 현재 공포 전이며 시행령에 따라 세부 범위가 정해집니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>3.3%는 한 번 계산, 1년치는 장부에서 한 번에</h3>
+      </div>
+      <p>수입 줄마다 <b>3.3%·2.2%</b>를 골라 두면 원천징수·실수령·순소득이 월별로 쌓입니다. 2027년 2.2% 전환 전후를 나눠 볼 수 있어 연말 정산과 종합소득세 준비가 한결 수월해집니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+  <!-- ============ 03 견적가 역산 ============ -->
+  <section class="panel" id="p-quote" role="tabpanel" aria-labelledby="tab-p-quote">
+    <div class="calc">
+      <div class="card">
+        <h2>원가·마진 최소 견적가 역산 <span class="badge">MARGIN</span></h2>
+        <p class="lead">내 시간과 경비, 원하는 마진율을 넣으면 깎여도 남는 최소 견적가를 뽑아 줍니다.</p>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="qHours">투입 시간</label>
+            <div class="inputwrap"><input id="qHours" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="40"><span class="unit">시간</span></div>
+          </div>
+          <div class="field">
+            <label for="qRate">내 시급</label>
+            <div class="inputwrap"><input id="qRate" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="50,000"><span class="unit">원</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="qCost">직접경비 <span class="hint">외주비·재료비·프로그램 사용료 등</span></label>
+          <div class="inputwrap"><input id="qCost" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="300,000"><span class="unit">원</span></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="qMargin">목표 마진율 <span class="hint">(판매가 기준)</span></label>
+            <div class="inputwrap"><input id="qMargin" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="30"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="qFee">결제·플랫폼 수수료율</label>
+            <div class="inputwrap"><input id="qFee" data-num data-dec="1" data-keep type="text" inputmode="decimal" autocomplete="off" value="3.3"><span class="unit">%</span></div>
+          </div>
+        </div>
+
+        <label class="check" for="qVat"><input type="checkbox" id="qVat" data-keep checked> 부가세 별도 청구 (견적서에 VAT 10% 추가)</label>
+
+        <div class="warnbox" id="qWarn">마진율과 수수료율의 합이 너무 큽니다. 마진율을 낮추면 견적가가 계산됩니다.</div>
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">견적 산출서</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp">QUOTE</div>
+          <div class="row"><span>인건비 (시간 × 시급)</span><span class="v" id="qOutLabor">—</span></div>
+          <div class="row"><span>직접경비</span><span class="v" id="qOutCost">—</span></div>
+          <div class="row sub"><span>총원가</span><span class="v" id="qOutTotalCost">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>권장 견적가 (공급가액)</span><span class="v" id="qOutPrice">—</span></div>
+          <div class="row"><span>부가세 (10%)</span><span class="v" id="qOutVat">—</span></div>
+          <div class="row total"><span>견적 합계액</span><span class="v" id="qOutInvoice">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>플랫폼 수수료</span><span class="v" id="qOutFee">—</span></div>
+          <div class="row"><span>손익분기점 (마진 0)</span><span class="v" id="qOutBep">—</span></div>
+          <div class="row"><span>예상 순이익</span><span class="v" id="qOutProfit">—</span></div>
+          <div class="row"><span>실제 마진율</span><span class="v" id="qOutMargin">—</span></div>
+          <div class="row sub"><span>실효 시급 (순이익 ÷ 시간)</span><span class="v" id="qOutEffRate">—</span></div>
+          <p class="rfoot" id="qOutFoot">마진율은 판매가(공급가액) 기준입니다. 수수료를 판매가에서 먼저 떼는 구조라 견적가에 수수료를 미리 얹었습니다.</p>
+        </div>
+
+        <details class="basis">
+          <summary>계산식 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <p><b>총원가</b> = 투입시간 × 시급 + 직접경비</p>
+            <p><b>견적가(공급가액)</b> = 총원가 ÷ (1 − 마진율 − 수수료율)</p>
+            <p><b>손익분기점</b> = 총원가 ÷ (1 − 수수료율) — 마진 0으로 남는 최저 가격</p>
+            <p><b>예상 순이익</b> = 견적가 − 수수료 − 총원가</p>
+            <ul>
+              <li>마진율은 원가에 얹는 비율이 아니라 <b>판매가에서 차지하는 비율</b>입니다. 원가에 30%를 단순히 더하면 실현 마진은 23%로 떨어집니다.</li>
+              <li>부가세는 받아서 납부하는 돈이므로 순이익에 넣지 않았습니다.</li>
+              <li>플랫폼에서 팔면 수수료가 판매가에서 먼저 빠지므로, 견적가에 수수료를 미리 포함해 두는 편이 안전합니다.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>견적가 역산은 한 건, 프로젝트 누적 마진은 파일로</h3>
+      </div>
+      <p>작업시간·외주비·경비·목표 마진을 넣으면 권장 견적가와 손익분기점이 나옵니다. 프로젝트별 마진·실효 시급을 누적관리 시트에 쌓아 전체 평균까지 자동으로 집계하세요.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+  <!-- ============ 04 정산 실수령 ============ -->
+  <section class="panel" id="p-pay" role="tabpanel" aria-labelledby="tab-p-pay">
+    <div class="calc">
+      <div class="card">
+        <h2>결제수수료 반영 실수령액 <span class="badge">PAYOUT</span></h2>
+        <p class="lead">플랫폼 수수료와 부가세, 원천징수를 모두 빼고 통장에 남는 돈을 계산합니다.</p>
+
+        <div class="field">
+          <label for="payPrice">판매가 <span class="hint">(구매자가 결제하는 금액 기준으로 넣으세요)</span></label>
+          <div class="inputwrap"><input id="payPrice" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="500,000"><span class="unit">원</span></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="payPreset">수수료 방식</label>
+            <select id="payPreset" data-keep>
+              <option value="kmong">크몽 (구간형·부가세 포함)</option>
+              <option value="3.3">카드·PG 정률 3.3%</option>
+              <option value="5.5">플랫폼 정률 5.5% (개략)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payRate">수수료율 <span class="hint">(직접 입력 시)</span></label>
+            <div class="inputwrap"><input id="payRate" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="10"><span class="unit">%</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="payWithhold">정산 시 원천징수</label>
+          <select id="payWithhold" data-keep>
+            <option value="3.3">3.3% 적용</option>
+            <option value="2.2">2.2% 적용 (2027년 지급분)</option>
+            <option value="0">없음 (사업자·법인)</option>
+          </select>
+        </div>
+        <label class="check" for="payVatIncl"><input type="checkbox" id="payVatIncl" data-keep checked> 판매가에 부가세 포함</label>
+        <p class="tip" id="payHint">크몽 판매가는 부가세 포함 표시입니다. 크몽 수수료는 판매 금액 구간별로 계산됩니다.</p>
+
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">정산 내역서</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp" id="payStamp">21.7%</div>
+          <div class="row"><span>결제금액 (판매가)</span><span class="v" id="payOutTotal">—</span></div>
+          <div class="row"><span>공급가액</span><span class="v" id="payOutSupply">—</span></div>
+          <div class="row"><span>부가세 (납부 예정)</span><span class="v" id="payOutVat">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>플랫폼·결제 수수료 <b id="payFeeEcho"></b></span><span class="v" id="payOutFee">—</span></div>
+          <div class="row"><span>원천징수 <b id="payWhEcho"></b></span><span class="v" id="payOutWh">—</span></div>
+          <div class="row total"><span>통장 입금 (예상)</span><span class="v" id="payOutBank">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>부가세까지 제외한 실수익</span><span class="v" id="payOutNet">—</span></div>
+          <div class="row sub"><span>판매가 대비 총 공제율</span><span class="v" id="payOutCut">—</span></div>
+          <p class="rfoot" id="payOutFoot">부가세는 받아서 내는 돈이지만 통장을 거쳐 나가므로 실수익에서 따로 뺐습니다.</p>
+        </div>
+
+        <details class="basis">
+          <summary>기준·요율표 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <table>
+              <tr><th>크몽 서비스 이용료</th><td class="n">70만까지 16.4%</td></tr>
+              <tr><th></th><td class="n">70만~200만 9.4%</td></tr>
+              <tr><th></th><td class="n">200만 초과 4.4%</td></tr>
+              <tr><th>크몽 결제망 이용료</th><td class="n">3.3%</td></tr>
+              <tr><th>크몽 부가세</th><td class="n">수수료 합계의 10%</td></tr>
+              <tr><th>70만원 이하 실효 수수료</th><td class="n">21.67%</td></tr>
+              <tr><th>카드·PG</th><td class="n">약 3.3% (가맹점별 상이)</td></tr>
+            </table>
+            <ul>
+              <li>크몽은 판매 금액을 70만·200만 구간으로 나눠 <b>구간별로</b> 요율을 매깁니다(역누진). 350만원 판매 시 수수료 46만 350원, 실수령 303만 9,650원.</li>
+              <li>카테고리에 따라 요율이 달라질 수 있고, 구매자에게는 별도 구매 수수료(4.5% 안팎)가 붙습니다.</li>
+              <li>스마트스토어 등은 매출연동 수수료와 결제수수료가 함께 붙어 5%대 중반이 흔합니다. 정확한 값은 판매자센터에서 확인하세요.</li>
+              <li>크몽 정산 시 사업소득 원천징수(3.3%)가 적용될 수 있습니다. 개인사업자로 등록해 사업자 정보를 등록하면 달라질 수 있습니다.</li>
+            </ul>
+            <p class="note">근거: 크몽 전문가센터 「판매 수수료 정책」(2024.08.20), 국세청 원천징수 안내. 플랫폼 정책은 바뀔 수 있으니 정산 전 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>이번 정산 실수령, 다음 달에도 똑같이 반복된다면</h3>
+      </div>
+      <p>플랫폼 수수료·원천징수·부가세를 뺀 <b>통장 입금액</b>을 정산마다 자동으로 남기고, 월별 수입과 필요경비를 한 파일에서 정리하세요. 크몽 구간 요율 기준으로도 확인할 수 있습니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+  <!-- ============ 05 4대보험·퇴직금 ============ -->
+  <section class="panel" id="p-ins" role="tabpanel" aria-labelledby="tab-p-ins">
+    <div class="calc">
+      <div class="card">
+        <h2>간이 4대보험·퇴직금 <span class="badge">2026 요율</span></h2>
+        <p class="lead">직원 한 명을 둘 때 사업주가 더 내는 돈과, 퇴직금으로 쌓이는 돈을 계산합니다.</p>
+
+        <div class="field">
+          <label for="insWage">월 급여 (보수월액) <span class="hint">비과세 수당 제외</span></label>
+          <div class="inputwrap"><input id="insWage" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="3,000,000"><span class="unit">원</span></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="insSize">사업장 규모 (고용안정 요율)</label>
+            <select id="insSize" data-keep>
+              <option value="0.25">150인 미만 (0.25%)</option>
+              <option value="0.45">150인 이상 우선지원 (0.45%)</option>
+              <option value="0.65">150~999인 (0.65%)</option>
+              <option value="0.85">1,000인 이상 (0.85%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="insInd">산재보험 요율</label>
+            <div class="inputwrap"><input id="insInd" data-num data-dec="2" data-keep type="text" inputmode="decimal" autocomplete="off" value="1.47"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <p class="tip">산재는 업종별로 0.5~18.5%까지 차이 납니다. 기본값은 2026년 전 업종 평균(1.47%, 출퇴근재해 포함)입니다.</p>
+
+        <hr class="rule">
+        <h3 class="sec">퇴직금</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="insStart">입사일</label>
+            <input id="insStart" type="date" data-keep value="2023-01-02">
+          </div>
+          <div class="field">
+            <label for="insEnd">퇴사일</label>
+            <input id="insEnd" type="date" data-keep value="2026-12-31">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="insAvgTotal">최근 3개월 임금 총액</label>
+            <div class="inputwrap"><input id="insAvgTotal" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="9,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="insPeriodDays">그 3개월의 총일수</label>
+            <div class="inputwrap"><input id="insPeriodDays" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="92"><span class="unit">일</span></div>
+          </div>
+        </div>
+        <p class="tip">평균임금은 3개월 임금총액을 그 기간 총일수(보통 89~92일)로 나눕니다. 상여·연차수당도 임금에 포함됩니다.</p>
+
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">4대보험 부담</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp">2026</div>
+          <div class="row"><span>국민연금 9.5% <span class="empty">(각 4.75%)</span></span><span class="v" id="insOutPension">—</span></div>
+          <div class="row"><span>건강보험 7.19% <span class="empty">(각 3.595%)</span></span><span class="v" id="insOutHealth">—</span></div>
+          <div class="row"><span>장기요양 (건보료의 13.14%)</span><span class="v" id="insOutCare">—</span></div>
+          <div class="row"><span>고용보험 실업급여 0.9%</span><span class="v" id="insOutEmp">—</span></div>
+          <div class="row"><span>고용안정·직능개발 (사업주)</span><span class="v" id="insOutStable">—</span></div>
+          <div class="row"><span>산재보험 (사업주)</span><span class="v" id="insOutInd">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>근로자 부담 합계</span><span class="v" id="insOutWorker">—</span></div>
+          <div class="row"><span>사업주 부담 합계</span><span class="v" id="insOutEmployer">—</span></div>
+          <div class="row total"><span>사업주 총 인건비</span><span class="v" id="insOutTotalCost">—</span></div>
+          <p class="rfoot" id="insOutRateFoot">급여 대비 사업주 부담률을 계산합니다.</p>
+        </div>
+
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">퇴직금 적립</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp">1/12</div>
+          <div class="row"><span>근속일수</span><span class="v" id="insOutDays">—</span></div>
+          <div class="row"><span>1일 평균임금</span><span class="v" id="insOutAvg">—</span></div>
+          <div class="row"><span>월 적립액 (연 1개월분 ÷ 12)</span><span class="v" id="insOutMonthly">—</span></div>
+          <div class="row total"><span>예상 퇴직금</span><span class="v" id="insOutSeverance">—</span></div>
+          <p class="rfoot" id="insOutSevFoot">근속 1년 미만이면 퇴직금 지급 대상이 아닙니다.</p>
+        </div>
+
+        <details class="basis">
+          <summary>기준·요율표 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <table>
+              <tr><th>국민연금</th><td class="n">9.5% (각 4.75%)</td></tr>
+              <tr><th>기준소득월액</th><td class="n">41만 ~ 659만</td></tr>
+              <tr><th>건강보험</th><td class="n">7.19% (각 3.595%)</td></tr>
+              <tr><th>장기요양</th><td class="n">건보료의 13.14%</td></tr>
+              <tr><th>고용보험 실업급여</th><td class="n">1.8% (각 0.9%)</td></tr>
+              <tr><th>고용안정·직능개발</th><td class="n">0.25 ~ 0.85% (사업주)</td></tr>
+              <tr><th>산재보험</th><td class="n">업종별 (사업주)</td></tr>
+              <tr><th>퇴직금</th><td class="n">1일 평균임금 × 30 × 근속일수 ÷ 365</td></tr>
+            </table>
+            <ul>
+              <li>2027년 국민연금은 10%로 오릅니다(2033년 13%까지 단계 인상). 2027년 건강보험료율은 7.19%로 동결됐습니다.</li>
+              <li>퇴직급여법은 사업장 규모와 관계없이 모든 사업에 적용됩니다. 계속근로 1년 미만, 주 15시간 미만 근로자는 제외됩니다.</li>
+              <li>퇴직금은 퇴직일부터 14일 이내에 지급해야 하고, IRP 계정으로 이전하는 것이 원칙입니다(55세 이후 등 예외).</li>
+              <li>장기요양보험료는 보수가 아니라 <b>각자 몫의 건강보험료</b>에 13.14%를 곱합니다.</li>
+            </ul>
+            <p class="note">근거: 국민연금법 제88조, 국민건강보험법 제73조, 노인장기요양보험법 제9조, 고용산재보험료징수법 시행령 제12조, 근로자퇴직급여보장법 제8조. 실제 고지액은 10원 단위 절사 등으로 몇 원 차이가 날 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>인건비 계산 다음은 매달 반복되는 자금 흐름입니다</h3>
+      </div>
+      <p>통장·현금·카드 잔액이 따로 이어지고 고정비·변동비가 12개월 표로 자동 집계됩니다. 앞으로 3개월 예상 잔액이 안전선 아래로 내려가는 달을 미리 표시해 줍니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+  <!-- ============ 06 목표 매출 ============ -->
+  <section class="panel" id="p-goal" role="tabpanel" aria-labelledby="tab-p-goal">
+    <div class="calc">
+      <div class="card">
+        <h2>목표 실수령 → 필요 매출 <span class="badge">GOAL</span></h2>
+        <p class="lead">월 실수령 목표를 정하면 계약금액과 작업 건수가 자동으로 나옵니다.</p>
+
+        <div class="field">
+          <label for="goalNet">월 실수령 목표</label>
+          <div class="inputwrap"><input id="goalNet" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="3,000,000"><span class="unit">원</span></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="goalRate">원천징수 세율</label>
+            <select id="goalRate" data-keep>
+              <option value="3.3">3.3%</option>
+              <option value="2.2">2.2%</option>
+              <option value="0">없음</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="goalUnit">작업 1건 단가 <span class="hint">공급가액</span></label>
+            <div class="inputwrap"><input id="goalUnit" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="500,000"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <label class="check" for="goalVat"><input type="checkbox" id="goalVat" data-keep> 부가세 별도 청구</label>
+
+        <div class="actions"><button class="btn" type="button" data-reset>입력값 초기화</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="receipt">
+          <div class="rhead"><span class="rlabel">목표 역산</span><span class="rdate">2026.12 기준</span></div>
+          <div class="stamp">GOAL</div>
+          <div class="row"><span>필요 계약금액 (월)</span><span class="v" id="goalOutGross">—</span></div>
+          <div class="row"><span>원천징수 (월)</span><span class="v" id="goalOutWh">—</span></div>
+          <div class="row total"><span>월 실수령</span><span class="v" id="goalOutNet">—</span></div>
+          <div class="rdiv"></div>
+          <div class="row"><span>부가세 포함 청구액</span><span class="v" id="goalOutInvoice">—</span></div>
+          <div class="row"><span>필요 작업 건수</span><span class="v" id="goalOutCount">—</span></div>
+          <div class="row"><span>연 매출 환산 (공급가액)</span><span class="v" id="goalOutYear">—</span></div>
+          <p class="rfoot" id="goalOutFoot">원천징수는 미리 떼는 돈이라 연말 정산에서 달라질 수 있습니다. 경비와 소득세는 따로 잡아 두세요.</p>
+        </div>
+
+        <details class="basis">
+          <summary>계산식 <span>2026.12</span></summary>
+          <div class="basisBody">
+            <p><b>필요 계약금액</b> = 목표 실수령 ÷ (1 − 원천징수율)</p>
+            <p><b>필요 건수</b> = 필요 계약금액 ÷ 건당 단가 (올림)</p>
+            <ul>
+              <li>실수령은 원천징수만 반영한 값입니다. 실제로는 경비와 종합소득세, 부가세 납부분을 따로 떼어 두어야 합니다.</li>
+              <li>연 매출이 1억 400만원을 넘으면 다음 해부터 일반과세자로 전환됩니다.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CTA (엑셀 템플릿) -->
+    <aside class="cta" aria-label="엑셀 자동집계 템플릿 안내">
+      <div class="cta-top">
+        <span class="cta-kicker">엑셀 3종 · 24,000원</span>
+        <h3>목표 역산을 12개월 계획으로 바꾸려면</h3>
+      </div>
+      <p>월 목표 실수령에서 필요한 계약금액과 작업 건수를 뽑았다면, 실제 수입·경비는 간편장부 시트에 쌓아 두세요. 월별 순소득과 연간 합계가 자동으로 맞춰집니다.</p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">1인사업자 엑셀 3종 세트 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+      </div>
+      <p class="cta-note">부가세 자동집계 · 견적 역산 · 간편장부 3종, 사용설명서 포함 · 매크로 없음 · 엑셀 2016 이상(구글 시트에서도 대부분 동작). 이 계산기를 만든 사람이 직접 만든 서식이며, 결제는 래피드 스토어에서 이루어집니다.</p>
+    </aside>
+
+  </section>
+
+</main>
+
+<section class="cta cta-wide" aria-label="실무서식랩 엑셀 템플릿 안내">
+  <div class="cta-top">
+    <span class="cta-kicker">무료 계산기 + 엑셀</span>
+    <h3>반복되는 계산은 엑셀이 대신하게</h3>
+  </div>
+  <p>부가세 자동집계 · 원가·마진 견적 역산 · 프리랜서 간편장부 — <b>세 파일 모두 수식으로 계산되고 사용설명서 시트가 들어 있습니다.</b> 묶음 24,000원(단품 각 9,900원)에 받으실 수 있습니다.</p>
+  <div class="cta-links">
+    <a class="cta-btn" href="https://www.latpeed.com/products/WwsYq" target="_blank" rel="noopener">엑셀 3종 세트 24,000원 →</a>
+    <a class="cta-btn ghost" href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">단품·스토어 전체 보기</a>
+  </div>
+  <p class="cta-note">결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 매크로(VBA) 없음 · 엑셀 2016 이상, 구글 시트에서도 대부분 동작 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.</p>
+</section>
+
+<section class="about" aria-label="무료 계산기 6종 안내">
+  <h2>무료 계산기 6종 — 무엇을 계산하나요</h2>
+  <dl>
+    <dt>01 부가세 계산기</dt>
+    <dd>공급가액과 합계금액을 양방향으로 바꾸고, 매출세액에서 매입세액을 빼 이번 신고의 납부·환급 예상세액을 냅니다. 부가세율 10%, 합계 ÷ 11로 부가세를 분리합니다.</dd>
+    <dt>02 프리랜서 원천징수 계산기</dt>
+    <dd>계약금액에서 3.3%(소득세 3% + 지방소득세 0.3%)를 뗀 실수령액과, 2027년 지급분부터 적용되는 2.2% 실수령액을 나란히 비교합니다. 받고 싶은 실수령액에서 계약금액을 역산할 수도 있습니다.</dd>
+    <dt>03 최소 견적가 역산 계산기</dt>
+    <dd>작업시간 × 시급 + 경비를 (1 − 마진율 − 수수료율)로 나눠 마진을 지키는 최소 견적가를 구하고, 손익분기점·순이익·실효 시급을 함께 보여 줍니다.</dd>
+    <dt>04 결제수수료 정산 계산기</dt>
+    <dd>크몽 구간형 수수료처럼 판매가에 따라 요율이 달라지는 수수료와 카드 3.3%, 원천징수, 부가세를 차례로 빼 실제 통장에 들어오는 금액을 계산합니다.</dd>
+    <dt>05 4대보험·퇴직금 계산기</dt>
+    <dd>2026년 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양 13.14%, 고용 0.9%)로 근로자 공제액과 사업주 부담, 총 인건비를 내고, 근속일수와 1일 평균임금으로 퇴직금을 계산합니다.</dd>
+    <dt>06 목표 매출 역산 계산기</dt>
+    <dd>월 실수령 목표를 정하면 원천징수를 포함한 필요 계약금액, 작업 건수, 연 매출 환산액을 보여 줍니다.</dd>
+  </dl>
+  <p class="more">모든 계산은 이 페이지 안에서만 이루어지며 입력한 값은 이 기기에만 저장됩니다. 계산기를 만든 실무서식랩의 엑셀 템플릿은 <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">래피드 스토어</a>에서 받으실 수 있습니다.</p>
+</section>
+
+<p class="pagefoot">
+  <b>참고용 계산기입니다.</b> 2026년 12월 기준 세법·요율로 만들었고, 신고·계약 전에는 홈택스와 세무사 확인을 권합니다.
+  입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.
+</p>
+
+<noscript><p style="padding:16px;font-size:13px">이 계산기는 자바스크립트가 필요합니다. 브라우저 설정에서 스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- utils ---------- */
+  var doc = document.documentElement;
+  var nf;
+  try { nf = new Intl.NumberFormat("ko-KR"); } catch(e){ nf = { format:function(n){ return String(n); } }; }
+  function won(v){ return (isFinite(v) ? nf.format(Math.round(v)) : "—"); }
+  function pct(v,d){ if(!isFinite(v)) return "—"; return (v*100).toFixed(d==null?1:d).replace(/\.0$/,"")+"%"; }
+  function $(s,r){ return (r||document).querySelector(s); }
+  function el(id){ return document.getElementById(id); }
+  function num(node){
+    if(!node) return 0;
+    var v = parseFloat(String(node.value).replace(/[^0-9.\-]/g,""));
+    return isFinite(v) ? v : 0;
+  }
+  function setText(id, txt){ var n = el(id); if(n) n.textContent = txt; }
+  function setMoney(id, v, suffix){
+    var n = el(id); if(!n) return;
+    n.textContent = (isFinite(v) ? won(v) : "—") + (suffix || "원");
+  }
+  function live(label, value){
+    var l = el("liveLabel"), v = el("liveValue");
+    if(l) l.textContent = label;
+    if(v) v.textContent = value;
+  }
+
+  var store = {
+    get:function(k){ try { return window.localStorage.getItem("ch1:"+k); } catch(e){ return null; } },
+    set:function(k,v){ try { window.localStorage.setItem("ch1:"+k, v); } catch(e){} },
+    del:function(k){ try { window.localStorage.removeItem("ch1:"+k); } catch(e){} }
+  };
+
+  function fmtDigits(input){
+    var dec = input.getAttribute("data-dec");
+    if(dec){
+      var rawD = input.value.replace(/[^0-9.]/g,"");
+      var parts = rawD.split(".");
+      var whole = parts[0].replace(/^0+(?=\d)/,"");
+      var out = whole;
+      if(parts.length > 1){ out += "." + parts.slice(1).join("").slice(0, parseInt(dec,10) || 1); }
+      input.value = out;
+      return;
+    }
+    var raw = input.value.replace(/[^0-9]/g,"");
+    if(raw === ""){ input.value = ""; return; }
+    var ending = input.selectionStart === input.value.length;
+    input.value = nf.format(Number(raw));
+    if(ending){ try { input.setSelectionRange(input.value.length, input.value.length); } catch(e){} }
+  }
+
+  /* ---------- withhold helper ---------- */
+  function withhold(gross, incomeRate){
+    var inc = Math.floor(gross * incomeRate);
+    var loc = Math.floor(inc * 0.1);
+    return { inc: inc, loc: loc, total: inc + loc };
+  }
+
+  /* ---------- 01 부가세 ---------- */
+  var vatMode = "supply";
+  function calcVat(){
+    var v = num(el("vatAmount"));
+    var supply, tax, total;
+    if(vatMode === "supply"){ supply = v; tax = Math.round(v*0.1); total = v + tax; }
+    else { total = v; supply = Math.round(v/1.1); tax = total - supply; }
+    setMoney("vatOutSupply", supply);
+    setMoney("vatOutTax", tax);
+    setMoney("vatOutTotal", total);
+    live("합계금액", won(total) + "원");
+
+    var sales = num(el("vatSales")), buy = num(el("vatPurchase"));
+    var sTax = Math.round(sales/11), bTax = Math.round(buy/11);
+    var due = sTax - bTax;
+    setMoney("vatOutSaleTax", sTax);
+    setMoney("vatOutBuyTax", bTax);
+    setMoney("vatOutDue", Math.abs(due));
+    var label = el("vatDueLabel"), row = el("vatDueRow");
+    if(due < 0){
+      label.textContent = "환급 예상세액";
+      row.className = "row total minus";
+    } else {
+      label.textContent = "납부세액";
+      row.className = "row total";
+    }
+    var foot = el("vatOutFoot");
+    if(sales > 0 || buy > 0){
+      foot.innerHTML = "매출세액 " + won(sTax) + "원 − 매입세액 " + won(bTax) + "원 = <b>"
+        + (due<0 ? "환급 " : "납부 ") + won(Math.abs(due)) + "원</b>. 신고기한은 일반과세자 1기 7.25, 2기 다음해 1.25입니다.";
+    } else {
+      foot.textContent = "매출·매입 금액을 넣으면 이번 신고의 예상 납부세액이 나옵니다.";
+    }
+  }
+  function setVatMode(mode, convert){
+    if(vatMode === mode) return;
+    var input = el("vatAmount");
+    var v = num(input);
+    if(convert && v > 0){
+      if(mode === "total"){ input.value = nf.format(v + Math.round(v*0.1)); }
+      else { input.value = nf.format(Math.round(v/1.1)); }
+      store.set("vatAmount", input.value);
+    }
+    vatMode = mode;
+    var btns = document.querySelectorAll("[data-vatmode]");
+    for(var i=0;i<btns.length;i++){ btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-vatmode") === mode)); }
+    el("vatAmountLabel").textContent = mode === "supply" ? "공급가액" : "합계금액 (부가세 포함)";
+    el("vatHint").textContent = mode === "supply"
+      ? "공급가액을 넣으면 부가세와 합계금액을 계산합니다."
+      : "부가세 포함 합계금액을 넣으면 공급가액을 역산합니다.";
+    calcVat();
+  }
+
+  /* ---------- 02 원천징수 ---------- */
+  var wtMode = "gross";
+  function calcWt(){
+    var rate = Number(el("wtRate").value)/100;
+    var amt = num(el("wtAmount"));
+    var gross;
+    if(wtMode === "gross"){ gross = amt; }
+    else { gross = rate > 0 && rate < 1 ? amt/(1-rate) : amt; }
+
+    var incomeRate = rate*10/11; /* 3.3% -> 3%, 2.2% -> 2% */
+    var wh = withhold(gross, incomeRate);
+    var net = gross - wh.total;
+    var withVat = el("wtVat").checked;
+    var vatAmt = withVat ? Math.round(gross*0.1) : 0;
+
+    setMoney("wtOutGross", gross);
+    setMoney("wtOutVat", vatAmt);
+    setMoney("wtOutInvoice", gross + vatAmt);
+    setMoney("wtOutInc", wh.inc);
+    setMoney("wtOutLocal", wh.loc);
+    setMoney("wtOutWh", wh.total);
+    setMoney("wtOutNet", net);
+    setText("wtRateEcho", (rate*100).toFixed(1) + "%");
+    setText("wtStamp", (rate*100).toFixed(1) + "%");
+    live("실수령액", won(net) + "원");
+
+    var w33 = withhold(gross, 0.03), w22 = withhold(gross, 0.02);
+    var net33 = gross - w33.total, net22 = gross - w22.total;
+    el("wtOut33").value = won(net33) + "원";
+    el("wtOut22").value = won(net22) + "원";
+    var diff = net22 - net33;
+    el("wtDiff").innerHTML = gross > 0
+      ? "같은 계약금액이면 2.2% 적용 시 <b>" + won(diff) + "원</b>을 더 받습니다. (연 3,000만원이면 약 " + won(diff/gross*30000000) + "원)"
+      : "계약금액을 넣으면 3.3%와 2.2%의 실수령 차액을 계산합니다.";
+
+    var foot = el("wtOutFoot");
+    if(wtMode === "net"){
+      foot.innerHTML = "실수령 " + won(amt) + "원에서 역산한 계약금액입니다. 원 단위 절사 때문에 실제 입금액은 몇 원 차이 날 수 있습니다.";
+    } else {
+      foot.innerHTML = "원천징수는 세금을 미리 떼는 것입니다. 최종 세액은 다음 해 5월 종합소득세 신고에서 정산되므로 <b>환급이 줄거나 더 낼 수</b> 있습니다.";
+    }
+  }
+  function setWtMode(mode, convert){
+    if(wtMode === mode) return;
+    var input = el("wtAmount");
+    var v = num(input);
+    var rate = Number(el("wtRate").value)/100;
+    if(convert && v > 0){
+      if(mode === "net"){ input.value = nf.format(Math.round(v*(1-rate))); }
+      else { input.value = nf.format(rate<1 ? Math.round(v/(1-rate)) : v); }
+      store.set("wtAmount", input.value);
+    }
+    wtMode = mode;
+    var btns = document.querySelectorAll("[data-wtmode]");
+    for(var i=0;i<btns.length;i++){ btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-wtmode") === mode)); }
+    el("wtAmountLabel").textContent = mode === "gross" ? "계약금액 (공급가액)" : "받고 싶은 실수령액";
+    calcWt();
+  }
+
+  /* ---------- 03 견적 ---------- */
+  function calcQuote(){
+    var h = num(el("qHours")), r = num(el("qRate")), cost = num(el("qCost"));
+    var m = num(el("qMargin"))/100, f = num(el("qFee"))/100;
+    var labor = h*r;
+    var totalCost = labor + cost;
+    var denom = 1 - m - f;
+    var warn = el("qWarn");
+    setMoney("qOutLabor", labor);
+    setMoney("qOutCost", cost);
+    setMoney("qOutTotalCost", totalCost);
+
+    if(denom <= 0.05 || totalCost <= 0){
+      warn.className = "warnbox on";
+      ["qOutPrice","qOutVat","qOutInvoice","qOutFee","qOutBep","qOutProfit","qOutEffRate"].forEach(function(id){ setText(id,"—"); });
+      setText("qOutMargin","—");
+      live("권장 견적가", "—");
+      return;
+    }
+    warn.className = "warnbox";
+    var price = totalCost/denom;
+    var fee = price*f;
+    var profit = price - fee - totalCost;
+    var bep = totalCost/(1-f);
+    var vat = el("qVat").checked ? Math.round(price*0.1) : 0;
+    var effRate = h > 0 ? profit/h : NaN;
+
+    setMoney("qOutPrice", price);
+    setMoney("qOutVat", vat);
+    setMoney("qOutInvoice", price + vat);
+    setMoney("qOutFee", fee);
+    setMoney("qOutBep", bep);
+    setMoney("qOutProfit", profit);
+    setText("qOutMargin", pct(price>0 ? profit/price : NaN));
+    setText("qOutEffRate", isFinite(effRate) ? won(effRate)+"원" : "—");
+    live("권장 견적가", won(price) + "원");
+    el("qOutFoot").innerHTML = "이 견적가 아래로 내려가면 마진율 " + pct(m) + "를 지킬 수 없습니다. "
+      + "손익분기점 " + won(bep) + "원은 남는 것 없이 원가만 건지는 가격입니다.";
+  }
+
+  /* ---------- 04 정산 ---------- */
+  function kmongFee(total){
+    var t1 = Math.min(total, 700000);
+    var t2 = Math.min(Math.max(total-700000,0), 1300000);
+    var t3 = Math.max(total-2000000,0);
+    var svc = t1*0.164 + t2*0.094 + t3*0.044;
+    var pay = total*0.033;
+    return Math.round((svc + pay) * 1.1);
+  }
+  function calcPay(){
+    var p = num(el("payPrice"));
+    var incl = el("payVatIncl").checked;
+    var total = incl ? p : p*1.1;
+    var supply = incl ? p/1.1 : p;
+    var vat = total - supply;
+
+    var preset = el("payPreset").value;
+    var fee;
+    if(preset === "kmong"){ fee = kmongFee(total); }
+    else if(preset === "custom"){ fee = total * num(el("payRate"))/100; }
+    else { fee = total * Number(preset)/100; }
+    var effFeeRate = total > 0 ? fee/total : 0;
+
+    var settle = total - fee;
+    var whRate = Number(el("payWithhold").value)/100;
+    var wh = withhold(settle, whRate*10/11);
+    var bank = settle - wh.total;
+    var net = bank - vat;
+
+    setMoney("payOutTotal", total);
+    setMoney("payOutSupply", supply);
+    setMoney("payOutVat", vat);
+    setMoney("payOutFee", fee);
+    setMoney("payOutWh", wh.total);
+    setMoney("payOutBank", bank);
+    setMoney("payOutNet", net);
+    setText("payStamp", pct(effFeeRate));
+    setText("payFeeEcho", preset === "kmong" ? "(크몽)" : (preset === "custom" ? "(직접)" : "(" + preset + "%)"));
+    setText("payWhEcho", whRate>0 ? (whRate*100).toFixed(1)+"%" : "없음");
+    el("payOutCut").textContent = total>0 ? pct((total-net)/total) : "—";
+    live("통장 입금", won(bank) + "원");
+    el("payOutFoot").innerHTML = "판매가 " + won(total) + "원에서 수수료 " + pct(effFeeRate)
+      + "(" + won(fee) + "원), 원천징수 " + won(wh.total) + "원, 부가세 " + won(vat)
+      + "원을 빼면 <b>" + won(net) + "원</b>이 내 몫입니다.";
+
+    var hint = el("payHint");
+    if(preset === "kmong"){
+      hint.textContent = "크몽은 70만원까지 실효 21.67%, 70만원 초과분부터 요율이 낮아집니다(역누진). 판매가는 부가세 포함 금액으로 넣으세요.";
+    } else if(preset === "custom"){
+      hint.textContent = "직접 입력한 요율을 판매가에 곱합니다(부가세 포함 요율로 보세요).";
+    } else {
+      hint.textContent = "정률 수수료로 계산합니다. 실제 요율은 계약·가맹점 조건에 따라 다릅니다.";
+    }
+    el("payRate").disabled = (preset !== "custom");
+  }
+
+  /* ---------- 05 4대보험 ---------- */
+  function calcIns(){
+    var w = num(el("insWage"));
+    var pBase = Math.min(Math.max(w, 410000), 6590000);
+    var pension = Math.floor(pBase * 0.0475);
+    var health = Math.floor(w * 0.03595);
+    var care = Math.floor(health * 0.1314);
+    var emp = Math.floor(w * 0.009);
+    var stable = Math.floor(w * Number(el("insSize").value)/100);
+    var ind = Math.floor(w * num(el("insInd"))/100);
+    var worker = pension + health + care + emp;
+    var employer = pension + health + care + emp + stable + ind;
+    var totalCost = w + employer;
+
+    setMoney("insOutPension", pension*2);
+    setMoney("insOutHealth", health*2);
+    setMoney("insOutCare", care*2);
+    setMoney("insOutEmp", emp*2);
+    setMoney("insOutStable", stable);
+    setMoney("insOutInd", ind);
+    setMoney("insOutWorker", worker);
+    setMoney("insOutEmployer", employer);
+    setMoney("insOutTotalCost", totalCost);
+    live("사업주 총 인건비", won(totalCost) + "원");
+    el("insOutRateFoot").innerHTML = "급여 " + won(w) + "원에 사업주가 <b>" + won(employer)
+      + "원(" + pct(w>0?employer/w:NaN) + ")</b>을 더 내고, 근로자는 " + won(worker) + "원이 공제됩니다.";
+
+    var start = el("insStart").value, end = el("insEnd").value;
+    var days = 0;
+    if(start && end){
+      var d1 = Date.parse(start), d2 = Date.parse(end);
+      if(isFinite(d1) && isFinite(d2) && d2 >= d1){ days = Math.round((d2-d1)/86400000) + 1; }
+    }
+    var avgTotal = num(el("insAvgTotal"));
+    var period = num(el("insPeriodDays")) || 92;
+    var avgDaily = avgTotal/period;
+    var severance = days >= 365 ? avgDaily*30*days/365 : 0;
+
+    setText("insOutDays", days ? nf.format(days) + "일" : "—");
+    setMoney("insOutAvg", avgDaily);
+    setMoney("insOutMonthly", avgDaily*30/12);
+    setMoney("insOutSeverance", severance);
+    var sevFoot = el("insOutSevFoot");
+    if(days && days < 365){
+      sevFoot.innerHTML = "<b>근속 " + nf.format(days) + "일</b> — 1년 미만이라 퇴직금 지급 대상이 아닙니다.";
+    } else if(days){
+      sevFoot.innerHTML = "근속 " + nf.format(days) + "일, 1일 평균임금 " + won(avgDaily)
+        + "원 기준입니다. 근속 1년당 30일분이 쌓입니다.";
+    } else {
+      sevFoot.textContent = "입사일과 퇴사일을 넣으면 근속일수를 계산합니다.";
+    }
+  }
+
+  /* ---------- 06 목표 ---------- */
+  function calcGoal(){
+    var net = num(el("goalNet"));
+    var rate = Number(el("goalRate").value)/100;
+    var gross = rate > 0 && rate < 1 ? net/(1-rate) : net;
+    var wh = withhold(gross, rate*10/11);
+    var realNet = gross - wh.total;
+    var unit = num(el("goalUnit"));
+    var count = unit > 0 ? Math.ceil(gross/unit) : 0;
+    var vat = el("goalVat").checked ? Math.round(gross*0.1) : 0;
+
+    setMoney("goalOutGross", gross);
+    setMoney("goalOutWh", wh.total);
+    setMoney("goalOutNet", realNet);
+    setMoney("goalOutInvoice", gross + vat);
+    setText("goalOutCount", count ? nf.format(count) + "건" : "—");
+    setMoney("goalOutYear", gross*12);
+    live("필요 계약금액", won(gross) + "원");
+    el("goalOutFoot").innerHTML = "월 " + won(realNet) + "원을 받으려면 계약금액 " + won(gross)
+      + "원이 필요합니다. 건당 " + won(unit) + "원이면 <b>" + (count||"—") + "건</b>입니다.";
+  }
+
+  /* ---------- tabs ---------- */
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(id){
+    panels.forEach(function(p){ p.classList.toggle("is-on", p.id === id); });
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    var calc = CALC[id];
+    if(calc) calc();
+    try { window.sessionStorage.setItem("ch1:tab", id); } catch(e){}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectTab(t.getAttribute("data-tab")); });
+    t.addEventListener("keydown", function(ev){
+      var k = ev.key, j = -1;
+      if(k === "ArrowRight") j = (i+1) % tabs.length;
+      else if(k === "ArrowLeft") j = (i-1+tabs.length) % tabs.length;
+      else if(k === "Home") j = 0;
+      else if(k === "End") j = tabs.length-1;
+      if(j >= 0){ ev.preventDefault(); tabs[j].focus(); selectTab(tabs[j].getAttribute("data-tab")); }
+    });
+  });
+
+  /* ---------- wiring ---------- */
+  var CALC = {
+    "p-vat": calcVat,
+    "p-wt": calcWt,
+    "p-quote": calcQuote,
+    "p-pay": calcPay,
+    "p-ins": calcIns,
+    "p-goal": calcGoal
+  };
+
+  function recalcFor(node){
+    var panel = node.closest ? node.closest(".panel") : null;
+    if(panel && CALC[panel.id]) CALC[panel.id]();
+  }
+  function onField(ev){
+    var t = ev.target;
+    if(!t || !t.matches || !t.matches("input, select")) return;
+    if(t.matches("[data-num]") && t.type === "text") fmtDigits(t);
+    if(t.id && !t.readOnly && !t.disabled){ store.set(t.id, t.type === "checkbox" ? (t.checked ? "1":"0") : t.value); }
+    recalcFor(t);
+  }
+  document.addEventListener("input", onField, false);
+  document.addEventListener("change", onField, false);
+
+  document.querySelectorAll("[data-vatmode]").forEach(function(b){
+    b.addEventListener("click", function(){ setVatMode(b.getAttribute("data-vatmode"), true); });
+  });
+  document.querySelectorAll("[data-wtmode]").forEach(function(b){
+    b.addEventListener("click", function(){ setWtMode(b.getAttribute("data-wtmode"), true); });
+  });
+
+  /* defaults + restore */
+  var defaults = new Map();
+  var keeps = Array.prototype.slice.call(document.querySelectorAll("[data-keep]"));
+  keeps.forEach(function(node){
+    defaults.set(node, node.type === "checkbox" ? node.checked : node.value);
+    var saved = store.get(node.id);
+    if(saved === null) return;
+    if(node.type === "checkbox"){ node.checked = (saved === "1"); }
+    else { node.value = saved; }
+  });
+
+  /* reset */
+  document.querySelectorAll("[data-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = btn.closest(".panel");
+      if(!panel) return;
+      panel.querySelectorAll("[data-keep]").forEach(function(node){
+        var d = defaults.get(node);
+        if(d === undefined) return;
+        if(node.type === "checkbox"){ node.checked = d; } else { node.value = d; }
+        store.del(node.id);
+      });
+      if(panel.id === "p-vat"){ vatMode = "supply"; setVatMode("supply", false); }
+      if(panel.id === "p-wt"){ wtMode = "gross"; setWtMode("gross", false); }
+      if(CALC[panel.id]) CALC[panel.id]();
+    });
+  });
+
+  /* theme */
+  var themeBtn = el("themeBtn"), themeIcon = el("themeIcon"), themeLabel = el("themeLabel");
+  var modes = ["auto","light","dark"];
+  var cur = store.get("theme") || "auto";
+  function applyTheme(m){
+    if(m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    themeIcon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    themeLabel.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    store.set("theme", m);
+    cur = m;
+  }
+  applyTheme(cur);
+  if(themeBtn){
+    themeBtn.addEventListener("click", function(){
+      applyTheme(modes[(modes.indexOf(cur)+1) % modes.length]);
+      try {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if(meta){ meta.setAttribute("content", cur === "dark" ? "#0d1614" : "#10241d"); }
+      } catch(e){}
+    });
+  }
+
+  /* init */
+  var savedTab = null;
+  try { savedTab = window.sessionStorage.getItem("ch1:tab"); } catch(e){}
+  calcVat(); calcWt(); calcQuote(); calcPay(); calcIns(); calcGoal();
+  selectTab(savedTab && document.getElementById(savedTab) ? savedTab : "p-vat");
+})();
+</script>
+</body>
+</html>

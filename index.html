@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow">
+<meta name="description" content="실무서식랩 / WorkSheetLab — 프리랜서·1인사업자를 위한 무료 웹 계산기. 한국어 6종, English 4종. 회원가입·설치 없이 바로 계산.">
+<title>실무서식랩 · WorkSheetLab — Free Calculators</title>
+<style>
+  :root { --bg:#f4fbf6; --fg:#10241d; --card:#ffffff; --line:#cfe3d6; --accent:#0f5c43; --accent2:#155f63; --muted:#4d6659; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1a15; --fg:#e8f4ec; --card:#132720; --line:#27463a; --accent:#4fc593; --accent2:#63c6cf; --muted:#9bb7a8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+         background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.5; }
+  main { width:100%; max-width:680px; }
+  h1 { font-size:clamp(24px,5vw,34px); margin:0 0 6px; letter-spacing:-0.02em; }
+  .sub { margin:0 0 28px; color:var(--muted); font-size:16px; }
+  .grid { display:grid; gap:14px; grid-template-columns:1fr 1fr; }
+  @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+  a.card { display:block; padding:22px 20px; border:1px solid var(--line); border-radius:16px; background:var(--card);
+           text-decoration:none; color:inherit; transition:border-color .15s, transform .15s; }
+  a.card:hover, a.card:focus-visible { border-color:var(--accent); transform:translateY(-1px); outline:none; }
+  a.card .lang { font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--accent); }
+  a.card.en .lang { color:var(--accent2); }
+  a.card .title { font-size:19px; font-weight:700; margin:6px 0 4px; }
+  a.card .desc { font-size:14px; color:var(--muted); }
+  footer { margin-top:26px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>실무서식랩 · WorkSheetLab</h1>
+  <p class="sub">프리랜서·1인사업자를 위한 무료 웹 계산기 — 회원가입도 설치도 없이 바로.</p>
+  <div class="grid">
+    <a class="card kr" href="./kr/">
+      <div class="lang">한국어 · KR</div>
+      <div class="title">1인사업자 실무 계산기 6종</div>
+      <div class="desc">부가세 · 원천징수(3.3%↔2.2%) · 견적가 역산 · 정산 실수령 · 4대보험·퇴직금 · 목표 매출</div>
+    </a>
+    <a class="card en" href="./en/">
+      <div class="lang">ENGLISH · EN</div>
+      <div class="title">Free Finance Calculators (4)</div>
+      <div class="desc">Quarterly tax reserve · Hourly rate &amp; margin · Cash runway &amp; break-even · Net income per invoice</div>
+    </a>
+  </div>
+  <footer>실무서식랩 · WorkSheetLab — 모든 계산은 브라우저 안에서만 실행되며 입력값은 기기에만 저장됩니다.</footer>
+</main>
+</body>
+</html>
