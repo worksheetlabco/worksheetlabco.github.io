@@ -331,7 +331,14 @@
   .about .more a{color:var(--ink-2)}
   .pagefoot{max-width:1032px;margin:14px auto 0;padding:0 14px;font-size:10.5px;color:var(--ink-3);line-height:1.7}
   .pagefoot b{color:var(--ink-2)}
-  @media print{.topbar,.tabs,.themeBtn,.cta,.lineup,.about{display:none}body{background:#fff}}
+
+  /* ---------- directory badges ---------- */
+  .listed{max-width:1032px;margin:20px auto 0;padding:16px 14px 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
+  .listed a{display:inline-block;line-height:0;border-radius:9px;transition:opacity .15s}
+  .listed a:hover{opacity:.85}
+  .listed img{height:36px;width:auto;display:block}
+  @media (max-width:520px){.listed{gap:8px 10px;padding-top:14px}.listed img{height:30px}}
+  @media print{.topbar,.tabs,.themeBtn,.cta,.lineup,.about,.listed{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -804,6 +811,11 @@
 <p class="pagefoot">
   <b>Estimates, not tax or legal advice.</b> The tax figures use US federal rules as a reference and change with the tax code — check IRS guidance or your accountant before filing. Rules differ by country; the rate, runway or take-home figures are arithmetic you can apply anywhere.
 </p>
+
+<footer class="listed" aria-label="Directory listings">
+  <a href="https://www.quicktoolz.com/products/worksheetlab" target="_blank" rel="noopener"><img src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" /></a>
+  <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54" /></a>
+</footer>
 
 <noscript><p style="padding:16px;font-size:13px">These calculators need JavaScript. Please enable it in your browser settings.</p></noscript>
 
