@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="4월·10월 예정고지로 미리 낸 부가세(기납부세액)를 1월 확정신고 때 빼지 않으면 세금을 두 번 내게 됩니다. 직전 과세기간 납부세액의 50%로 고지되는 예정고지 구조와 고지서 발부·납부기한, 홈택스 납부내역 조회부터 신고서 '예정고지세액' 칸 확인까지 3단계, 고지되지 않는 경우(50만원 미만·간이과세자)와 체크대장 엑셀에서 자동 차감하는 방법을 예시 숫자로 정리했습니다.">
+<meta name="keywords" content="예정고지, 기납부세액, 부가세 예정고지, 4월 예정고지, 10월 예정고지, 부가세 확정신고, 예정고지세액, 홈택스 납부내역, 간이과세자 예정부과, 소상공인 부가세, 부가가치세법 제48조">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='19' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3EGDE%3C/text%3E%3C/svg%3E">
+<title>예정고지 낸 거 빼먹으면 세금 두 번 내요 — 4월·10월 기납부세액, 1월 확정신고 전 체크</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="예정고지 낸 거 빼먹으면 세금 두 번 내요 — 기납부세액 차감">
+<meta property="og:description" content="4월·10월 예정고지로 미리 낸 부가세는 1월 확정신고 때 반드시 빼야 합니다. 고지 구조와 체크 순서 3단계, 고지되지 않는 경우를 정리했습니다.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/guide/prepaid-vat/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/guide/prepaid-vat/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="예정고지 낸 거 빼먹으면 세금 두 번 내요">
+<meta name="twitter:description" content="4월·10월 예정고지 기납부세액을 1월 확정신고에서 차감하는 구조와 체크 순서 3단계를 정리.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "예정고지 낸 거 빼먹으면 세금 두 번 내요 — 4월·10월 기납부세액, 1월 확정신고 전 체크",
+  "description": "4월·10월 예정고지로 미리 낸 부가세(기납부세액)를 확정신고 때 차감하지 않으면 세금을 두 번 내게 됩니다. 부가가치세법 제48조의 예정고지 구조와 고지서 발부·납부기한, 홈택스 납부내역 조회부터 신고서 '예정고지세액' 칸 확인까지의 체크 순서, 고지되지 않는 경우를 예시 숫자로 정리한 참고 가이드입니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "실무서식랩",
+    "url": "https://worksheetlabco.github.io/kr/",
+    "logo": { "@type": "ImageObject", "url": "https://worksheetlabco.github.io/assets/logo-512.png", "width": 512, "height": 512 }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://worksheetlabco.github.io/kr/guide/prepaid-vat/" },
+  "about": "부가가치세 예정고지와 기납부세액 차감"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "4월·10월에 예정고지로 낸 세금은 어디서 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "홈택스(손택스)의 납부내역 조회에서 4월·10월에 부가가치세로 낸 금액을 확인할 수 있습니다. 세무서에서 발송한 예정고지 납부고지서를 보관해 두었다면 고지 금액과 납부기한을 바로 대조할 수 있고, 확정신고서에는 예정고지세액 칸이 따로 있어 자동으로 불러온 금액과 실제 납부액을 비교할 수 있습니다. 4월·10월에 낸 금액은 예정신고분이 아니라 예정고지분이므로, 확정신고에서 기납부세액으로 차감해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예정고지 금액은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개인사업자와 직전 과세기간 공급가액 합계액이 1억 5천만원 미만인 법인사업자는 예정신고 대신 예정고지를 받습니다. 금액은 직전 과세기간에 낸 납부세액의 50퍼센트이고 1천원 미만 단수는 버립니다(부가가치세법 제48조 제3항, 시행령 제90조 제4항). 고지서는 1기분이 4월 1일부터 4월 10일까지, 2기분이 10월 1일부터 10월 10일까지 발부되고 납부기한은 각각 4월 25일, 10월 25일입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예정고지를 안 내면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예정고지는 고지서에 적힌 납부기한까지 내야 하는 세금입니다. 기한을 넘기면 국세기본법 제47조의5에 따른 납부지연 가산세가 붙습니다. 예정고지 대상자는 예정신고 의무가 없지만, 고지된 세액 자체는 확정신고 때 기납부세액으로 인정되므로 이미 낸 금액을 신고서에서 다시 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매출이 줄었는데 예정고지를 그대로 내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예정고지 대상자라도 휴업이나 사업 부진으로 예정신고기간의 공급가액 또는 납부세액이 직전 과세기간의 3분의 1에 미달하거나 조기환급을 받으려는 경우에는 예정신고를 할 수 있습니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 이 경우 예정고지는 취소되고, 실제 실적대로 계산해 낸 세액이 기납부세액이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자도 예정고지서가 오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "간이과세자는 1년을 과세기간으로 하여 다음 해 1월 25일까지 한 번 신고하므로 4월·10월 예정고지 구조가 아닙니다. 다만 간이과세자에게도 직전 과세기간 납부세액의 50퍼센트를 7월 25일까지 예정부과하는 제도가 있고(부가가치세법 제66조, 50만원 미만이면 징수하지 않음), 예정부과기간(1월 1일~6월 30일)에 세금계산서를 발급한 간이과세자는 7월 25일까지 예정신고·납부해야 합니다. 이렇게 낸 세액은 다음 해 1월 확정신고에서 공제합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환급받을 상황인데 예정고지를 냈다면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "확정신고에서 계산한 납부(환급)세액에서 이미 낸 예정고지 세액을 빼면 됩니다. 계산 결과가 환급이면 이미 낸 만큼 환급액이 늘어납니다. 예를 들어 확정신고 계산에서 20만원 환급이 나오고 10월 예정고지로 64만원을 냈다면, 최종 환급 예상액은 84만원이 됩니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무서식랩", "item": "https://worksheetlabco.github.io/kr/" },
+    { "@type": "ListItem", "position": 2, "name": "부가세 가이드", "item": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+    { "@type": "ListItem", "position": 3, "name": "예정고지 낸 거 빼먹으면 세금 두 번 내요" }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (계산기 페이지와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  html[data-theme="dark"] .seal{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{color:#08130f}}
+  .brand .bname{margin:0;font-size:15px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--ink-3);margin:0 0 12px;line-height:1.5}
+  .crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb span.sep{color:var(--ink-3);opacity:.7}
+
+  article{display:grid;gap:14px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:var(--shadow);min-width:0;
+  }
+  @media (min-width:640px){.card{padding:24px 24px 26px}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 9px;margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:23px;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
+  @media (min-width:640px){h1{font-size:28px}}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font-size:11px;color:var(--ink-3);
+    font-family:var(--font-mono);letter-spacing:.01em;
+  }
+  .lead{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+  .lead b{color:var(--ink)}
+
+  h2{
+    margin:26px 0 10px;font-size:16px;line-height:1.45;letter-spacing:-.015em;
+    padding-top:16px;border-top:1px solid var(--line);word-break:keep-all;
+  }
+  h2 .no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);
+    margin-right:7px;letter-spacing:.06em;
+  }
+  h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.01em;word-break:keep-all}
+  p{margin:0 0 11px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  p b,li b{color:var(--ink);font-weight:700}
+  ul,ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  li{margin-bottom:5px;word-break:keep-all}
+  .q{
+    margin:0 0 12px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.7;color:var(--ink);word-break:keep-all;
+  }
+  .q b{font-weight:700}
+  article p a, .disc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+  /* 표 */
+  .tablewrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);margin:0 0 12px;max-width:100%;
+  }
+  table.cmp{
+    width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink);
+  }
+  table.cmp th,table.cmp td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);
+    vertical-align:top;line-height:1.6;word-break:keep-all;
+  }
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05)}
+  table.cmp thead th.simple{color:var(--accent);background:rgba(15,92,67,.1)}
+  table.cmp td:first-child,table.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:24%}
+  table.cmp td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tnote{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:-4px 0 12px}
+
+  /* 계산 예시 영수증 */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 15px 20px;margin:0 0 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rlabel{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase;margin:0 0 9px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12px;
+  }
+  .row span:first-child{color:var(--paper-ink-2);min-width:0;word-break:keep-all}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:4px;padding-top:10px;font-size:12.5px}
+  .row.total span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:17px;font-weight:700;color:var(--paper-ink)}
+  .rfoot{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+
+  .warnbox{
+    border:1px dashed color-mix(in srgb, var(--warn) 45%, transparent);
+    background:color-mix(in srgb, var(--warn) 9%, transparent);
+    border-radius:11px;padding:12px 13px;margin:0 0 14px;
+  }
+  .warnbox p{margin:0;font-size:12px;line-height:1.75;color:var(--ink)}
+  .warnbox p+p{margin-top:6px}
+
+  /* FAQ */
+  details.faq{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;padding:0 13px;overflow:hidden}
+  details.faq>summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:700;color:var(--ink);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.6;word-break:keep-all;
+  }
+  details.faq>summary::-webkit-details-marker{display:none}
+  details.faq>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px;flex:0 0 auto}
+  details.faq[open]>summary::after{content:"−"}
+  details.faq .ans{padding:0 0 13px;font-size:12px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  details.faq .ans b{color:var(--ink)}
+
+  /* CTA */
+  .cta{
+    display:grid;gap:10px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);margin:4px 0 0;
+  }
+  .cta .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;
+  }
+  .cta h2{margin:2px 0 0;font-size:15.5px;line-height:1.45;border-top:0;padding-top:0;letter-spacing:-.01em;word-break:keep-all}
+  .cta p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+    line-height:1.35;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0}
+
+  .disc{
+    margin:4px 0 0;padding:13px 14px;border-radius:11px;background:var(--paper-2);
+    font-size:11px;line-height:1.75;color:var(--ink-2);border:1px solid var(--line);word-break:keep-all;
+  }
+  .disc b{color:var(--ink)}
+  .rel{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+  a.relcard{
+    display:grid;gap:3px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0;
+  }
+  a.relcard:hover,a.relcard:focus-visible{border-color:var(--accent);outline:none}
+  .relcard .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .relcard strong{font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .relcard .desc{font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .relcard .go{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+
+  .pagefoot{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;text-align:center}
+  .pagefoot a{color:var(--ink-2)}
+
+  @media print{.topbar,.cta,.rel,.themeBtn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/kr/">
+      <div class="seal" aria-hidden="true">GDE</div>
+      <div>
+        <div class="bname">실무서식랩 부가세 가이드</div>
+        <p>신고 전에 읽는 계산 구조</p>
+      </div>
+    </a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="/kr/">실무서식랩</a>
+    <span class="sep">›</span>
+    <span>부가세 가이드</span>
+    <span class="sep">›</span>
+    <span>예정고지·기납부세액</span>
+  </nav>
+
+  <article>
+    <div class="card">
+      <span class="kicker">부가세 · 기납부세액</span>
+      <h1>예정고지 낸 거 빼먹으면 세금 두 번 내요</h1>
+      <p class="meta">
+        <span>2026-12-17 기준</span>
+        <span>읽는 시간 약 7분</span>
+        <span>부가가치세법 제48조</span>
+      </p>
+      <p class="lead">
+        <b>4월·10월 예정고지 기납부세액</b> 정리 —
+        1월 부가세 확정신고를 하다 보면 가장 자주 나오는 질문이 이것입니다.
+        <b>“10월에 세무서에서 고지서 날아와서 낸 돈인데, 1월에 또 계산해야 하나요?”</b>
+        이미 낸 세금은 <b>확정신고 때 반드시 빼야</b> 합니다. 빼는 자리를 놓치면 같은 세금을 두 번 내게 되고,
+        반대로 잘못 이중으로 계산하면 낼 필요 없는 돈을 더 준비하게 됩니다.
+        이 글은 <b>예정고지가 무엇이고, 확정신고 전에 어디를 어떤 순서로 확인해야 하는지</b>를 예시 숫자로 정리했습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span> 예정고지란 — 4월과 10월에 미리 고지되는 세금</h2>
+      <p>
+        부가가치세는 6개월을 과세기간으로 하고, 그 중간 3개월을 예정신고기간으로 둡니다.
+        <b>법인사업자</b>는 4월·10월에 예정신고서를 내지만, <b>개인사업자</b>는 신고서를 쓰는 대신
+        세무서가 직전 과세기간에 낸 세액의 절반을 계산해 <b>고지서로 보내는 방식</b>을 씁니다(부가가치세법 제48조 제3항).
+        이것이 <b>예정고지</b>이고, 이렇게 낸 세액이 확정신고에서 빼는 <b>기납부세액</b>입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">예정신고기간</th>
+              <th scope="col" class="simple">고지서 발부 · 납부기한</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1기 예정 (4월)</td>
+              <td>1. 1. ~ 3. 31.</td>
+              <td class="simple">4. 1. ~ 4. 10. 발부 → <b>4. 25.까지 납부</b></td>
+            </tr>
+            <tr>
+              <td>2기 예정 (10월)</td>
+              <td>7. 1. ~ 9. 30.</td>
+              <td class="simple">10. 1. ~ 10. 10. 발부 → <b>10. 25.까지 납부</b></td>
+            </tr>
+            <tr>
+              <td>1기 확정 (7월)</td>
+              <td>1. 1. ~ 6. 30.</td>
+              <td class="simple">7. 25.까지 신고·납부 (4월 예정고지분 차감)</td>
+            </tr>
+            <tr>
+              <td>2기 확정 (1월)</td>
+              <td>7. 1. ~ 12. 31.</td>
+              <td class="simple">다음 해 1. 25.까지 신고·납부 (10월 예정고지분 차감)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">근거: 부가가치세법 제48조 제1항·제3항, 시행령 제90조 제5항(고지서 발부 기간). 2026-12-17 확인.</p>
+
+      <h3>금액은 ‘직전 과세기간 납부세액의 50%’</h3>
+      <p>
+        예정고지 금액은 <b>직전 과세기간에 낸 납부세액의 50퍼센트</b>로 정해지고, 1천원 미만 단수는 버립니다.
+        올해 매출이 늘었든 줄었든 <b>지난 반기 실적</b>을 기준으로 계산된다는 점이 중요합니다.
+        그래서 10월 고지서 금액은 7~9월 실적이 아니라 <b>1~6월에 낸 세금의 절반</b>입니다.
+      </p>
+      <p>
+        대상은 <b>개인사업자</b>와 <b>직전 과세기간 공급가액 합계액이 1억 5천만 원 미만인 법인사업자</b>입니다(시행령 제90조 제4항).
+        규모가 큰 법인은 예정고지가 아니라 예정신고 대상입니다.
+      </p>
+
+      <div class="receipt">
+        <p class="rlabel">예시 · 10월 예정고지 (가상의 숫자)</p>
+        <div class="row"><span>1기(1~6월) 확정신고에서 낸 납부세액</span><span class="v">1,280,000원</span></div>
+        <div class="row"><span>예정고지 비율</span><span class="v">× 50%</span></div>
+        <div class="row total"><span>10월 25일까지 납부할 고지세액</span><span class="v">640,000원</span></div>
+        <p class="rfoot">
+          이 640,000원이 1월 확정신고에서 빼는 <b>기납부세액</b>입니다.
+          고지서를 받지 못했더라도 홈택스 납부내역에 남아 있으니, 1월 신고 전에 반드시 확인하세요.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span> 확정신고에서는 ‘전체 세액 − 이미 낸 세액’만 냅니다</h2>
+      <p>
+        1월(2기 확정신고)에는 <b>7~12월 전체</b> 매출·매입으로 세액을 계산합니다.
+        여기서 10월에 미리 낸 예정고지 세액을 빼고, 남은 금액만 납부합니다.
+        순서를 식으로 쓰면 아래 세 줄입니다.
+      </p>
+      <ol>
+        <li><b>매출세액</b> = 7~12월 과세매출 공급가액 × 10%</li>
+        <li><b>예상 납부세액</b> = 매출세액 − 공제 매입세액 − 신용카드 매출세액공제 등</li>
+        <li><b>최종 납부(환급)세액</b> = 예상 납부세액 − <b>예정고지 기납부세액</b></li>
+      </ol>
+
+      <div class="receipt">
+        <p class="rlabel">예시 · 2기 확정신고 (가상의 숫자)</p>
+        <div class="row"><span>2기(7~12월) 매출세액</span><span class="v">3,200,000원</span></div>
+        <div class="row"><span>공제 매입세액</span><span class="v">− 1,300,000원</span></div>
+        <div class="row"><span>신용카드 매출세액 공제</span><span class="v">− 100,000원</span></div>
+        <div class="row"><span>예상 납부세액</span><span class="v">1,800,000원</span></div>
+        <div class="row"><span>10월 예정고지로 이미 낸 세액</span><span class="v">− 640,000원</span></div>
+        <div class="row total"><span>최종 납부 예상액</span><span class="v">1,160,000원</span></div>
+        <p class="rfoot">
+          마지막 줄을 빼먹으면 1,800,000원을 납부하게 됩니다. 이미 낸 640,000원이 그대로 남아
+          <b>같은 세금을 두 번 내는 셈</b>이 됩니다.
+        </p>
+      </div>
+
+      <div class="warnbox">
+        <p><b>환급일 때는 반대 방향으로 커집니다.</b> 확정신고 계산에서 환급이 나오면, 이미 낸 예정고지 세액은 환급액에 더해집니다. 예를 들어 계산 결과가 20만 원 환급이고 10월에 64만 원을 냈다면, 최종 환급 예상액은 84만 원입니다. 환급 신고에서도 기납부세액 칸은 그대로 채워야 합니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span> 신고 전 체크 순서 3단계</h2>
+      <p>
+        확정신고 화면을 열기 전에 <b>낸 금액을 먼저 확인</b>하는 것이 요령입니다.
+        순서를 바꾸면 신고서를 고쳐 쓰게 됩니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">순서</th>
+              <th scope="col">할 일</th>
+              <th scope="col" class="simple">확인 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 조회</td>
+              <td>홈택스(손택스)에서 4월·10월 부가세 납부내역 조회</td>
+              <td class="simple">예정고지분이 있는지, 납부 완료 금액이 얼마인지</td>
+            </tr>
+            <tr>
+              <td>② 차감</td>
+              <td>예상세액에서 기납부세액 빼기</td>
+              <td class="simple">매출세액 − 매입세액 − 공제 → − 기납부세액</td>
+            </tr>
+            <tr>
+              <td>③ 확인</td>
+              <td>신고서의 ‘예정고지세액’ 칸 확인 후 제출</td>
+              <td class="simple">자동으로 불러온 금액 = 실제 납부액인지</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">세무서 발송 고지서를 보관해 두었다면 ①·③을 고지서 금액과 바로 대조할 수 있습니다. 2026-12-17 확인.</p>
+
+      <h3>① 홈택스에서 납부내역 조회하기</h3>
+      <p>
+        홈택스에 로그인해 <b>납부내역 조회</b>에서 4월·10월에 부가가치세로 낸 금액을 확인합니다.
+        예정고지서는 우편·전자문서로 오지만, 고지서를 잃어버렸거나 종이로만 받아 기억이 나지 않는 경우가 많습니다.
+        <b>납부일과 금액</b>을 먼저 적어 두면 신고서를 쓸 때 흔들리지 않습니다.
+      </p>
+
+      <h3>② 예상세액에서 기납부세액 차감하기</h3>
+      <p>
+        7~12월 실적으로 계산한 예상 납부세액에서 확인한 금액을 뺍니다.
+        여기서 한 가지 주의할 점 — <b>예정고지는 매입세액 공제와 다른 항목</b>입니다.
+        매입세액과 신용카드 공제를 모두 반영한 <b>마지막 단계</b>에서 빼야 합니다.
+        중간에서 빼면 공제 순서가 꼬여 실제 납부액과 어긋납니다.
+      </p>
+
+      <h3>③ 신고서 ‘예정고지세액’ 칸 확인하기</h3>
+      <p>
+        홈택스 확정신고서에는 <b>예정고지세액</b> 칸이 따로 있습니다.
+        대부분 자동으로 불러오지만, <b>실제 납부한 금액과 같은지</b>는 마지막에 한 번 더 봐야 합니다.
+        일부만 납부했거나 납부 후 경정이 있었다면 금액이 달라질 수 있습니다.
+      </p>
+
+      <div class="warnbox">
+        <p><b>4월·10월에 낸 세금을 ‘예정신고 납부’로 착각하지 마세요.</b> 개인사업자의 4월·10월 납부는 예정고지분이고, 확정신고에서 기납부세액으로 차감하는 항목입니다. 반대로 사업 부진으로 예정신고를 했다면 그 납부액도 기납부세액으로 인정됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span> 고지서가 오지 않는 경우 — 소액·유형전환·간이과세</h2>
+      <p>
+        예정고지 대상이어도 <b>징수할 금액이 50만 원 미만이면 고지되지 않습니다</b>(부가가치세법 제48조 제3항 제1호).
+        ‘고지서가 안 왔다’는 것이 ‘낼 세금이 없다’는 뜻은 아니라는 점이 헷갈리는 지점입니다.
+        고지가 없었으니 확정신고에서 뺄 기납부세액도 없고, 1월에 전체 세액을 한 번에 내게 됩니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">예정고지</th>
+              <th scope="col" class="simple">확정신고에서</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>고지세액 50만 원 미만</td>
+              <td>고지하지 않음</td>
+              <td class="simple">기납부세액 0원 — 전체 세액 납부</td>
+            </tr>
+            <tr>
+              <td>간이과세자 → 일반과세자 전환</td>
+              <td>고지하지 않음</td>
+              <td class="simple">기납부세액 0원</td>
+            </tr>
+            <tr>
+              <td>휴업·사업 부진·조기환급</td>
+              <td>예정신고로 대체 (고지 취소)</td>
+              <td class="simple">예정신고로 낸 세액을 차감</td>
+            </tr>
+            <tr>
+              <td>간이과세자</td>
+              <td>7월 예정부과·예정신고</td>
+              <td class="simple">1월 확정신고에서 공제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">근거: 부가가치세법 제48조 제3항·제4항, 제66조, 시행령 제90조 제6항. 2026-12-17 확인.</p>
+
+      <h3>간이과세자는 신고 달력이 다릅니다</h3>
+      <p>
+        간이과세자는 1년(1. 1.~12. 31.)을 과세기간으로 하여 <b>다음 해 1월 25일까지 한 번</b> 신고합니다.
+        그래서 4월·10월 예정고지 구조가 아닙니다.
+        다만 <b>7월 1일 기준으로 간이과세자에서 일반과세자로 전환된 사업자</b>와
+        <b>예정부과기간(1. 1.~6. 30.)에 세금계산서를 발급한 간이과세자</b>는 7월 25일까지 예정신고·납부해야 하고,
+        그 세액은 1월 확정신고에서 공제합니다.
+      </p>
+      <p>
+        간이과세자에게도 직전 과세기간 납부세액의 50퍼센트를 7월 25일까지 예정부과하는 제도가 있습니다(부가가치세법 제66조).
+        이때도 <b>50만 원 미만이면 징수하지 않습니다</b>. 간이과세자의 공제 구조 자체는
+        <a href="/kr/guide/simplified-vat/">간이과세자 매입세액 공제, 왜 0.5%인가</a>에서 더 자세히 다뤘습니다.
+      </p>
+
+      <div class="warnbox">
+        <p><b>과세유형이 바뀐 해는 특히 조심하세요.</b> 1월에 간이과세자였는데 7월부터 일반과세자가 되었다면, 4월 예정고지는 없었지만 10월 예정고지는 있을 수 있습니다. 유형이 바뀐 해의 신고서는 기납부세액 칸을 눈으로 확인하는 것이 가장 확실합니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">05</span> 체크대장 엑셀에서는 ‘예정고지 기납부세액’ 한 칸으로 끝</h2>
+      <p>
+        신고 직전에 영수증과 고지서를 뒤지는 대신, 장부 파일에 <b>이미 낸 금액을 한 번 적어 두면</b> 최종 납부세액까지 자동으로 내려갑니다.
+        소상공인 부가세·적격증빙 예상세액 체크대장은 <b>설정 시트</b>와 <b>대시보드</b>가 이렇게 연결되어 있습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">위치</th>
+              <th scope="col">칸</th>
+              <th scope="col" class="simple">역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>과세유형_공제기준_설정</td>
+              <td>⑦ 예정고지 · 기납부세액 (B13)</td>
+              <td class="simple">4월·10월(간이과세자는 7월 예정부과분) 이미 낸 금액 입력</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>⑦ 예정고지 · 기납부세액</td>
+              <td class="simple">설정 시트 값을 그대로 가져옴</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>⑧ 최종 예상 납부(환급) 세액</td>
+              <td class="simple">⑥ 예상 납부(환급) 세액 − ⑦</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">설정 시트 B13에 0을 넣어 두면 차감 없이 계산됩니다. 금액을 바꾸면 대시보드와 분기별 추이요약이 바로 다시 계산됩니다. 2026-12-17 확인.</p>
+
+      <div class="receipt">
+        <p class="rlabel">체크대장에 넣으면 (같은 가상의 숫자)</p>
+        <div class="row"><span>⑥ 예상 납부(환급) 세액</span><span class="v">1,800,000원</span></div>
+        <div class="row"><span>⑦ 예정고지 · 기납부세액 (B13에 640,000 입력)</span><span class="v">− 640,000원</span></div>
+        <div class="row total"><span>⑧ 최종 예상 납부(환급) 세액</span><span class="v">1,160,000원</span></div>
+        <p class="rfoot">
+          신고서에 적을 금액을 파일에서 먼저 확인해 두면, 홈택스 화면과 숫자를 대조하기만 하면 됩니다.
+          간이과세자는 환급이 없으므로 0원 아래로 내려가지 않게 계산됩니다.
+        </p>
+      </div>
+
+      <h3>함께 보면 좋은 항목</h3>
+      <p>
+        기납부세액을 빼기 전 숫자가 실제보다 크게 잡혀 있으면, 차감해도 납부액이 어긋납니다.
+        <b>증빙이 있어도 공제되지 않는 지출</b>이 섞여 있는지 먼저 확인하세요 —
+        접대비·비영업용 소형승용차·면세사업 관련 지출은
+        <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>에서 정리했습니다.
+        예상세액 자체를 과세유형별로 비교하려면
+        <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰면 됩니다. 회원가입 없이 이 기기에서만 계산됩니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">06</span> 자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>4월·10월에 예정고지로 낸 세금은 어디서 확인하나요?</summary>
+        <div class="ans">홈택스(손택스)의 납부내역 조회에서 4월·10월에 부가가치세로 낸 금액을 확인할 수 있습니다. 세무서에서 발송한 예정고지 납부고지서를 보관해 두었다면 고지 금액과 납부기한을 바로 대조할 수 있고, 확정신고서에는 예정고지세액 칸이 따로 있어 자동으로 불러온 금액과 실제 납부액을 비교할 수 있습니다. 4월·10월에 낸 금액은 예정신고분이 아니라 예정고지분이므로, 확정신고에서 기납부세액으로 차감해야 합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>예정고지 금액은 어떻게 정해지나요?</summary>
+        <div class="ans">개인사업자와 직전 과세기간 공급가액 합계액이 1억 5천만 원 미만인 법인사업자는 예정신고 대신 예정고지를 받습니다. 금액은 직전 과세기간에 낸 납부세액의 50퍼센트이고 1천원 미만 단수는 버립니다(부가가치세법 제48조 제3항, 시행령 제90조 제4항). 고지서는 1기분이 4월 1일부터 4월 10일까지, 2기분이 10월 1일부터 10월 10일까지 발부되고 납부기한은 각각 4월 25일, 10월 25일입니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>예정고지를 안 내면 어떻게 되나요?</summary>
+        <div class="ans">예정고지는 고지서에 적힌 납부기한까지 내야 하는 세금입니다. 기한을 넘기면 국세기본법 제47조의5에 따른 납부지연 가산세가 붙습니다. 예정고지 대상자는 예정신고 의무가 없지만, 고지된 세액 자체는 확정신고 때 기납부세액으로 인정되므로 이미 낸 금액을 신고서에서 다시 확인해야 합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>매출이 줄었는데 예정고지를 그대로 내야 하나요?</summary>
+        <div class="ans">예정고지 대상자라도 휴업이나 사업 부진으로 예정신고기간의 공급가액 또는 납부세액이 직전 과세기간의 3분의 1에 미달하거나 조기환급을 받으려는 경우에는 예정신고를 할 수 있습니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 이 경우 예정고지는 취소되고, 실제 실적대로 계산해 낸 세액이 기납부세액이 됩니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>간이과세자도 예정고지서가 오나요?</summary>
+        <div class="ans">간이과세자는 1년을 과세기간으로 하여 다음 해 1월 25일까지 한 번 신고하므로 4월·10월 예정고지 구조가 아닙니다. 다만 간이과세자에게도 직전 과세기간 납부세액의 50퍼센트를 7월 25일까지 예정부과하는 제도가 있고(부가가치세법 제66조, 50만원 미만이면 징수하지 않음), 예정부과기간(1월 1일~6월 30일)에 세금계산서를 발급한 간이과세자는 7월 25일까지 예정신고·납부해야 합니다. 이렇게 낸 세액은 다음 해 1월 확정신고에서 공제합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>환급받을 상황인데 예정고지를 냈다면 어떻게 되나요?</summary>
+        <div class="ans">확정신고에서 계산한 납부(환급)세액에서 이미 낸 예정고지 세액을 빼면 됩니다. 계산 결과가 환급이면 이미 낸 만큼 환급액이 늘어납니다. 예를 들어 확정신고 계산에서 20만원 환급이 나오고 10월 예정고지로 64만원을 냈다면, 최종 환급 예상액은 84만원이 됩니다.</div>
+      </details>
+
+      <p style="margin-top:12px">
+        예정고지 차감까지 한 파일에서 확인하려면 아래 체크대장을,
+        숫자만 빠르게 비교하려면 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰세요.
+      </p>
+    </div>
+
+    <section class="cta" aria-label="부가세 체크대장 안내">
+      <span class="cta-kicker">신고 전 점검용 엑셀</span>
+      <h2>예정고지 기납부세액까지 자동 차감 — 소상공인 부가세·적격증빙 예상세액 체크대장</h2>
+      <p>
+        설정 시트의 <b>‘예정고지 · 기납부세액’</b> 칸에 이미 낸 금액을 적으면 대시보드의
+        <b>최종 예상 납부(환급) 세액</b>에서 자동으로 차감됩니다.
+        매입 건별 공제가능·증빙불비경고·불공제 판정, 간이과세 0.5% 공식, 예정고지 차감을 한 파일에서 계산합니다.
+        매크로 없는 엑셀 파일(엑셀 2016 이상·구글 시트 호환)입니다.
+      </p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">체크대장 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">무료 부가세 계산기</a>
+        <a class="cta-btn ghost" href="/kr/guide/simplified-vat/">간이과세 0.5% 가이드</a>
+        <a class="cta-btn ghost" href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>
+      </div>
+      <p class="cta-note">
+        결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.
+        이 파일은 세무 상담을 대신하지 않습니다.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2 style="border-top:0;padding-top:0"><span class="no">＋</span> 같이 보면 좋은 무료 도구</h2>
+      <div class="rel">
+        <a class="relcard" href="/kr/vat-calc/">
+          <span class="tag">무료 · 부가세</span>
+          <strong>부가세 예상세액 계산기</strong>
+          <span class="desc">일반과세자와 간이과세자 예상 납부(환급)세액을 나란히 계산합니다.</span>
+          <span class="go">무료로 계산하기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/non-deductible-vat/">
+          <span class="tag">가이드 · 불공제</span>
+          <strong>세금계산서 받았는데 왜 공제가 안 되죠?</strong>
+          <span class="desc">접대비·비영업용 소형승용차·면세사업 관련 지출이 공제에서 빠지는 이유와 예외를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="disc">
+      <b>참고 정보입니다.</b> 이 글은 국세청 부가가치세 안내와 부가가치세법·시행령(제48조, 제66조, 시행령 제90조)을 2026년 12월 17일 기준으로 정리한 것입니다.
+      세무 상담을 대신하지 않으며, 최종 신고 전 홈택스 또는 세무 전문가 확인이 필요합니다.
+      제도·기한은 개정될 수 있으니 신고 시점의 국세청 안내를 함께 확인하세요.
+    </p>
+  </article>
+
+  <p class="pagefoot">
+    실무서식랩 · <a href="/kr/">무료 계산기 모음</a> · <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  var KEY = "guide_theme";
+  var modes = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem(KEY) || "auto"; } catch(e){}
+  function apply(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    icon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    label.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    try { localStorage.setItem(KEY, m); } catch(e){}
+    cur = m;
+  }
+  apply(cur);
+  btn.addEventListener("click", function(){
+    apply(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+})();
+</script>
+</body>
+</html>
