@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="간이과세자는 세금계산서를 받아도 매입세액이 10%가 아니라 공급대가의 0.5%만 공제됩니다. 공급대가 기준 과세표준, 업종별 부가가치율 15~40%, 환급이 없는 이유(부가가치세법 제63조)를 예시 숫자로 정리했습니다. 신고 전 확인 3가지 포함.">
+<meta name="keywords" content="간이과세자 매입세액 공제, 간이과세 0.5%, 간이과세 부가세 계산, 공급대가, 업종별 부가가치율, 간이과세 환급, 적격증빙, 불공제 사유, 접대비 부가세, 부가세 신고, 소상공인 부가세">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='19' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3EGDE%3C/text%3E%3C/svg%3E">
+<title>간이과세자 매입세액 공제, 왜 0.5%인가 — 공급대가·부가가치율로 보는 계산 구조</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="간이과세자 매입세액 공제, 왜 0.5%인가">
+<meta property="og:description" content="간이과세자는 세금계산서를 받아도 매입세액 0.5%만 공제됩니다. 공급대가 기준 계산 구조와 환급이 없는 이유를 예시로 정리했습니다.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/guide/simplified-vat/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/guide/simplified-vat/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="간이과세자 매입세액 공제, 왜 0.5%인가">
+<meta name="twitter:description" content="공급대가 기준 과세표준, 업종별 부가가치율 15~40%, 환급이 없는 이유를 예시 숫자로 정리.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "간이과세자 매입세액 공제, 왜 0.5%인가",
+  "description": "간이과세자는 세금계산서를 받아도 매입세액이 10%가 아니라 공급대가의 0.5%만 공제됩니다. 공급대가 기준 과세표준과 업종별 부가가치율, 환급이 없는 이유를 예시 숫자로 정리한 참고 가이드입니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "실무서식랩",
+    "url": "https://worksheetlabco.github.io/kr/",
+    "logo": { "@type": "ImageObject", "url": "https://worksheetlabco.github.io/assets/logo-512.png", "width": 512, "height": 512 }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+  "about": "간이과세자의 부가가치세 매입세액 공제 계산 구조"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "간이과세자인데 세금계산서를 받으면 매입세액을 10% 공제받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 간이과세자는 세금계산서등을 발급받은 재화·용역의 공급대가에 0.5%를 곱한 금액만 납부세액에서 공제합니다(부가가치세법 제63조 제3항 제1호). 일반과세자처럼 매입 공급가액의 10%를 빼는 구조가 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자는 왜 매입세액 공제율이 0.5%로 낮나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매출 쪽 세액을 이미 낮춰 계산하기 때문입니다. 간이과세자의 납부세액은 부가세를 포함한 공급대가에 업종별 부가가치율(15~40%)과 10%를 곱해 산출합니다. 소매업·음식점업(15%)이면 공급대가의 1.5% 수준입니다. 매입 공제도 이 구조에 맞춰 공급대가의 0.5%로 정해져 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자도 부가세 환급을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 없습니다. 공제하는 금액의 합계가 납부세액을 넘어도 그 초과 부분은 없는 것으로 봅니다(부가가치세법 제63조 제6항). 매입이 매출보다 많아도 환급되지 않는다는 뜻입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공급대가 4,800만 원 미만이면 부가세를 안 내도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해당 과세기간(1월 1일~12월 31일) 공급대가가 4,800만 원 미만인 간이과세자는 납부의무가 면제됩니다. 다만 신고 의무는 남아 있고, 직전 연도 공급대가가 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환됩니다(부동산임대업은 4,800만 원)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매입이 많으면 간이과세보다 일반과세가 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "업종과 매입 증빙 비율에 따라 달라서 한쪽으로 단정할 수 없습니다. 일반과세자는 매입세액 10%를 공제받고 환급도 가능하지만, 매출세액 자체가 간이과세보다 큽니다. 같은 매출·매입을 넣어 두 유형의 예상세액을 나란히 계산해 비교해 보시고, 실제 선택은 세무 전문가와 상의하시기 바랍니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무서식랩", "item": "https://worksheetlabco.github.io/kr/" },
+    { "@type": "ListItem", "position": 2, "name": "부가세 가이드", "item": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+    { "@type": "ListItem", "position": 3, "name": "간이과세자 매입세액 공제, 왜 0.5%인가" }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (계산기 페이지와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  html[data-theme="dark"] .seal{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{color:#08130f}}
+  .brand .bname{margin:0;font-size:15px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--ink-3);margin:0 0 12px;line-height:1.5}
+  .crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb span.sep{color:var(--ink-3);opacity:.7}
+
+  article{display:grid;gap:14px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:var(--shadow);min-width:0;
+  }
+  @media (min-width:640px){.card{padding:24px 24px 26px}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 9px;margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:23px;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
+  @media (min-width:640px){h1{font-size:28px}}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font-size:11px;color:var(--ink-3);
+    font-family:var(--font-mono);letter-spacing:.01em;
+  }
+  .lead{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+  .lead b{color:var(--ink)}
+
+  h2{
+    margin:26px 0 10px;font-size:16px;line-height:1.45;letter-spacing:-.015em;
+    padding-top:16px;border-top:1px solid var(--line);word-break:keep-all;
+  }
+  h2 .no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);
+    margin-right:7px;letter-spacing:.06em;
+  }
+  h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.01em;word-break:keep-all}
+  p{margin:0 0 11px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  p b,li b{color:var(--ink);font-weight:700}
+  ul,ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  li{margin-bottom:5px;word-break:keep-all}
+  .q{
+    margin:0 0 12px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.7;color:var(--ink);word-break:keep-all;
+  }
+  .q b{font-weight:700}
+  article p a, .disc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+  /* 표 */
+  .tablewrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);margin:0 0 12px;max-width:100%;
+  }
+  table.cmp{
+    width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink);
+  }
+  table.cmp th,table.cmp td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);
+    vertical-align:top;line-height:1.6;word-break:keep-all;
+  }
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05)}
+  table.cmp thead th.simple{color:var(--accent);background:rgba(15,92,67,.1)}
+  table.cmp td:first-child,table.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:24%}
+  table.cmp td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tnote{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:-4px 0 12px}
+
+  /* 계산 예시 영수증 */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 15px 20px;margin:0 0 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rlabel{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase;margin:0 0 9px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12px;
+  }
+  .row span:first-child{color:var(--paper-ink-2);min-width:0;word-break:keep-all}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:4px;padding-top:10px;font-size:12.5px}
+  .row.total span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:17px;font-weight:700;color:var(--paper-ink)}
+  .rfoot{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+
+  .warnbox{
+    border:1px dashed color-mix(in srgb, var(--warn) 45%, transparent);
+    background:color-mix(in srgb, var(--warn) 9%, transparent);
+    border-radius:11px;padding:12px 13px;margin:0 0 14px;
+  }
+  .warnbox p{margin:0;font-size:12px;line-height:1.75;color:var(--ink)}
+  .warnbox p+p{margin-top:6px}
+
+  /* FAQ */
+  details.faq{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;padding:0 13px;overflow:hidden}
+  details.faq>summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:700;color:var(--ink);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.6;word-break:keep-all;
+  }
+  details.faq>summary::-webkit-details-marker{display:none}
+  details.faq>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px;flex:0 0 auto}
+  details.faq[open]>summary::after{content:"−"}
+  details.faq .ans{padding:0 0 13px;font-size:12px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  details.faq .ans b{color:var(--ink)}
+
+  /* CTA */
+  .cta{
+    display:grid;gap:10px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);margin:4px 0 0;
+  }
+  .cta .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;
+  }
+  .cta h2{margin:2px 0 0;font-size:15.5px;line-height:1.45;border-top:0;padding-top:0;letter-spacing:-.01em;word-break:keep-all}
+  .cta p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+    line-height:1.35;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0}
+
+  .disc{
+    margin:4px 0 0;padding:13px 14px;border-radius:11px;background:var(--paper-2);
+    font-size:11px;line-height:1.75;color:var(--ink-2);border:1px solid var(--line);word-break:keep-all;
+  }
+  .disc b{color:var(--ink)}
+  .rel{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+  a.relcard{
+    display:grid;gap:3px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0;
+  }
+  a.relcard:hover,a.relcard:focus-visible{border-color:var(--accent);outline:none}
+  .relcard .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .relcard strong{font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .relcard .desc{font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .relcard .go{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+
+  .pagefoot{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;text-align:center}
+  .pagefoot a{color:var(--ink-2)}
+
+  @media print{.topbar,.cta,.rel,.themeBtn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/kr/">
+      <div class="seal" aria-hidden="true">GDE</div>
+      <div>
+        <div class="bname">실무서식랩 부가세 가이드</div>
+        <p>신고 전에 읽는 계산 구조</p>
+      </div>
+    </a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="/kr/">실무서식랩</a>
+    <span class="sep">›</span>
+    <span>부가세 가이드</span>
+    <span class="sep">›</span>
+    <span>간이과세자 매입세액 공제</span>
+  </nav>
+
+  <article>
+    <div class="card">
+      <span class="kicker">부가세 · 간이과세</span>
+      <h1>간이과세자 매입세액 공제, 왜 0.5%인가</h1>
+      <p class="meta">
+        <span>2026-12-17 기준</span>
+        <span>읽는 시간 약 6분</span>
+        <span>부가가치세법 제63조</span>
+      </p>
+      <p class="lead">
+        1월 확정신고를 앞두면 간이과세자 사장님들이 가장 많이 하는 질문이 있습니다.
+        <b>“거래처에서 부가세 10% 붙은 세금계산서를 다 받았는데, 왜 신고하면 10%가 아니라 0.5%만 빠지나요?”</b>
+        결론부터 말씀드리면, 일반과세자와 간이과세자는 <b>세금을 계산하는 구조 자체가 다르기 때문</b>입니다.
+        이 글은 그 구조를 숫자로 따라가며 정리한 참고 자료입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span>세금을 매기는 기준부터 다릅니다</h2>
+      <p>
+        일반과세자는 <b>공급가액(부가세를 뺀 금액)</b>에 10%를 곱해 매출세액을 내고, 적격증빙으로 받은 매입의 공급가액에 10%를 곱해 그대로 뺍니다.
+        반면 간이과세자는 <b>공급대가(부가세를 포함한 금액)</b>에 업종별 부가가치율을 곱하고 다시 10%를 곱합니다.
+        업종마다 부가가치율이 달라서 실제 세 부담은 공급대가의 1.5%~4% 수준이 됩니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">일반과세자</th>
+              <th scope="col" class="simple">간이과세자</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>과세표준</td>
+              <td>공급가액 (부가세 제외)</td>
+              <td class="simple">공급대가 (부가세 포함)</td>
+            </tr>
+            <tr>
+              <td>매출세액</td>
+              <td>공급가액 × 10%</td>
+              <td class="simple">공급대가 × 업종별 부가가치율(15~40%) × 10%</td>
+            </tr>
+            <tr>
+              <td>매입 공제</td>
+              <td>적격증빙 매입 공급가액 × 10%</td>
+              <td class="simple">세금계산서등 받은 공급대가 × 0.5%</td>
+            </tr>
+            <tr>
+              <td>공제가 세액보다 클 때</td>
+              <td>환급</td>
+              <td class="simple">환급 없음 (초과분은 없는 것으로 봄)</td>
+            </tr>
+            <tr>
+              <td>신고</td>
+              <td>분기 예정신고 + 확정신고</td>
+              <td class="simple">1월 확정신고 (4·10월은 예정부과 고지)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        근거: 부가가치세법 제63조(간이과세자의 과세표준과 세액), 시행령 제111조(업종별 부가가치율). 2026-12-17 확인.
+      </p>
+
+      <h3>업종별 부가가치율은 이렇게 나뉩니다</h3>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">업종</th><th scope="col">부가가치율</th><th scope="col">공급대가 대비 매출세액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소매업·음식점업</td><td class="n">15%</td><td class="n">1.5%</td></tr>
+            <tr><td>제조업·농림어업·택배업</td><td class="n">20%</td><td class="n">2.0%</td></tr>
+            <tr><td>숙박업</td><td class="n">25%</td><td class="n">2.5%</td></tr>
+            <tr><td>건설·운수·정보통신·기타 서비스업</td><td class="n">30%</td><td class="n">3.0%</td></tr>
+            <tr><td>금융·전문서비스·부동산임대업</td><td class="n">40%</td><td class="n">4.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">둘 이상의 업종을 겸영하면 업종별로 나눠 계산한 금액을 합칩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span>매입 공제가 0.5%인 이유</h2>
+      <p>
+        간이과세자는 매출 단계에서 <b>이미 낮은 세율로 계산</b>합니다. 소매업·음식점업이라면 공급대가의 1.5%만 매출세액으로 잡히는데,
+        여기서 매입세액까지 10% 전액을 빼 준다면 거의 모든 사업자가 환급을 받게 됩니다.
+        그래서 간이과세자의 매입 공제는 <b>세금계산서등을 발급받은 재화·용역의 공급대가에 0.5%를 곱한 금액</b>으로 따로 정해져 있습니다.
+        (부가가치세법 제63조 제3항 제1호)
+      </p>
+      <p>
+        이 구조는 2021년 7월 1일 이후 공급분부터 적용됩니다. 그 전에는 매입세액에 업종별 부가가치율을 곱해 빼는 방식이었는데,
+        지금은 <b>공급대가 × 부가가치율 × 10%에서 매입 공급대가의 0.5%를 빼는 방식</b>으로 바뀌었습니다.
+      </p>
+
+      <h3>숫자로 따라가 보기 (소매업·가상의 예시)</h3>
+      <div class="receipt">
+        <p class="rlabel">간이과세자 · 2026년 2기 확정신고 예시</p>
+        <div class="row"><span>과세매출 공급대가</span><span class="v">10,000,000원</span></div>
+        <div class="row"><span>매출세액 (공급대가 × 15% × 10%)</span><span class="v">150,000원</span></div>
+        <div class="row"><span>매입 공제 (세금계산서등 공급대가 3,000,000원 × 0.5%)</span><span class="v">− 15,000원</span></div>
+        <div class="row"><span>카드·현금영수증 발행세액공제 (5,000,000원 × 1.3%)</span><span class="v">− 65,000원</span></div>
+        <div class="row total"><span>예상 납부세액</span><span class="v">70,000원</span></div>
+        <p class="rfoot">
+          매입 300만 원을 10%로 공제했다면 30만 원이 빠져 환급이 됐겠지만, 간이과세자는 0.5%인 1만 5천 원만 빠집니다.
+          카드 발행세액공제는 2026년 12월 31일까지 발행분 1.3%, 연 1,000만 원 한도이며 2027년 1월 1일 이후 발행분부터는 1%로 바뀝니다.
+          실제 세액은 업종·매입 증빙·예정고지 기납부세액에 따라 달라집니다.
+        </p>
+      </div>
+
+      <div class="warnbox">
+        <p><b>공제가 세액보다 커도 환급은 없습니다.</b> 간이과세자는 공제 합계가 납부세액을 넘는 부분을 ‘없는 것으로’ 봅니다(부가가치세법 제63조 제6항). 일반과세자처럼 마이너스 세액을 돌려받는 구조가 아닙니다.</p>
+        <p><b>공급대가 4,800만 원 미만이면 납부의무가 면제됩니다.</b> 다만 신고 의무는 남아 있고, 직전 연도 공급대가가 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환됩니다(부동산임대업은 4,800만 원).</p>
+      </div>
+
+      <h3>0.5% 공제, 그냥 자동으로 되나요?</h3>
+      <p>
+        아닙니다. 세금계산서등을 발급받은 매입에 대해 <b>매입처별 세금계산서합계표</b> 또는 <b>신용카드매출전표등 수령명세서</b>를 신고 때 함께 제출해야 공제됩니다.
+        적격증빙 없이 받은 간이영수증이나 무증빙 매입은 0.5% 공제 대상에도 들어가지 않습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span>신고 전에 확인할 3가지</h2>
+      <ol>
+        <li>
+          <b>내 과세유형이 올해 일반인지 간이인지</b><br>
+          과세유형이 바뀌는 해에는 상반기·하반기 계산이 섞입니다. 국세청 홈택스의 사업자 상태와 과세유형 전환 통지를 먼저 확인하세요.
+        </li>
+        <li>
+          <b>적격증빙과 그 외 매입을 나눠 두기</b><br>
+          세금계산서·계산서·사업용 카드·현금영수증(지출증빙)은 적격증빙입니다. 0.5% 공제는 이 적격증빙으로 받은 매입이 기준입니다.
+        </li>
+        <li>
+          <b>적격증빙이어도 빠지는 항목 표시하기</b><br>
+          접대비, 비영업용 소형승용차(운수업 등 업종별 예외 있음), 면세사업 관련 지출, 토지 관련 지출은 증빙이 있어도 공제되지 않습니다.
+          장부에 ‘불공제 사유’로 따로 표시해 두면 신고 때 다시 뒤지지 않아도 됩니다.
+        </li>
+      </ol>
+      <p>
+        여기에 <b>4월·10월 예정부과로 이미 낸 세액</b>을 빼는 것도 잊지 마세요. 1월 확정신고에서는 기납부세액을 차감한 뒤 최종 납부액을 계산합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>간이과세자인데 세금계산서를 받으면 매입세액을 10% 공제받나요?</summary>
+        <div class="ans">아니요. 간이과세자는 세금계산서등을 발급받은 재화·용역의 <b>공급대가에 0.5%</b>를 곱한 금액만 납부세액에서 공제합니다(부가가치세법 제63조 제3항 제1호). 일반과세자처럼 매입 공급가액의 10%를 빼는 구조가 아닙니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>왜 간이과세자만 공제율이 0.5%로 낮나요?</summary>
+        <div class="ans">매출 쪽 세액을 이미 낮춰 계산하기 때문입니다. 간이과세자의 매출세액은 공급대가에 업종별 부가가치율(15~40%)과 10%를 곱해 산출합니다. 소매업·음식점업이면 공급대가의 1.5% 수준입니다. 매입 공제도 이 구조에 맞춰 공급대가의 0.5%로 정해져 있습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>매입이 매출보다 많으면 환급받을 수 있나요?</summary>
+        <div class="ans">간이과세자는 환급이 없습니다. 공제하는 금액의 합계가 납부세액을 넘어도 <b>그 초과 부분은 없는 것으로 봅니다</b>(부가가치세법 제63조 제6항).</div>
+      </details>
+
+      <details class="faq">
+        <summary>공급대가 4,800만 원 미만이면 신고도 안 해도 되나요?</summary>
+        <div class="ans">납부의무는 면제되지만 <b>신고 의무는 남아 있습니다</b>. 해당 과세기간 공급대가가 4,800만 원 미만인 간이과세자가 대상이고, 직전 연도 공급대가가 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자로 전환됩니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>매입이 많으면 일반과세자가 유리한가요?</summary>
+        <div class="ans">업종과 매입 증빙 비율에 따라 달라서 한쪽으로 단정할 수 없습니다. 일반과세자는 매입세액 10%를 공제받고 환급도 가능하지만 매출세액 자체가 간이과세보다 큽니다. 같은 매출·매입을 넣어 두 유형의 예상세액을 나란히 계산해 비교해 보시고, 실제 선택은 세무 전문가와 상의하세요.</div>
+      </details>
+
+      <p style="margin-top:12px">
+        같은 매출·매입으로 두 유형의 예상세액을 직접 비교하려면
+        <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>에서 숫자를 넣어 보세요. 회원가입 없이 이 기기에서만 계산됩니다.
+      </p>
+    </div>
+
+    <section class="cta" aria-label="부가세 체크대장 안내">
+      <span class="cta-kicker">신고 전 점검용 엑셀</span>
+      <h2>매입 건별로 공제되는지 확인하려면 — 소상공인 부가세·적격증빙 예상세액 체크대장</h2>
+      <p>
+        매출·매입을 적고 증빙유형만 고르면 <b>공제가능·증빙불비경고·불공제</b>를 자동으로 판정합니다.
+        과세유형을 고르면 간이과세 0.5% 공제식으로 바뀌고, 예정고지 기납부세액까지 차감해 예상 납부세액을 보여 줍니다.
+        매크로 없는 엑셀 파일(엑셀 2016 이상·구글 시트 호환)입니다.
+      </p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">체크대장 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">무료 부가세 계산기</a>
+      </div>
+      <p class="cta-note">
+        결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.
+        이 파일은 세무 상담을 대신하지 않습니다.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2 style="border-top:0;padding-top:0"><span class="no">＋</span>같이 보면 좋은 무료 도구</h2>
+      <div class="rel">
+        <a class="relcard" href="/kr/vat-calc/">
+          <span class="tag">무료 · 부가세</span>
+          <strong>부가세 예상세액 계산기</strong>
+          <span class="desc">일반과세자와 간이과세자 예상 납부(환급)세액을 나란히 계산합니다.</span>
+          <span class="go">무료로 계산하기 →</span>
+        </a>
+        <a class="relcard" href="/kr/">
+          <span class="tag">무료 · 계산기 6종</span>
+          <strong>1인사업자 실무 계산기</strong>
+          <span class="desc">부가세·원천징수·견적 역산·정산·4대보험을 한 화면에서.</span>
+          <span class="go">열어 보기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="disc">
+      <b>참고 정보입니다.</b> 이 글은 국세청 부가가치세 안내(부가가치세법·시행령)를 2026년 12월 17일 기준으로 정리한 것입니다.
+      세무 상담을 대신하지 않으며, 최종 신고 전 홈택스 또는 세무 전문가 확인이 필요합니다.
+      제도·요율은 개정될 수 있으니 신고 시점의 국세청 안내를 함께 확인하세요.
+    </p>
+  </article>
+
+  <p class="pagefoot">
+    실무서식랩 · <a href="/kr/">무료 계산기 모음</a> · <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  var KEY = "guide_theme";
+  var modes = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem(KEY) || "auto"; } catch(e){}
+  function apply(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    icon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    label.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    try { localStorage.setItem(KEY, m); } catch(e){}
+    cur = m;
+  }
+  apply(cur);
+  btn.addEventListener("click", function(){
+    apply(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+})();
+</script>
+</body>
+</html>
