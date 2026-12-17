@@ -850,12 +850,14 @@ var BepCalc = (function(){
   }
   function syncChannelFromRates(){
     var f = numVal("inFee"), p = numVal("inPay"), s = numVal("inShip");
-    var match = "custom";
+    var matches = [];
     Object.keys(BepCalc.PRESETS).forEach(function(k){
       if(k === "custom") return;
       var pr = BepCalc.PRESETS[k];
-      if(Math.abs(pr.fee - f) < 1e-9 && Math.abs(pr.pay - p) < 1e-9 && Math.abs(pr.ship - s) < 1e-9) match = k;
+      if(Math.abs(pr.fee - f) < 1e-9 && Math.abs(pr.pay - p) < 1e-9 && Math.abs(pr.ship - s) < 1e-9) matches.push(k);
     });
+    /* 요율이 같은 채널이 여럿이면(배민·쿠팡이츠) 지금 고른 채널을 그대로 둔다 */
+    var match = matches.indexOf(channel) >= 0 ? channel : (matches.length ? matches[0] : "custom");
     if(match !== channel) setChannel(match, false);
   }
   btns.forEach(function(b){
