@@ -445,7 +445,14 @@
   .about .more{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7}
   .about .more a{color:var(--ink-2)}
 
-  @media print{.topbar,.tabs,.themeBtn,.cta,.lineup,.about{display:none}body{background:#fff}}
+  /* ---------- directory badges ---------- */
+  .listed{max-width:1080px;margin:14px auto 0;padding:14px 14px 26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
+  .listed a{display:inline-block;line-height:0;border-radius:9px;transition:opacity .15s}
+  .listed a:hover{opacity:.85}
+  .listed img{height:36px;width:auto;display:block}
+  @media (max-width:520px){.listed{gap:8px 10px;padding-top:12px}.listed img{height:30px}}
+
+  @media print{.topbar,.tabs,.themeBtn,.cta,.lineup,.about,.listed{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -1269,6 +1276,13 @@
   <b>참고용 계산기입니다.</b> 2026년 12월 기준 세법·요율로 만들었고, 신고·계약 전에는 홈택스와 세무사 확인을 권합니다.
   입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.
 </p>
+
+<footer class="listed" aria-label="디렉터리 등재">
+  <a href="https://www.quicktoolz.com/products/worksheetlab" target="_blank" rel="noopener"><img src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" /></a>
+  <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54" /></a>
+  <a href="https://launchfree.io/listings/worksheetlab.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-light.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a>
+  <a href="https://www.betterlaunch.co/product/worksheetlab-free-freelance-money-calculators" target="_blank" rel="noopener"><img src="https://www.betterlaunch.co/badge-light.svg" alt="Featured on Better Launch" width="200" height="56" /></a>
+</footer>
 
 <noscript><p style="padding:16px;font-size:13px">이 계산기는 자바스크립트가 필요합니다. 브라우저 설정에서 스크립트를 켜 주세요.</p></noscript>
 
