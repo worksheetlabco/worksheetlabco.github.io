@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="홈택스 부가세 정기신고를 로그인 → 세금신고 → 부가가치세 → 정기신고 순서로 5단계 정리했습니다. 전자세금계산서·신용카드·현금영수증 불러오기와 종이 세금계산서 직접 입력, 신용카드 매출세액 공제, 예정고지 세액 차감, 무실적·환급도 제출해야 하는 이유, 자주 막히는 3가지와 신고 전 체크대장으로 예상세액을 미리 맞추는 방법까지 담았습니다.">
+<meta name="keywords" content="홈택스 부가세 신고, 부가세 정기신고 방법, 홈택스 세금신고 부가가치세, 부가세 신고 순서, 사업용 신용카드 등록, 종이 세금계산서 입력, 예정고지 세액 차감, 무실적 신고, 부가세 신고 접수증, 전자납부, 배달앱 매출 부가세, 기타 정규영수증 외 매출, 소상공인 부가세, 체크대장 엑셀">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='19' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3EGDE%3C/text%3E%3C/svg%3E">
+<title>홈택스 부가세 신고, 처음이면 여기서 막혀요 — 로그인부터 납부까지 5단계와 자주 막히는 3가지</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="홈택스 부가세 신고, 처음이면 여기서 막혀요 — 5단계 순서와 자주 막히는 3가지">
+<meta property="og:description" content="로그인 → 세금신고 → 부가가치세 → 정기신고. 자료 불러오기부터 세액 계산·제출·납부까지 5단계와 사업용 카드 미등록·종이 세금계산서 누락·예정고지 차감 확인을 정리했습니다.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/guide/hometax-vat-filing/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/guide/hometax-vat-filing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="홈택스 부가세 신고, 처음이면 여기서 막혀요">
+<meta name="twitter:description" content="홈택스 부가세 정기신고 5단계와 자주 막히는 3가지(사업용 카드 미등록·종이 세금계산서 누락·예정고지 차감), 신고 전 예상세액 점검까지 정리한 참고 가이드.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "홈택스 부가세 신고, 처음이면 여기서 막혀요 — 로그인부터 납부까지 5단계와 자주 막히는 3가지",
+  "description": "홈택스 부가가치세 정기신고를 로그인 → 세금신고 → 부가가치세 → 정기신고 순서로 5단계 정리하고, 전자세금계산서·신용카드·현금영수증 자료 불러오기, 종이 세금계산서 직접 입력, 신용카드 매출세액 공제와 예정고지 세액 차감, 무실적·환급 신고, 자주 막히는 3가지를 국세청 홈택스 안내 기준으로 정리한 참고 가이드입니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "실무서식랩",
+    "url": "https://worksheetlabco.github.io/kr/",
+    "logo": { "@type": "ImageObject", "url": "https://worksheetlabco.github.io/assets/logo-512.png", "width": 512, "height": 512 }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://worksheetlabco.github.io/kr/guide/hometax-vat-filing/" },
+  "about": "홈택스 부가가치세 정기신고 절차(로그인·자료 불러오기·세액 계산·제출·납부)"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "홈택스에서 부가세 신고 화면은 어디로 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "홈택스에 로그인한 뒤 [세금신고] → [부가가치세 신고] → [부가가치세 과세신고(일반·간이·대리납부)] → [정기신고] 순서로 들어갑니다. 신고구분과 신고대상기간을 확인하고 사업자등록번호를 입력한 뒤 [확인] → [저장하기]를 누르면 매출세액·공제세액 입력 화면이 나옵니다. 모바일 손택스에서는 [전체 메뉴] → [세금신고] → [부가가치세 신고]에 같은 메뉴가 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매출이 없어도 신고해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 무실적 사업자도 기한까지 신고해야 합니다. 기본정보 입력 화면에서 [이대로 신고하기(무실적 신고 포함)]를 누르면 매출·매입을 입력하지 않고 신고를 마칠 수 있지만, 결국 신고서를 제출하고 접수증까지 확인해야 신고가 끝납니다. 환급이 예상되는 경우에도 제출은 해야 하며, 무신고로 남으면 무신고가산세 문제가 생길 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사업용 신용카드를 등록했는데 카드 매입 내역이 조회되지 않습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세청 안내 기준으로 사업용 신용카드는 등록일 다음 달 15일 이후부터 등록한 달의 사용분이 조회됩니다. 등록한 달 이전에 쓴 금액은 홈택스에서 조회되지 않으므로 카드사에 요청해 매입 내역을 받아 [그 밖의 신용카드] 명세에 직접 입력해야 합니다. 가족카드·직불카드·백화점전용카드 등은 사업용 카드로 등록할 수 없고, 법인 명의 카드는 별도 등록 없이 조회됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종이로 받은 세금계산서는 어떻게 입력하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전자세금계산서는 [불러오기]로 자동 작성되지만, 종이 세금계산서와 전송기간이 지난 전자세금계산서는 [매입처별 세금계산서 합계표]의 [명세입력]에서 거래처·매수·공급가액을 직접 적어야 합니다. 빠뜨리면 그만큼 매입세액을 공제받지 못해 세금이 늘어나므로, 거래처별 합계를 미리 정리해 두고 신고 화면의 자동 작성분에 더하는 방식이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예정고지로 낸 세금은 신고서에 자동으로 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "7월 예정부과 고지서로 낸 금액은 [예정신고(고지)·기납부세액] 란에 자동으로 채워지는 구조입니다. 다만 분납했거나 고지 외에 자진납부한 금액, 다른 사업장·다른 계정에서 낸 금액은 자동 채움과 맞지 않을 수 있으므로 [납부·고지·환급] → [납부내역 조회]에서 실제 납부액과 대조해야 합니다. 차감이 빠지면 같은 세금을 두 번 내게 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신고는 했는데 납부를 못 하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "신고를 마쳤다면 무신고가산세는 붙지 않고 납부지연가산세만 붙습니다. 미납세액 × 경과일수 × 0.022%(국세기본법 제47조의4)로 납부일까지 매일 늘어납니다. 기한과 가산세 구조는 신고 기한·가산세 가이드에서 더 자세히 다뤘습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배달앱·오픈마켓 매출도 홈택스에서 자동으로 잡히나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일부만 잡힙니다. 사업자 명의 단말기나 결제대행사를 통해 국세청에 통보된 카드·현금영수증 매출은 조회되지만, 플랫폼이 자체 결제로 받은 금액이나 현금영수증이 발행되지 않은 매출은 조회되지 않습니다. 이 금액은 각 플랫폼의 판매자 센터에서 ‘부가세 신고자료’를 내려받아 [기타(정규영수증 외 매출분)]에 직접 입력해야 하고, 이미 잡힌 카드·현금영수증분과 겹쳐 넣지 않도록 구분별로 대조해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "체크대장이 홈택스와 연동되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 체크대장은 엑셀 서식으로, 홈택스와 자동으로 연동되거나 신고를 대신 제출하는 도구가 아닙니다. 신고 전에 매출·매입·적격증빙과 예정고지 기납부세액을 정리해 예상 납부(환급) 세액과 누락 증빙을 미리 확인하고, 홈택스 화면의 숫자와 대조하는 용도입니다. 최종 신고 금액은 홈택스 신고서에서 정해집니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무서식랩", "item": "https://worksheetlabco.github.io/kr/" },
+    { "@type": "ListItem", "position": 2, "name": "부가세 가이드", "item": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+    { "@type": "ListItem", "position": 3, "name": "홈택스 신고 5단계" }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (계산기 페이지와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  html[data-theme="dark"] .seal{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{color:#08130f}}
+  .brand .bname{margin:0;font-size:15px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--ink-3);margin:0 0 12px;line-height:1.5}
+  .crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb span.sep{color:var(--ink-3);opacity:.7}
+
+  article{display:grid;gap:14px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:var(--shadow);min-width:0;
+  }
+  @media (min-width:640px){.card{padding:24px 24px 26px}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 9px;margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:23px;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
+  @media (min-width:640px){h1{font-size:28px}}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font-size:11px;color:var(--ink-3);
+    font-family:var(--font-mono);letter-spacing:.01em;
+  }
+  .lead{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+  .lead b{color:var(--ink)}
+
+  h2{
+    margin:26px 0 10px;font-size:16px;line-height:1.45;letter-spacing:-.015em;
+    padding-top:16px;border-top:1px solid var(--line);word-break:keep-all;
+  }
+  h2 .no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);
+    margin-right:7px;letter-spacing:.06em;
+  }
+  h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.01em;word-break:keep-all}
+  p{margin:0 0 11px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  p b,li b{color:var(--ink);font-weight:700}
+  ul,ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  li{margin-bottom:5px;word-break:keep-all}
+  .q{
+    margin:0 0 12px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.7;color:var(--ink);word-break:keep-all;
+  }
+  .q b{font-weight:700}
+  article p a, .disc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+  /* 표 */
+  .tablewrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);margin:0 0 12px;max-width:100%;
+  }
+  table.cmp{
+    width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink);
+  }
+  table.cmp th,table.cmp td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);
+    vertical-align:top;line-height:1.6;word-break:keep-all;
+  }
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05)}
+  table.cmp thead th.simple{color:var(--accent);background:rgba(15,92,67,.1)}
+  table.cmp td:first-child,table.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:24%}
+  table.cmp td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tnote{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:-4px 0 12px}
+
+  /* 계산 예시 영수증 */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 15px 20px;margin:0 0 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rlabel{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase;margin:0 0 9px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12px;
+  }
+  .row span:first-child{color:var(--paper-ink-2);min-width:0;word-break:keep-all}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:4px;padding-top:10px;font-size:12.5px}
+  .row.total span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:17px;font-weight:700;color:var(--paper-ink)}
+  .rfoot{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+
+  .warnbox{
+    border:1px dashed color-mix(in srgb, var(--warn) 45%, transparent);
+    background:color-mix(in srgb, var(--warn) 9%, transparent);
+    border-radius:11px;padding:12px 13px;margin:0 0 14px;
+  }
+  .warnbox p{margin:0;font-size:12px;line-height:1.75;color:var(--ink)}
+  .warnbox p+p{margin-top:6px}
+
+  /* FAQ */
+  details.faq{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;padding:0 13px;overflow:hidden}
+  details.faq>summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:700;color:var(--ink);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.6;word-break:keep-all;
+  }
+  details.faq>summary::-webkit-details-marker{display:none}
+  details.faq>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px;flex:0 0 auto}
+  details.faq[open]>summary::after{content:"−"}
+  details.faq .ans{padding:0 0 13px;font-size:12px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  details.faq .ans b{color:var(--ink)}
+
+  /* CTA */
+  .cta{
+    display:grid;gap:10px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);margin:4px 0 0;
+  }
+  .cta .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;
+  }
+  .cta h2{margin:2px 0 0;font-size:15.5px;line-height:1.45;border-top:0;padding-top:0;letter-spacing:-.01em;word-break:keep-all}
+  .cta p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+    line-height:1.35;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0}
+
+  .disc{
+    margin:4px 0 0;padding:13px 14px;border-radius:11px;background:var(--paper-2);
+    font-size:11px;line-height:1.75;color:var(--ink-2);border:1px solid var(--line);word-break:keep-all;
+  }
+  .disc b{color:var(--ink)}
+  .rel{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+  a.relcard{
+    display:grid;gap:3px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0;
+  }
+  a.relcard:hover,a.relcard:focus-visible{border-color:var(--accent);outline:none}
+  .relcard .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .relcard strong{font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .relcard .desc{font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .relcard .go{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+
+  .pagefoot{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;text-align:center}
+  .pagefoot a{color:var(--ink-2)}
+
+  @media print{.topbar,.cta,.rel,.themeBtn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/kr/">
+      <div class="seal" aria-hidden="true">GDE</div>
+      <div>
+        <div class="bname">실무서식랩 부가세 가이드</div>
+        <p>신고 전에 읽는 계산 구조</p>
+      </div>
+    </a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="/kr/">실무서식랩</a>
+    <span class="sep">›</span>
+    <span>부가세 가이드</span>
+    <span class="sep">›</span>
+    <span>홈택스 신고 5단계</span>
+  </nav>
+
+  <article>
+    <div class="card">
+      <span class="kicker">부가세 · 신고 절차</span>
+      <h1>홈택스 부가세 신고, 처음이면 여기서 막혀요</h1>
+      <p class="meta">
+        <span>2026-12-18 기준</span>
+        <span>읽는 시간 약 11분</span>
+        <span>국세청 홈택스 안내 기준</span>
+      </p>
+      <p class="lead">
+        부가세 신고 기간에 처음 홈택스를 열면 메뉴도 많고 조회해야 할 자료도 많아
+        <b>어디서부터 손을 대야 할지</b> 막막합니다.
+        신고 화면 자체는 <b>다섯 단계</b>면 끝나지만, 실제로 시간을 잡아먹는 곳은
+        <b>자동으로 채워지지 않는 자료</b>입니다.
+        이 글은 <b>로그인 → 신고 화면 이동 → 자료 불러오기 → 세액 계산 확인 → 제출·납부</b> 순서로,
+        중간에 멈추게 만드는 <b>세 가지 실수</b>와 신고 전에 숫자를 미리 맞춰 두는 방법까지 정리했습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span> 먼저 결론 — 신고는 5단계, 멈추는 곳은 세 군데입니다</h2>
+      <p>
+        홈택스 부가세 정기신고는 <b>① 신고 화면으로 들어가서 ② 매출·매입 자료를 불러오고
+        ③ 공제와 세액을 확인한 뒤 ④ 신고서를 제출하고 ⑤ 세금을 내는</b> 순서로 진행됩니다.
+        화면이 단계별로 안내하기 때문에 순서 자체는 어렵지 않습니다.
+        문제는 <b>3단계의 숫자</b>입니다. 자동으로 불러온 자료에 빠진 것이 있으면
+        세액이 틀어진 채로 제출하게 되고, 제출한 뒤에 알아차리면 수정신고를 해야 합니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">화면에서 하는 일</th>
+              <th scope="col" class="simple">여기서 자주 멈추는 이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 로그인 → 신고 화면</td>
+              <td>[세금신고] → [부가가치세 신고] → [정기신고], 과세유형(일반·간이)과 신고대상기간 확인</td>
+              <td class="simple">과세유형을 잘못 골라 화면이 달라짐</td>
+            </tr>
+            <tr>
+              <td>② 매출·매입 자료 불러오기</td>
+              <td>전자세금계산서 [불러오기], 신용카드·현금영수증 [조회] 후 [조회결과 집계]</td>
+              <td class="simple">전자분만 잡혀 종이·현금 매출이 빠짐</td>
+            </tr>
+            <tr>
+              <td>③ 공제·세액 계산 확인</td>
+              <td>불공제 매입 제외, 신용카드 매출세액 공제, 예정고지·기납부세액 차감 확인</td>
+              <td class="simple">예정고지 차감이 빠져 두 번 냄</td>
+            </tr>
+            <tr>
+              <td>④ 신고서 제출·접수증</td>
+              <td>[이대로 신고하기] → 내용 확인·동의 → [신고서 제출하기] → 접수증 확인</td>
+              <td class="simple">낼 세금이 없어 제출을 건너뜀</td>
+            </tr>
+            <tr>
+              <td>⑤ 세금 납부</td>
+              <td>[납부·고지·환급] → [세금 납부] → [납부할 세액 조회/납부] 또는 납부서 출력</td>
+              <td class="simple">제출만 하고 기한 안에 납부를 미룸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        근거: 국세청 「부가가치세 신고안내」 전자신고·전자납부 요령, 국세청 홈택스 안내 · 2026-12-17 확인.
+        화면 메뉴 이름은 홈택스 개편에 따라 조금씩 달라질 수 있습니다.
+      </p>
+
+      <p>
+        아래에서는 ①②를 한 번에, ③을 따로, ④⑤를 한 번에 묶어서 설명합니다.
+        마지막에 <b>자주 막히는 3가지</b>와 <b>신고 전 예상세액 점검</b>을 붙였으니,
+        신고 직전이라면 그 부분부터 보셔도 됩니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span> 1~2단계 — 들어가서 자료 불러오기</h2>
+      <p>
+        경로는 <b>홈택스 로그인 → [세금신고] → [부가가치세 신고] → [부가가치세 과세신고(일반·간이·대리납부)]
+        → [정기신고]</b>입니다. 신고구분과 신고대상기간은 자동으로 잡혀 있고,
+        사업자등록번호를 입력하고 [확인]을 누르면 상호·성명·업태·종목이 조회됩니다.
+        확인 후 [저장하기]를 누르면 <b>왼쪽에 매출세액, 오른쪽에 공제세액</b>을 입력하는 화면이 열립니다.
+      </p>
+
+      <p>
+        일반과세자 정기신고에서는 <b>미리채움 서비스</b>를 먼저 묻는 경우가 많습니다.
+        국세청이 수집한 세금계산서·신용카드·현금영수증 자료를 신고서에 자동으로 채워 주는 기능이라
+        손으로 적는 일이 크게 줄어듭니다. 다만 <b>채워지는 것은 국세청이 이미 받은 자료뿐</b>이라,
+        아래 표의 ‘직접 입력’ 칸은 여전히 사업자가 챙겨야 합니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">자료</th>
+              <th scope="col">신고서에서 넣는 곳</th>
+              <th scope="col" class="simple">자동 조회 여부</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>전자세금계산서 (매출·매입)</td>
+              <td>매출처별·매입처별 세금계산서 합계표의 [불러오기]</td>
+              <td class="simple">자동 (과세기간 종료 다음 달 11일까지 전송분)</td>
+            </tr>
+            <tr>
+              <td>신용카드 매출</td>
+              <td>신용카드 매출전표 등 발행금액 집계표</td>
+              <td class="simple">자동 (사업자 명의 단말기·결제대행사 통보분)</td>
+            </tr>
+            <tr>
+              <td>현금영수증 매출</td>
+              <td>같은 집계표의 현금영수증 란</td>
+              <td class="simple">자동 (사업자 명의로 발급된 건)</td>
+            </tr>
+            <tr>
+              <td>사업용 신용카드 매입</td>
+              <td>신용카드 매출전표 등 수령명세서의 [사업용 신용카드]</td>
+              <td class="simple">등록한 카드만 조회</td>
+            </tr>
+            <tr>
+              <td>종이 세금계산서·전송기간 지난 전자세금계산서</td>
+              <td>합계표의 [명세입력]에서 거래처별로 직접</td>
+              <td class="simple"><b>직접 입력</b></td>
+            </tr>
+            <tr>
+              <td>현금 매출·배달앱·오픈마켓 정산분</td>
+              <td>[기타(정규영수증 외 매출분)]</td>
+              <td class="simple"><b>직접 입력</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        근거: 국세청 「부가가치세 신고안내」 전자신고 요령(매출·매입 부속서류 작성), 국세청 홈택스
+        「사업용 신용카드」 안내 · 2026-12-17 확인.
+      </p>
+
+      <div class="warnbox">
+        <p>
+          <b>자동 집계는 ‘국세청이 이미 받은 자료’까지만입니다.</b>
+          사업자 명의가 아닌 단말기로 결제된 금액, 현금영수증을 발행하지 않은 현금 매출,
+          플랫폼이 자체 결제로 받은 배달·오픈마켓 매출은 조회되지 않습니다.
+          각 플랫폼의 판매자 센터에서 ‘부가세 신고자료’를 내려받아
+          [기타(정규영수증 외 매출분)]에 직접 넣어야 합니다.
+        </p>
+        <p>
+          <b>이미 잡힌 금액과 겹쳐 넣지 않도록</b> 카드·현금영수증·기타로 나눠서 대조하세요.
+          같은 매출을 두 번 넣으면 세금을 더 내게 되고, 빠뜨리면 매출 누락이 됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span> 3단계 — 공제와 세액, 숫자가 맞는지 보는 곳</h2>
+      <p>
+        자료를 다 불러왔으면 <b>매출세액 − 공제할 매입세액</b>으로 낼 세금이 정해집니다.
+        여기에 <b>신용카드 매출세액 공제</b>와 <b>예정고지·기납부세액 차감</b>이 더해지면
+        실제로 낼 금액이 나옵니다. 처음 신고하는 분들이 놓치는 것도 대부분 이 세 가지입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">확인할 것</th>
+              <th scope="col">어디서 보나</th>
+              <th scope="col" class="simple">놓치면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>불공제 매입</td>
+              <td>매입세액 입력 화면에서 접대비·비영업용 소형승용차·면세사업 관련 지출을 불공제로 분류</td>
+              <td class="simple">공제받으면 안 되는 세액을 빼서 나중에 추징</td>
+            </tr>
+            <tr>
+              <td>신용카드 매출세액 공제</td>
+              <td>공제·감면·가산세액 란의 신용카드 매출전표 등 발행공제 (1.3%, 연 1,000만원 한도)</td>
+              <td class="simple">받을 수 있는 공제를 그냥 지나침</td>
+            </tr>
+            <tr>
+              <td>예정고지·기납부세액</td>
+              <td>[예정신고(고지)·기납부세액] 란 — 7월에 고지서로 낸 금액이 자동 채움</td>
+              <td class="simple">차감이 빠져 같은 세금을 두 번 납부</td>
+            </tr>
+            <tr>
+              <td>의제매입세액 공제</td>
+              <td>면세 농산물 등을 원재료로 쓰는 음식점 등에서 [의제매입신고서] 작성</td>
+              <td class="simple">해당되는데 신고서를 아예 만들지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        근거: 부가가치세법 제38조·제39조·제42조·제46조, 국세청 「부가가치세 신고안내」 · 2026-12-17 확인.
+        신용카드 매출세액 공제율 1.3%는 2027년 12월 31일까지 적용됩니다.
+      </p>
+
+      <p>
+        불공제 판정은 <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>,
+        카드 매출 공제 계산은 <a href="/kr/guide/card-sales-vat/">카드 매출 공제 가이드</a>,
+        면세 농산물 매입의 의제매입 공제는 <a href="/kr/guide/deemed-input-vat/">의제매입세액공제 가이드</a>,
+        예정고지 구조는 <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>에 따로 정리해 두었습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span> 4~5단계 — 제출·접수증, 그리고 납부</h2>
+      <p>
+        입력이 끝나면 화면 아래 <b>[이대로 신고하기]</b>를 누릅니다.
+        납부할 세액을 확인하고 ‘신고내용을 충분히 검토하였고 사실 그대로 작성하였음’에 동의한 뒤
+        <b>[신고서 제출하기]</b>를 누르면 신고가 전송됩니다.
+        제출 후에는 <b>[신고내역 조회(접수증·납부서)]</b>에서 <b>접수증이 발급됐는지</b>를 확인하세요.
+        접수증이 없으면 신고가 완료된 것으로 보기 어렵습니다.
+      </p>
+
+      <div class="warnbox">
+        <p>
+          <b>낼 세금이 없거나 환급이어도 제출은 해야 합니다.</b> 무실적 사업자는 기본정보 화면의
+          <b>[이대로 신고하기(무실적 신고 포함)]</b>로 간단히 끝낼 수 있지만, 이 역시
+          <b>신고서 제출과 접수증 확인</b>까지 마쳐야 신고가 끝납니다.
+          신고 의무는 매출이 없다고 사라지지 않습니다(부가가치세법 제49조).
+        </p>
+      </div>
+
+      <p>
+        납부는 <b>[납부·고지·환급] → [세금 납부] → [납부할 세액 조회/납부]</b>에서 진행합니다.
+        전자신고를 마쳤다면 신고 내역이 그대로 조회되고, 계좌이체·신용카드·간편결제 중 하나를 골라
+        납부하면 됩니다. 서면으로 신고했다면 [자진납부]에서 납부구분(확정분 자납)·세목(부가가치세)을 골라
+        직접 입력합니다. 납부 결과와 납부확인서는 <b>[납부내역 조회]</b>에서 출력할 수 있습니다.
+      </p>
+
+      <p>
+        전자신고는 신고기간 중 이른 아침부터 자정 무렵까지 열려 있지만,
+        <b>마감일에는 자정에 닫히고 접속이 몰립니다</b>. 1월 25일·7월 25일 기한과
+        늦었을 때 붙는 가산세는 <a href="/kr/guide/vat-deadline-penalty/">신고 기한·가산세 가이드</a>에 정리했습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">05</span> 자주 막히는 3가지 — 여기서 대부분 멈춥니다</h2>
+
+      <div class="warnbox">
+        <p>
+          <b>① 사업용 신용카드를 등록하지 않았다</b><br>
+          홈택스에 등록하지 않은 카드, 가족 명의 카드, 개인 용도로 결제한 사업 경비는
+          <b>자동 조회에서 빠집니다</b>. 등록 경로는
+          <b>[계산서·영수증·카드] → [신용카드 매입] → [사업용 신용카드 등록 및 조회]</b>입니다.
+          등록하면 <b>등록일이 속한 달의 다음 달 15일 이후</b>부터 그 달 사용분이 조회되므로,
+          <b>등록 이전에 쓴 금액은 홈택스에 나오지 않습니다</b>. 이 금액은 카드사에 요청해
+          매입 내역을 받아 [그 밖의 신용카드] 명세에 직접 입력해야 합니다.
+          가족카드·직불카드·선불카드·백화점전용카드는 등록 대상이 아니고,
+          법인 명의 카드는 등록 없이 조회됩니다.
+        </p>
+      </div>
+
+      <div class="warnbox">
+        <p>
+          <b>② 종이(수기) 세금계산서를 빠뜨렸다</b><br>
+          [불러오기]로 자동 작성되는 것은 <b>전자세금계산서</b>뿐입니다.
+          종이로 주고받은 세금계산서와 전송기간이 지난 전자세금계산서는
+          <b>[명세입력]</b>에서 거래처·매수·공급가액을 직접 적어야 합니다.
+          매입분을 빠뜨리면 그만큼 매입세액을 공제받지 못해 세금이 늘어나고,
+          매출분을 빠뜨리면 매출 누락이 됩니다.
+          거래처별 합계를 미리 뽑아 두고 자동 작성분에 더하는 방식이 가장 안전합니다.
+        </p>
+      </div>
+
+      <div class="warnbox">
+        <p>
+          <b>③ 예정고지 세액 차감을 확인하지 않았다</b><br>
+          7월 예정부과 고지서로 낸 금액은 [예정신고(고지)·기납부세액] 란에 자동으로 채워집니다.
+          하지만 <b>분납·추가 자진납부·다른 계정 납부</b>가 섞이면 자동 채움과 실제 납부액이 어긋날 수 있습니다.
+          신고 전에 <b>[납부·고지·환급] → [납부내역 조회]</b>로 실제 낸 금액을 확인하고
+          차감란과 대조하세요. 차감이 빠지면 이미 낸 세금을 한 번 더 내게 됩니다.
+        </p>
+      </div>
+
+      <p>
+        세 가지 모두 <b>“홈택스에 자동으로 잡히지 않는 것”</b>이 원인입니다.
+        자동 조회 결과를 그대로 믿지 말고, <b>내 장부의 숫자와 한 번 대조하는 절차</b>만 넣어도
+        대부분의 실수는 제출 전에 걸러집니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">06</span> 홈택스 열기 전에 — 체크대장으로 예상세액부터 맞추기</h2>
+      <p>
+        홈택스 안에서 숫자를 찾다가 세션이 끊기거나, 입력을 마친 뒤 누락을 발견해
+        처음부터 다시 넣는 일이 흔합니다. 그래서 신고 전에 <b>매출·매입·증빙과 예정고지 기납부세액을
+        한 장에 정리해 예상 납부(환급) 세액을 먼저 계산해 두면</b>, 신고 화면의 숫자와 대조하며
+        빠진 부분만 고칠 수 있습니다. <b>소상공인 부가세·적격증빙 예상세액 체크대장</b>은 그 용도의 엑셀 서식입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">시트 · 칸</th>
+              <th scope="col">신고 전에 쓰는 방법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>매출_매입_증빙장부<br><span style="font-weight:400;color:#5c6b63">일자 · 구분 · 증빙유형 · 거래처 · 공급가액 · 부가세</span></td>
+              <td>신고 대상 기간의 매출·매입을 그대로 옮겨 적습니다. 구분(과세매출·영세·면세·과세매입·면세매입)과 증빙유형(전자세금계산서·계산서·카드·현금영수증·간이영수증·무증빙)을 고르면 공제 가능 여부가 자동 판정됩니다</td>
+            </tr>
+            <tr>
+              <td>과세유형_공제기준_설정<br><span style="font-weight:400;color:#5c6b63"><b>B13</b> 예정고지·기납부세액</span></td>
+              <td>7월 예정고지서로 이미 낸 금액을 적습니다. 없으면 0으로 둡니다</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드<br><span style="font-weight:400;color:#5c6b63"><b>G8</b> 최종 예상 납부(환급) 세액</span></td>
+              <td>예정고지 차감까지 반영된 금액입니다. 홈택스 신고서의 최종 납부(환급)세액과 대조합니다</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드<br><span style="font-weight:400;color:#5c6b63"><b>I8</b> 증빙누락 경고 건수 · <b>K8</b> 추정 손실세액</span></td>
+              <td>증빙불비·불공제로 처리된 건수와, 그 때문에 못 받는 부가세 합계입니다. 0이 아니면 증빙을 보완합니다</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        셀 위치는 체크대장 v3 기준입니다. 이 파일은 <b>예상세액 계산 서식</b>이고,
+        홈택스와 자동으로 연동되거나 신고서를 대신 제출하는 기능은 <b>없습니다</b>.
+        실제 신고 금액을 확정하지 않으며, 최종 금액은 홈택스 신고서에서 정해집니다.
+      </p>
+
+      <p>
+        순서는 세 단계면 됩니다. ① 장부에 신고 대상 기간의 매출·매입을 입력하고 구분·증빙유형·불공제 사유를 고릅니다.
+        ② 설정 시트 <b>B13</b>에 예정고지로 낸 세액을 적습니다.
+        ③ 대시보드 <b>G8</b>로 낼 금액을 확인하고 <b>I8·K8</b>에 경고가 잡히면 증빙을 보완합니다.
+        종이로 받은 세금계산서는 장부 비고에 ‘종이’라고 적어 두면, 홈택스 [명세입력]에서 직접 넣을 때 찾기 쉽습니다.
+        숫자만 빠르게 확인하고 싶다면 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰면 됩니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">07</span> 자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>홈택스에서 부가세 신고 화면은 어디로 들어가나요?</summary>
+        <div class="ans">홈택스에 로그인한 뒤 [세금신고] → [부가가치세 신고] → [부가가치세 과세신고(일반·간이·대리납부)] → [정기신고] 순서로 들어갑니다. 신고구분과 신고대상기간을 확인하고 사업자등록번호를 입력한 뒤 [확인] → [저장하기]를 누르면 매출세액·공제세액 입력 화면이 나옵니다. 모바일 손택스에서는 [전체 메뉴] → [세금신고] → [부가가치세 신고]에 같은 메뉴가 있습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>매출이 없어도 신고해야 하나요?</summary>
+        <div class="ans">네. 무실적 사업자도 기한까지 신고해야 합니다. 기본정보 입력 화면에서 [이대로 신고하기(무실적 신고 포함)]를 누르면 매출·매입을 입력하지 않고 신고를 마칠 수 있지만, 결국 신고서를 제출하고 접수증까지 확인해야 신고가 끝납니다. 환급이 예상되는 경우에도 제출은 해야 하며, 무신고로 남으면 무신고가산세 문제가 생길 수 있습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>사업용 신용카드를 등록했는데 카드 매입 내역이 조회되지 않습니다.</summary>
+        <div class="ans">국세청 안내 기준으로 사업용 신용카드는 등록일 다음 달 15일 이후부터 등록한 달의 사용분이 조회됩니다. 등록한 달 이전에 쓴 금액은 홈택스에서 조회되지 않으므로 카드사에 요청해 매입 내역을 받아 [그 밖의 신용카드] 명세에 직접 입력해야 합니다. 가족카드·직불카드·백화점전용카드 등은 사업용 카드로 등록할 수 없고, 법인 명의 카드는 별도 등록 없이 조회됩니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>종이로 받은 세금계산서는 어떻게 입력하나요?</summary>
+        <div class="ans">전자세금계산서는 [불러오기]로 자동 작성되지만, 종이 세금계산서와 전송기간이 지난 전자세금계산서는 [매입처별 세금계산서 합계표]의 [명세입력]에서 거래처·매수·공급가액을 직접 적어야 합니다. 빠뜨리면 그만큼 매입세액을 공제받지 못해 세금이 늘어나므로, 거래처별 합계를 미리 정리해 두고 신고 화면의 자동 작성분에 더하는 방식이 안전합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>예정고지로 낸 세금은 신고서에 자동으로 반영되나요?</summary>
+        <div class="ans">7월 예정부과 고지서로 낸 금액은 [예정신고(고지)·기납부세액] 란에 자동으로 채워지는 구조입니다. 다만 분납했거나 고지 외에 자진납부한 금액, 다른 사업장·다른 계정에서 낸 금액은 자동 채움과 맞지 않을 수 있으므로 [납부·고지·환급] → [납부내역 조회]에서 실제 납부액과 대조해야 합니다. 차감이 빠지면 같은 세금을 두 번 내게 됩니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>신고는 했는데 납부를 못 하면 어떻게 되나요?</summary>
+        <div class="ans">신고를 마쳤다면 무신고가산세는 붙지 않고 납부지연가산세만 붙습니다. 미납세액 × 경과일수 × 0.022%(국세기본법 제47조의4)로 납부일까지 매일 늘어납니다. 기한과 가산세 구조는 신고 기한·가산세 가이드에서 더 자세히 다뤘습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>배달앱·오픈마켓 매출도 홈택스에서 자동으로 잡히나요?</summary>
+        <div class="ans">일부만 잡힙니다. 사업자 명의 단말기나 결제대행사를 통해 국세청에 통보된 카드·현금영수증 매출은 조회되지만, 플랫폼이 자체 결제로 받은 금액이나 현금영수증이 발행되지 않은 매출은 조회되지 않습니다. 이 금액은 각 플랫폼의 판매자 센터에서 ‘부가세 신고자료’를 내려받아 [기타(정규영수증 외 매출분)]에 직접 입력해야 하고, 이미 잡힌 카드·현금영수증분과 겹쳐 넣지 않도록 구분별로 대조해야 합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>체크대장이 홈택스와 연동되나요?</summary>
+        <div class="ans">아닙니다. 체크대장은 엑셀 서식으로, 홈택스와 자동으로 연동되거나 신고를 대신 제출하는 도구가 아닙니다. 신고 전에 매출·매입·적격증빙과 예정고지 기납부세액을 정리해 예상 납부(환급) 세액과 누락 증빙을 미리 확인하고, 홈택스 화면의 숫자와 대조하는 용도입니다. 최종 신고 금액은 홈택스 신고서에서 정해집니다.</div>
+      </details>
+
+      <p style="margin-top:12px">
+        신고 전에 낼 세액과 누락 증빙을 한 번에 확인하려면 아래 체크대장을,
+        계산만 빠르게 하려면 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰세요.
+      </p>
+    </div>
+
+    <section class="cta" aria-label="부가세 체크대장 안내">
+      <span class="cta-kicker">신고 전 점검용 엑셀</span>
+      <h2>홈택스 열기 전에 예상 납부세액과 누락 증빙을 한 번에 — 소상공인 부가세·적격증빙 예상세액 체크대장</h2>
+      <p>
+        매출·매입·적격증빙과 예정고지 기납부세액만 적으면 대시보드에서 <b>최종 예상 납부(환급) 세액</b>과
+        <b>증빙누락 경고 건수·추정 손실세액</b>을 보여 줍니다. 적격증빙·불공제 판정과 카드 매출 공제,
+        과세유형(일반 ↔ 간이) 전환까지 한 파일에서 계산합니다.
+        매크로 없는 엑셀 파일(엑셀 2016 이상·구글 시트 호환)입니다.
+      </p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">체크대장 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">무료 부가세 계산기</a>
+        <a class="cta-btn ghost" href="/kr/guide/vat-deadline-penalty/">신고 기한·가산세 가이드</a>
+        <a class="cta-btn ghost" href="/kr/guide/eligible-evidence-vat/">적격증빙 5가지 가이드</a>
+      </div>
+      <p class="cta-note">
+        결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.
+        이 파일은 홈택스와 연동되지 않고 신고를 대신하지 않으며, 세무 상담을 대체하지 않습니다.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2><span class="no">08</span> 함께 보면 좋은 항목</h2>
+      <p>
+        신고 화면에서 막히는 지점은 대부분 <b>자료를 어떻게 분류하느냐</b>에서 갈립니다.
+        증빙이 있어도 공제되지 않는 지출은 <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>,
+        영수증을 모았는데 공제가 안 되는 이유는 <a href="/kr/guide/eligible-evidence-vat/">적격증빙 가이드</a>,
+        7월에 미리 낸 세금을 1월 신고에서 빼는 방법은 <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>,
+        카드·현금영수증 매출의 1.3% 공제는 <a href="/kr/guide/card-sales-vat/">카드 매출 공제 가이드</a>에 정리했습니다.
+        신고 기한과 가산세는 <a href="/kr/guide/vat-deadline-penalty/">신고 기한·가산세 가이드</a>,
+        일반과세자와 간이과세자 중 어느 쪽이 유리한지는
+        <a href="/kr/guide/general-vs-simplified-vat/">과세유형 선택 가이드</a>,
+        간이과세자의 매입 공제가 왜 0.5%인지는 <a href="/kr/guide/simplified-vat/">간이과세자 0.5% 가이드</a>,
+        면세 농산물 매입의 의제매입 공제는 <a href="/kr/guide/deemed-input-vat/">의제매입세액공제 가이드</a>에서 확인할 수 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="border-top:0;padding-top:0"><span class="no">＋</span> 같이 보면 좋은 무료 도구</h2>
+      <div class="rel">
+        <a class="relcard" href="/kr/vat-calc/">
+          <span class="tag">무료 · 부가세</span>
+          <strong>부가세 예상세액 계산기</strong>
+          <span class="desc">같은 매출·매입으로 일반과세자와 간이과세자 예상 납부(환급)세액을 나란히 계산합니다.</span>
+          <span class="go">무료로 계산하기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/vat-deadline-penalty/">
+          <span class="tag">가이드 · 신고기한</span>
+          <strong>1월 25일 넘기면 가산세 얼마예요?</strong>
+          <span class="desc">부가세 신고·납부 기한과 무신고 20%·과소신고 10%·납부지연 일 0.022%, 기한 후 신고 감면(50·30·20%)까지 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/prepaid-vat/">
+          <span class="tag">가이드 · 기납부세액</span>
+          <strong>예정고지 낸 거 빼먹으면 세금 두 번 내요</strong>
+          <span class="desc">4월·10월 예정고지로 미리 낸 부가세를 확정신고에서 차감하는 구조와 체크 순서를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/eligible-evidence-vat/">
+          <span class="tag">가이드 · 적격증빙</span>
+          <strong>영수증은 모았는데 공제가 안 된다고요?</strong>
+          <span class="desc">세금계산서·계산서·카드·현금영수증(지출증빙용)만 공제됩니다. 신고 전 점검 5가지를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="disc">
+      <b>참고 정보입니다.</b> 이 글은 국세청 「부가가치세 신고안내」 전자신고·전자납부 요령,
+      국세청 홈택스 「사업용 신용카드」 안내, 부가가치세법 제38조·제39조·제42조·제46조·제49조를
+      2026년 12월 17일 기준으로 정리한 것입니다.
+      홈택스 화면과 메뉴 이름은 개편에 따라 달라질 수 있고, 신고할 금액은 사업장의 실제 거래 내용에 따라 다릅니다.
+      세무 상담을 대신하지 않으며, 실제 신고·납부 전 홈택스 안내 또는 세무 전문가 확인이 필요합니다.
+    </p>
+  </article>
+
+  <p class="pagefoot">
+    실무서식랩 · <a href="/kr/">무료 계산기 모음</a> · <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  var KEY = "guide_theme";
+  var modes = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem(KEY) || "auto"; } catch(e){}
+  function apply(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    icon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    label.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    try { localStorage.setItem(KEY, m); } catch(e){}
+    cur = m;
+  }
+  apply(cur);
+  btn.addEventListener("click", function(){
+    apply(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+})();
+</script>
+</body>
+</html>
