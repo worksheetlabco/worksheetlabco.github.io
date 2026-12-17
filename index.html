@@ -26,6 +26,12 @@
   a.card .title { font-size:19px; font-weight:700; margin:6px 0 4px; }
   a.card .desc { font-size:14px; color:var(--muted); }
   footer { margin-top:26px; font-size:13px; color:var(--muted); }
+  footer p { margin:0; }
+  .listed { margin-top:16px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .listed a { display:inline-block; line-height:0; border-radius:8px; transition:opacity .15s; }
+  .listed a:hover { opacity:.85; }
+  .listed img { height:32px; width:auto; display:block; }
+  @media (max-width:520px) { .listed img { height:28px; } }
 </style>
 </head>
 <body>
@@ -44,7 +50,13 @@
       <div class="desc">Quarterly tax reserve · Hourly rate &amp; margin · Cash runway &amp; break-even · Net income per invoice</div>
     </a>
   </div>
-  <footer>실무서식랩 · WorkSheetLab — 모든 계산은 브라우저 안에서만 실행되며 입력값은 기기에만 저장됩니다.</footer>
+  <footer>
+    <p>실무서식랩 · WorkSheetLab — 모든 계산은 브라우저 안에서만 실행되며 입력값은 기기에만 저장됩니다.</p>
+    <div class="listed" aria-label="Directory listings">
+      <a href="https://www.quicktoolz.com/products/worksheetlab" target="_blank" rel="noopener"><img src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" /></a>
+      <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54" /></a>
+    </div>
+  </footer>
 </main>
 </body>
 </html>
