@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="식당·제과점·식품 제조업이 부가세가 면제되는 농·축·수·임산물을 재료로 사서 과세 상품을 만들 때, 그 재료값의 일부를 매입세액으로 인정받는 의제매입세액공제. 대상 원재료와 적격증빙 요건, 업종·규모별 공제율(개인 음식점 과세표준 2억 원 이하 9/109), 과세기간별 한도율, 2026년 12월 2일 국회 의결로 2028년 12월 31일까지 연장된 일정, 간이과세자가 2021년 7월 1일 이후 적용받지 못한다는 점, 체크대장 엑셀 자동 계산까지 예시 숫자로 정리했습니다.">
+<meta name="keywords" content="의제매입세액공제, 면세농산물, 9/109, 8/108, 음식점 부가세, 식당 부가세 공제, 의제매입 공제율, 의제매입 한도율, 부가가치세법 제42조, 시행령 제84조, 간이과세자 의제매입, 의제매입세액공제신고서, 2028년 연장, 소상공인 부가세, 체크대장 엑셀">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='19' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3EGDE%3C/text%3E%3C/svg%3E">
+<title>면세 농산물 사도 세금 공제받을 수 있어요 — 의제매입세액공제 9/109, 업종별 공제율·한도와 2028년 연장 정리</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="면세 농산물 사도 세금 공제받을 수 있어요 — 음식점·제조업 의제매입세액공제">
+<meta property="og:description" content="부가세가 면제되는 식재료로 과세 상품을 만들면 재료값의 일부를 매입세액으로 인정받습니다. 공제율 9/109, 과세기간별 한도, 2028년 12월 31일까지 연장된 일정을 정리했습니다.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/guide/deemed-input-vat/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/guide/deemed-input-vat/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="면세 농산물 사도 세금 공제받을 수 있어요">
+<meta name="twitter:description" content="의제매입세액공제 9/109 — 업종별 공제율·과세기간 한도율·2028.12.31까지 연장, 간이과세자는 적용 불가.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "면세 농산물 사도 세금 공제받을 수 있어요 — 의제매입세액공제 9/109, 업종별 공제율·한도와 2028년 연장 정리",
+  "description": "부가가치세가 면제되는 농·축·수·임산물을 원재료로 사서 과세되는 재화·용역을 공급할 때 그 매입가액의 일부를 매입세액으로 인정하는 의제매입세액공제(부가가치세법 제42조·시행령 제84조)를 정리한 참고 가이드입니다. 대상 원재료와 적격증빙 요건, 업종·규모별 공제율(과세표준 2억 원 이하 개인 음식점 9/109), 과세기간 과세표준에 한도율을 곱하는 한도 계산, 2026년 12월 2일 국회 본회의 의결로 2028년 12월 31일까지 연장된 적용기한, 간이과세자가 2021년 7월 1일 이후 적용받지 못한다는 점, 체크대장 엑셀 자동 계산을 예시 숫자로 담았습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "실무서식랩",
+    "url": "https://worksheetlabco.github.io/kr/",
+    "logo": { "@type": "ImageObject", "url": "https://worksheetlabco.github.io/assets/logo-512.png", "width": 512, "height": 512 }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://worksheetlabco.github.io/kr/guide/deemed-input-vat/" },
+  "about": "면세농산물 의제매입세액공제(부가가치세법 제42조)"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "면세 농산물을 샀는데 의제매입세액공제가 0원으로 나오는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세 가지를 차례로 확인합니다. 첫째, 사업장이 간이과세자이면 이 공제를 받을 수 없습니다(2021년 7월 1일 이후 공급분부터 적용 배제). 둘째, 계산서·신용카드매출전표·현금영수증 같은 적격증빙이 없으면 공제 대상이 아닙니다. 셋째, 그 재료로 만든 음식·제품의 공급이 부가세 과세 대상이어야 합니다. 면세 사업에 쓴 재료는 의제매입 공제 대상이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9/109 우대 공제율은 언제까지 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 12월 2일 국회 본회의에서 적용기한을 2026년 12월 31일에서 2028년 12월 31일까지 2년 연장하는 부가가치세법 개정안이 의결되었습니다(2027년 1월 1일 시행 예정). 2026년 12월 17일 기준으로는 공포 전 단계이므로, 신고 시점에 국세청 안내와 공포된 법률로 한 번 더 확인하시는 것이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "과세표준 2억 원은 연 매출 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연 매출이 아니라 과세기간(1월~6월, 7월~12월)마다의 과세표준입니다. 부가세를 뺀 공급가액 기준이므로, 부가세 포함 매출로 보면 과세기간 약 2억 2,000만 원, 1년으로는 약 4억 원대가 경계가 됩니다. 반기마다 따로 판정하므로 상반기에 2억 원을 넘고 하반기에 넘지 않으면 기간별로 공제율이 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자도 의제매입세액공제를 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 없습니다. 부가가치세법 제63조 제3항 제2호(간이과세자의 의제매입세액공제)가 2020년 12월 22일 개정으로 삭제되어 2021년 7월 1일 이후 공급분부터 적용되지 않습니다. 간이과세자는 적격증빙 매입액의 0.5%만 공제하는 구조이므로, 면세 식재료를 많이 사는 가게라면 일반과세자 전환 여부를 함께 검토할 만합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시장에서 현금으로 사고 간이영수증만 받았는데 공제되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "간이영수증만으로는 공제되지 않습니다. 시행령 제84조 제5항은 의제매입세액 공제신고서와 함께 매입처별 계산서합계표, 신용카드매출전표등 수령명세서, 매입자발행계산서합계표 중 해당 서류를 제출하도록 정하고 있습니다. 농어민에게서 직접 사서 계산서를 받기 어려운 경우에는 매입자발행계산서를 발행해 두는 방법이 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제조업도 의제매입세액공제를 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 제과점·도정·제분·떡방앗간을 하는 개인사업자는 6/106, 그 밖의 제조업을 하는 중소기업·개인사업자는 4/104입니다. 제조업은 1월 1일부터 12월 31일까지 계속 영위하고 제1기 매입 비중이 75% 이상이거나 25% 미만인 경우, 제2기 확정신고 때 연간 매입액 기준으로 다시 계산하는 정산 규정이 따로 있습니다(시행령 제84조 제3항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공제 한도는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공제 대상 매입액은 그 과세기간에 면세농산물등과 관련해 공급한 과세표준에 한도율을 곱한 금액까지입니다. 개인 음식점은 2027년 12월 31일까지 과세표준 1억 원 이하 75%, 1억 원 초과 2억 원 이하 70%, 2억 원 초과 60%가 적용되고, 법인은 50%입니다. 그 금액과 실제 면세 매입액 중 작은 금액에 공제율을 곱한 것이 공제액입니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무서식랩", "item": "https://worksheetlabco.github.io/kr/" },
+    { "@type": "ListItem", "position": 2, "name": "부가세 가이드", "item": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+    { "@type": "ListItem", "position": 3, "name": "면세 농산물 사도 세금 공제받을 수 있어요" }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (계산기 페이지와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  html[data-theme="dark"] .seal{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{color:#08130f}}
+  .brand .bname{margin:0;font-size:15px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--ink-3);margin:0 0 12px;line-height:1.5}
+  .crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb span.sep{color:var(--ink-3);opacity:.7}
+
+  article{display:grid;gap:14px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:var(--shadow);min-width:0;
+  }
+  @media (min-width:640px){.card{padding:24px 24px 26px}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 9px;margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:23px;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
+  @media (min-width:640px){h1{font-size:28px}}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font-size:11px;color:var(--ink-3);
+    font-family:var(--font-mono);letter-spacing:.01em;
+  }
+  .lead{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+  .lead b{color:var(--ink)}
+
+  h2{
+    margin:26px 0 10px;font-size:16px;line-height:1.45;letter-spacing:-.015em;
+    padding-top:16px;border-top:1px solid var(--line);word-break:keep-all;
+  }
+  h2 .no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);
+    margin-right:7px;letter-spacing:.06em;
+  }
+  h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.01em;word-break:keep-all}
+  p{margin:0 0 11px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  p b,li b{color:var(--ink);font-weight:700}
+  ul,ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  li{margin-bottom:5px;word-break:keep-all}
+  .q{
+    margin:0 0 12px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.7;color:var(--ink);word-break:keep-all;
+  }
+  .q b{font-weight:700}
+  article p a, .disc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+  /* 표 */
+  .tablewrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);margin:0 0 12px;max-width:100%;
+  }
+  table.cmp{
+    width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink);
+  }
+  table.cmp th,table.cmp td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);
+    vertical-align:top;line-height:1.6;word-break:keep-all;
+  }
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05)}
+  table.cmp thead th.simple{color:var(--accent);background:rgba(15,92,67,.1)}
+  table.cmp td:first-child,table.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:24%}
+  table.cmp td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tnote{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:-4px 0 12px}
+
+  /* 계산 예시 영수증 */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 15px 20px;margin:0 0 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rlabel{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase;margin:0 0 9px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12px;
+  }
+  .row span:first-child{color:var(--paper-ink-2);min-width:0;word-break:keep-all}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:4px;padding-top:10px;font-size:12.5px}
+  .row.total span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:17px;font-weight:700;color:var(--paper-ink)}
+  .rfoot{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+
+  .warnbox{
+    border:1px dashed color-mix(in srgb, var(--warn) 45%, transparent);
+    background:color-mix(in srgb, var(--warn) 9%, transparent);
+    border-radius:11px;padding:12px 13px;margin:0 0 14px;
+  }
+  .warnbox p{margin:0;font-size:12px;line-height:1.75;color:var(--ink)}
+  .warnbox p+p{margin-top:6px}
+
+  /* FAQ */
+  details.faq{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;padding:0 13px;overflow:hidden}
+  details.faq>summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:700;color:var(--ink);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.6;word-break:keep-all;
+  }
+  details.faq>summary::-webkit-details-marker{display:none}
+  details.faq>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px;flex:0 0 auto}
+  details.faq[open]>summary::after{content:"−"}
+  details.faq .ans{padding:0 0 13px;font-size:12px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  details.faq .ans b{color:var(--ink)}
+
+  /* CTA */
+  .cta{
+    display:grid;gap:10px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);margin:4px 0 0;
+  }
+  .cta .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;
+  }
+  .cta h2{margin:2px 0 0;font-size:15.5px;line-height:1.45;border-top:0;padding-top:0;letter-spacing:-.01em;word-break:keep-all}
+  .cta p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+    line-height:1.35;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0}
+
+  .disc{
+    margin:4px 0 0;padding:13px 14px;border-radius:11px;background:var(--paper-2);
+    font-size:11px;line-height:1.75;color:var(--ink-2);border:1px solid var(--line);word-break:keep-all;
+  }
+  .disc b{color:var(--ink)}
+  .rel{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+  a.relcard{
+    display:grid;gap:3px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0;
+  }
+  a.relcard:hover,a.relcard:focus-visible{border-color:var(--accent);outline:none}
+  .relcard .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .relcard strong{font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .relcard .desc{font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .relcard .go{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+
+  .pagefoot{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;text-align:center}
+  .pagefoot a{color:var(--ink-2)}
+
+  @media print{.topbar,.cta,.rel,.themeBtn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/kr/">
+      <div class="seal" aria-hidden="true">GDE</div>
+      <div>
+        <div class="bname">실무서식랩 부가세 가이드</div>
+        <p>신고 전에 읽는 계산 구조</p>
+      </div>
+    </a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="/kr/">실무서식랩</a>
+    <span class="sep">›</span>
+    <span>부가세 가이드</span>
+    <span class="sep">›</span>
+    <span>의제매입세액공제</span>
+  </nav>
+
+  <article>
+    <div class="card">
+      <span class="kicker">부가세 · 의제매입 공제</span>
+      <h1>면세 농산물 사도 세금 공제받을 수 있어요</h1>
+      <p class="meta">
+        <span>2026-12-17 기준</span>
+        <span>읽는 시간 약 8분</span>
+        <span>부가가치세법 제42조</span>
+      </p>
+      <p class="lead">
+        식당이나 카페, 식품 제조업을 하다 보면 쌀·채소·고기·생선처럼 <b>부가세가 붙지 않는 재료</b>를
+        사들이는 비중이 큽니다. 계산서에 부가세 10%가 찍혀 나오지 않으니
+        “이건 공제를 하나도 못 받겠구나” 하고 넘어가기 쉬운데,
+        과세되는 음식·제품을 만들어 파는 <b>일반과세자</b>라면
+        <b>의제매입세액공제</b>로 그 재료값의 일부를 <b>납부할 부가세에서 빼</b> 줄 수 있습니다.
+        이 글은 <b>누가·얼마나 받는지, 한도는 어떻게 계산하는지, 2028년까지 어떻게 달라지는지</b>를
+        예시 숫자로 정리했습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span> 면세로 산 재료에 세금이 들어 있었다고 봐 주는 제도</h2>
+      <p>
+        부가세가 면제되는 농산물·축산물·수산물·임산물(법에서는 <b>면세농산물등</b>이라고 부릅니다)에는
+        원래 매입세액이 없습니다. 세금을 안 냈으니 뺄 세금도 없는 것이죠.
+        그런데 이 재료로 만든 음식·제품을 <b>부가세가 과세되는 상품</b>으로 팔면,
+        법은 재료를 살 때 <b>매입세액이 있었던 것으로 보아</b> 일정 비율을 공제해 줍니다.
+        실제로 낸 세금이 아니라 <b>‘의제’</b>(그렇다고 본다는 뜻)로 처리하는 것이라 이름에 의제가 붙었습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">내용</th>
+              <th scope="col" class="simple">근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>대상 원재료</td>
+              <td>부가세를 면제받아 공급받거나 수입한 <b>농산물·축산물·수산물·임산물</b><br>껍질을 벗기거나 썰거나 말리는 정도의 1차 가공품, 단순 가공식료품, <b>소금</b> 포함</td>
+              <td class="simple">법 제42조 제1항 · 시행령 제84조 제1항</td>
+            </tr>
+            <tr>
+              <td>공제 요건</td>
+              <td>그 재료로 <b>제조·가공한 재화 또는 창출한 용역의 공급이 과세</b>되어야 함<br>재료를 그대로 되팔거나 면세 사업에 쓰면 대상 아님</td>
+              <td class="simple">법 제42조 제1항</td>
+            </tr>
+            <tr>
+              <td>공제액</td>
+              <td>(실제 면세 매입액과 <b>한도</b> 중 <b>작은 금액</b>) × 공제율</td>
+              <td class="simple">법 제42조 제1항 · 시행령 제84조 제2항</td>
+            </tr>
+            <tr>
+              <td>한도</td>
+              <td>그 <b>과세기간(1~6월, 7~12월)</b>에 면세농산물등과 관련해 공급한 <b>과세표준 × 한도율</b><br>반기마다 따로 계산 — 1년치를 한 번에 보지 않음</td>
+              <td class="simple">시행령 제84조 제2항</td>
+            </tr>
+            <tr>
+              <td>대상 사업자</td>
+              <td><b>일반과세자</b> — 간이과세자는 2021년 7월 1일 이후 적용 배제</td>
+              <td class="simple">법 제63조 제3항</td>
+            </tr>
+            <tr>
+              <td>신고 서류</td>
+              <td><b>의제매입세액 공제신고서</b> + 계산서합계표·신용카드매출전표등 수령명세서·매입자발행계산서합계표 중 해당 서류</td>
+              <td class="simple">시행령 제84조 제5항</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">2026-12-17 국세청 부가가치세 안내와 부가가치세법 제42조, 시행령 제84조로 확인.</p>
+
+      <div class="receipt">
+        <p class="rlabel">예시 · 개인 음식점 제1기 (가상의 숫자)</p>
+        <div class="row"><span>제1기 과세표준 (1~6월, 부가세 제외)</span><span class="v">120,000,000원</span></div>
+        <div class="row"><span>한도율 (과세표준 1억 초과 2억 이하)</span><span class="v">× 70%</span></div>
+        <div class="row"><span>공제 대상 매입액 한도</span><span class="v">84,000,000원</span></div>
+        <div class="row"><span>실제 면세 식재료 매입액 (적격증빙)</span><span class="v">90,000,000원</span></div>
+        <div class="row"><span>이 중 한도 안에 들어가는 금액</span><span class="v">84,000,000원</span></div>
+        <div class="row"><span>공제율 (과세표준 2억 이하 개인 음식점)</span><span class="v">× 9/109</span></div>
+        <div class="row total"><span>납부할 부가세에서 빼는 금액</span><span class="v">6,935,780원</span></div>
+        <p class="rfoot">
+          한도를 넘은 600만 원에는 공제율을 곱하지 않습니다. 이 금액은 그 과세기간에만 쓰이고
+          다음 기간으로 넘어가지 않으므로, 재료를 크게 사들인 달이 있다면 <b>반기 과세표준</b>과 함께 놓고 보셔야 합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span> 공제율은 업종·규모마다 다릅니다 — 9/109는 그중 하나</h2>
+      <p>
+        <b>9/109</b>는 모든 사업자에게 주는 비율이 아닙니다. 음식점을 하는 개인사업자 중
+        <b>과세기간 과세표준이 2억 원 이하</b>인 경우에 적용되는 <b>우대 공제율</b>입니다.
+        업종이 다르거나 규모가 커지면 비율이 낮아집니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">사업자 구분</th>
+              <th scope="col">공제율</th>
+              <th scope="col" class="simple">메모</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>개인 음식점 (과세표준 2억 원 이하)</td>
+              <td class="n">9/109</td>
+              <td class="simple">약 8.2569% · 2028년 12월 31일까지 (2026.12.2 의결)</td>
+            </tr>
+            <tr>
+              <td>개인 음식점 (그 외)</td>
+              <td class="n">8/108</td>
+              <td class="simple">약 7.4074% · 과세표준 2억 원 초과</td>
+            </tr>
+            <tr>
+              <td>법인 음식점</td>
+              <td class="n">6/106</td>
+              <td class="simple">약 5.6604%</td>
+            </tr>
+            <tr>
+              <td>과세유흥장소 경영자</td>
+              <td class="n">2/102</td>
+              <td class="simple">개별소비세법상 과세유흥장소</td>
+            </tr>
+            <tr>
+              <td>제과점·도정·제분·떡방앗간 (개인)</td>
+              <td class="n">6/106</td>
+              <td class="simple">음식점이 아닌 제조업 중 이 업종</td>
+            </tr>
+            <tr>
+              <td>그 밖의 제조업 (중소기업·개인)</td>
+              <td class="n">4/104</td>
+              <td class="simple">약 3.8462%</td>
+            </tr>
+            <tr>
+              <td>그 밖의 사업</td>
+              <td class="n">2/102</td>
+              <td class="simple">약 1.9608%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">부가가치세법 제42조 제1항 표. 2026-12-17 기준이며, 업종 구분은 한국표준산업분류가 아니라 실제로 공급하는 재화·용역의 성격을 따릅니다.</p>
+
+      <h3>한도는 ‘매입액’이 아니라 ‘과세표준 × 한도율’이 먼저 막습니다</h3>
+      <p>
+        공제액을 구하는 순서는 두 단계입니다. 먼저 <b>과세기간 과세표준에 한도율을 곱해</b> 공제 대상이 되는
+        매입액의 울타리를 정하고, 그 울타리와 실제 매입액 중 <b>작은 금액</b>에 공제율을 곱합니다.
+        재료를 아무리 많이 사도 한도 밖은 공제되지 않습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">과세기간 과세표준</th>
+              <th scope="col">개인 음식점</th>
+              <th scope="col" class="simple">법인</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1억 원 이하</td>
+              <td class="n">75%</td>
+              <td class="simple">50%</td>
+            </tr>
+            <tr>
+              <td>1억 원 초과 2억 원 이하</td>
+              <td class="n">70%</td>
+              <td class="simple">50%</td>
+            </tr>
+            <tr>
+              <td>2억 원 초과</td>
+              <td class="n">60%</td>
+              <td class="simple">50%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        음식점 외 개인사업자는 과세표준 2억 원 이하 65%, 2억 원 초과 55%입니다(시행령 제84조 제2항 단서).
+        이 한도율 특례는 <b>2027년 12월 31일까지</b>이고, 특례가 끝나면 시행령 본문의 기본 한도율(개인 2억 원 이하 50%·초과 40%, 법인 30%)이 적용됩니다.
+      </p>
+
+      <div class="warnbox">
+        <p><b>과세표준이 2억 원을 넘으면 두 가지가 함께 내려갑니다.</b> 공제율은 9/109에서 8/108로, 한도율은 70%에서 60%로 낮아집니다. 재료를 1,000만 원어치 샀을 때 공제액만 비교해도 825,688원(9/109)과 740,741원(8/108)으로 약 8만 5,000원 차이가 납니다. 여기에 한도까지 줄어드니, 반기 매출이 2억 원(부가세 포함 약 2억 2,000만 원) 근처라면 신고 전에 구간을 먼저 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span> 2026년 12월 2일 국회 의결 — 9/109는 2028년 12월 31일까지</h2>
+      <p>
+        9/109 우대 공제율은 원래 <b>2026년 12월 31일</b>에 끝나는 한시 제도였습니다.
+        연장이 없었다면 2027년 1월 1일부터는 개인 음식점도 8/108로 낮아질 예정이었는데,
+        <b>2026년 12월 2일 국회 본회의</b>에서 적용기한을 <b>2028년 12월 31일까지 2년 연장</b>하는
+        부가가치세법 개정안(대안)이 의결됐습니다. 재석 264인 중 찬성 250인으로 가결됐습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">시점</th>
+              <th scope="col">내용</th>
+              <th scope="col" class="simple">상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026년 8월</td>
+              <td>2026년 세제개편안에 9/109 2년 연장 반영</td>
+              <td class="simple">정부안</td>
+            </tr>
+            <tr>
+              <td>2026. 11. 30.</td>
+              <td>국회 재정경제기획위원회 통과</td>
+              <td class="simple">위원회 의결</td>
+            </tr>
+            <tr>
+              <td>2026. 12. 2.</td>
+              <td>본회의 의결 — 9/109 적용기한을 <b>2028. 12. 31.</b>까지 연장 (찬성 250 · 재석 264)</td>
+              <td class="simple">본회의 가결</td>
+            </tr>
+            <tr>
+              <td>2026. 12. 17.</td>
+              <td>공포 대기 (국회 의안 2223411)</td>
+              <td class="simple">공포 전</td>
+            </tr>
+            <tr>
+              <td>2027. 1. 1.</td>
+              <td>시행 예정</td>
+              <td class="simple">시행 예정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">2026-12-17 기준. 국회 본회의회의록(2026.12.02)과 세정일보·국회뉴스ON 보도, 재정경제부 보도참고자료로 확인. 공포 전이므로 최종 문구는 관보 기준입니다.</p>
+
+      <h3>공제율과 한도율은 끝나는 날이 다릅니다</h3>
+      <p>
+        이번에 연장된 것은 <b>법에 있는 공제율(9/109)</b>입니다. 반면 <b>한도율(75%·70%·60%)</b>은
+        시행령에 있는 특례로, 이번 국회 개정안에는 들어 있지 않고 <b>2027년 12월 31일</b>까지로 남아 있습니다.
+        그래서 2028년에는 9/109 공제율은 그대로인데 한도율 특례는 끝나 있을 수 있습니다.
+        2028년 신고를 준비할 때는 <b>시행령 개정 여부</b>를 따로 확인하셔야 합니다.
+      </p>
+
+      <div class="warnbox">
+        <p><b>2026년 2기 신고(2027년 1월)는 연장과 상관없이 9/109입니다.</b> 2026년에 공급받은 재료이기 때문입니다. 연장 효과가 처음 나타나는 신고는 2027년 1기분(2027년 7월 신고)이고, 그때부터 2028년까지 9/109가 유지되는 구조입니다. 공포 전 단계이니 신고 시점의 국세청 안내를 한 번 더 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span> 주의 — 간이과세자는 이 공제를 받을 수 없습니다</h2>
+      <p>
+        가장 많이 헷갈리는 부분입니다. 예전에는 간이과세자도 의제매입세액공제를 받았지만,
+        부가가치세법 제63조 제3항 제2호가 <b>2020년 12월 22일 개정으로 삭제</b>되어
+        <b>2021년 7월 1일 이후 공급분부터는 적용되지 않습니다</b>.
+        지금 이 공제를 받을 수 있는 사람은 <b>일반과세자</b>입니다.
+      </p>
+      <p>
+        간이과세자는 매출 쪽에서 이미 업종별 부가가치율(15~40%)로 세금을 낮춰 계산하고,
+        매입 쪽은 적격증빙 매입액의 <b>0.5%</b>만 공제합니다.
+        면세 식재료 비중이 큰 음식점이라면 이 차이가 크게 벌어질 수 있습니다.
+        두 구조의 차이는 <a href="/kr/guide/simplified-vat/">간이과세자 매입세액 공제 가이드</a>에 정리했습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">의제매입세액공제</th>
+              <th scope="col" class="simple">매입 공제 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>일반과세자</td>
+              <td><b>적용</b></td>
+              <td class="simple">적격증빙 매입세액 10% 전액 + 의제매입 공제</td>
+            </tr>
+            <tr>
+              <td>간이과세자</td>
+              <td><b>적용 없음</b></td>
+              <td class="simple">적격증빙 매입액(공급대가)의 0.5%만</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">2021.7.1 이후 공급분 기준. 간이과세자의 매출세액은 공급대가 × 업종별 부가가치율 × 10%로 계산하고, 납부세액이 0원 아래로 내려가지 않는 0원 하한 구조입니다.</p>
+
+      <div class="warnbox">
+        <p><b>“나는 간이과세자인가?”부터 확인하세요.</b> 홈택스 사업자 상태 조회나 사업자등록증의 과세유형, 직전 연도 공급대가로 판단합니다. 직전 연도 공급대가가 기준 금액을 넘으면 다음 해에 일반과세자로 전환되므로, 전환 시점과 기준 금액은 국세청 안내로 확인하는 편이 정확합니다. 간이과세자는 공제가 0원으로 처리되니, 장부에 면세 매입을 적어 두더라도 신고서에는 잡히지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">05</span> 신고 전에 챙길 네 가지</h2>
+
+      <h3>① 적격증빙이 없으면 공제도 없습니다</h3>
+      <p>
+        면세 재료를 사면서 받아 둘 증빙은 <b>계산서, 신용카드매출전표, 현금영수증, 매입자발행계산서</b>입니다.
+        시장에서 현금으로 사고 <b>간이영수증</b>만 받았다면 이 공제 대상이 아닙니다.
+        농어민에게서 직접 사서 계산서를 받기 어려운 경우에는 <b>매입자발행계산서</b>를 발행해 두는 방법이 있습니다.
+      </p>
+
+      <h3>② 의제매입세액 공제신고서를 함께 냅니다</h3>
+      <p>
+        부가세 신고서에 금액만 적는 것으로 끝나지 않습니다.
+        시행령 제84조 제5항은 <b>의제매입세액 공제신고서</b>와 함께
+        매입처별 계산서합계표, 신용카드매출전표등 수령명세서, 매입자발행계산서합계표 중 해당 서류를
+        관할 세무서에 제출하도록 정하고 있습니다. 홈택스 전자신고에서도 이 서식을 따로 작성합니다.
+      </p>
+
+      <h3>③ 한도는 반기마다 다시 계산합니다</h3>
+      <p>
+        과세표준도 한도도 <b>1기(1~6월)와 2기(7~12월)</b>로 나눠 계산합니다.
+        1기에 재료를 몰아서 사 두고 2기에 팔았다면, 1기 한도 안에서만 공제되고 남은 금액이 2기로 넘어가지는 않습니다.
+        반기별로 매입과 매출을 맞춰 보는 습관이 필요합니다.
+      </p>
+
+      <h3>④ 제조업은 연간 정산 규정이 따로 있습니다</h3>
+      <p>
+        제조업을 하는 사업자는 1월 1일부터 12월 31일까지 계속 제조업을 영위하고
+        <b>제1기 매입 비중이 75% 이상이거나 25% 미만</b>인 경우,
+        제2기 확정신고 때 <b>연간 매입액 기준으로 다시 계산</b>해 1기에 공제받은 금액과의 차액을 정산합니다.
+        계절에 따라 원재료를 사들이는 업종이라면 이 조항을 놓치기 쉽습니다.
+      </p>
+      <p class="tnote">
+        공제받은 면세농산물등을 그대로 양도·인도하거나 면세 사업, 그 밖의 목적에 사용·소비하면
+        공제한 금액을 납부세액에 다시 더하거나 환급세액에서 빼야 합니다(시행령 제84조 제4항).
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">06</span> 체크대장 엑셀에서는 과세유형과 공제율만 고르면 자동 계산</h2>
+      <p>
+        소상공인 부가세·적격증빙 예상세액 체크대장은 <b>과세유형_공제기준_설정</b> 시트에서
+        과세유형과 공제율을 고르고, <b>매출_매입_증빙장부</b>에 매입을 적으면
+        <b>의제매입 공제액</b>이 대시보드에 자동으로 잡힙니다. 면세 매입을 일반 과세 매입과 섞어 적어
+        공제를 빠뜨리는 일을 줄이려고 만든 구조입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">위치</th>
+              <th scope="col">칸</th>
+              <th scope="col" class="simple">역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>과세유형_공제기준_설정</td>
+              <td>과세유형 (B6)</td>
+              <td class="simple">일반과세자 / 간이과세자 선택</td>
+            </tr>
+            <tr>
+              <td>과세유형_공제기준_설정</td>
+              <td>의제매입세액 공제율 (B11)</td>
+              <td class="simple">기본 0.082569(9/109) — 업종·규모에 맞게 수정</td>
+            </tr>
+            <tr>
+              <td>과세유형_공제기준_설정</td>
+              <td>적용 의제매입세액 공제율 (B12)</td>
+              <td class="simple">일반과세자일 때만 적용 · 간이과세자를 고르면 <b>0%</b>로 자동 처리</td>
+            </tr>
+            <tr>
+              <td>매출_매입_증빙장부</td>
+              <td>구분 = <b>면세매입</b> + 증빙유형</td>
+              <td class="simple">계산서·카드·현금영수증·전자세금계산서면 I열 ‘공제가능’, N열 ‘의제매입대상’에 금액 표시</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>④ 의제매입세액 공제 (F15)</td>
+              <td class="simple">면세매입 중 공제가능 금액 × 설정 공제율</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>⑥ 예상 납부(환급) 세액</td>
+              <td class="simple">매출세액 − 공제 매입세액 − 의제매입 − 카드 공제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        설정 시트 ③에는 업종별 공제율 참고표(9/109·8/108·6/106·4/104·2/102, 간이과세 0%)가 함께 들어 있습니다.
+        공제율 칸만 바꾸면 대시보드와 분기 추이요약이 다시 계산됩니다. 2026-12-17 확인.
+      </p>
+
+      <div class="receipt">
+        <p class="rlabel">체크대장에 넣으면 (앞의 가상의 숫자와 별개의 예시)</p>
+        <div class="row"><span>매출세액 (과세매출 공급가액 4,000만 원 × 10%)</span><span class="v">4,000,000원</span></div>
+        <div class="row"><span>공제 매입세액 (적격증빙 과세매입)</span><span class="v">− 1,200,000원</span></div>
+        <div class="row"><span>의제매입세액 공제 (면세매입 3,000만 원 × 9/109)</span><span class="v">− 2,477,064원</span></div>
+        <div class="row"><span>예상 납부(환급) 세액</span><span class="v">322,936원</span></div>
+        <div class="row"><span>예정고지 · 기납부세액 (없으면 0)</span><span class="v">0원</span></div>
+        <div class="row total"><span>최종 예상 납부(환급) 세액</span><span class="v">322,936원</span></div>
+        <p class="rfoot">
+          여기서 한 가지는 직접 확인하셔야 합니다. 이 파일은 <b>과세표준 한도(과세표준 × 한도율)</b>를
+          자동으로 막아 주지 않고, 공제가능한 면세매입 전액에 공제율을 곱합니다.
+          한도를 넘을 것 같으면 설정 시트의 공제율을 조정하거나 한도 금액을 따로 계산해 두세요.
+        </p>
+      </div>
+
+      <h3>함께 보면 좋은 항목</h3>
+      <p>
+        의제매입은 <b>매입 쪽</b> 공제입니다. 매출 쪽에서 한 번 더 줄이는 카드·현금영수증 매출세액 공제는
+        <a href="/kr/guide/card-sales-vat/">카드 매출 1.3% 공제 가이드</a>에서,
+        증빙이 있어도 공제되지 않는 지출은
+        <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>에서 정리했습니다.
+        4월·10월에 미리 낸 세금을 빼는 방법은
+        <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>에 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">07</span> 자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>면세 농산물을 샀는데 의제매입세액공제가 0원으로 나오는 이유는 무엇인가요?</summary>
+        <div class="ans">세 가지를 차례로 확인합니다. 첫째, 사업장이 간이과세자이면 이 공제를 받을 수 없습니다(2021년 7월 1일 이후 공급분부터 적용 배제). 둘째, 계산서·신용카드매출전표·현금영수증 같은 적격증빙이 없으면 공제 대상이 아닙니다. 셋째, 그 재료로 만든 음식·제품의 공급이 부가세 과세 대상이어야 합니다. 면세 사업에 쓴 재료는 의제매입 공제 대상이 아닙니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>9/109 우대 공제율은 언제까지 적용되나요?</summary>
+        <div class="ans">2026년 12월 2일 국회 본회의에서 적용기한을 2026년 12월 31일에서 2028년 12월 31일까지 2년 연장하는 부가가치세법 개정안이 의결되었습니다(2027년 1월 1일 시행 예정). 2026년 12월 17일 기준으로는 공포 전 단계이므로, 신고 시점에 국세청 안내와 공포된 법률로 한 번 더 확인하시는 것이 안전합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>과세표준 2억 원은 연 매출 기준인가요?</summary>
+        <div class="ans">연 매출이 아니라 과세기간(1월~6월, 7월~12월)마다의 과세표준입니다. 부가세를 뺀 공급가액 기준이므로, 부가세 포함 매출로 보면 과세기간 약 2억 2,000만 원, 1년으로는 약 4억 원대가 경계가 됩니다. 반기마다 따로 판정하므로 상반기에 2억 원을 넘고 하반기에 넘지 않으면 기간별로 공제율이 달라집니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>간이과세자도 의제매입세액공제를 받을 수 있나요?</summary>
+        <div class="ans">받을 수 없습니다. 부가가치세법 제63조 제3항 제2호(간이과세자의 의제매입세액공제)가 2020년 12월 22일 개정으로 삭제되어 2021년 7월 1일 이후 공급분부터 적용되지 않습니다. 간이과세자는 적격증빙 매입액의 0.5%만 공제하는 구조이므로, 면세 식재료를 많이 사는 가게라면 일반과세자 전환 여부를 함께 검토할 만합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>시장에서 현금으로 사고 간이영수증만 받았는데 공제되나요?</summary>
+        <div class="ans">간이영수증만으로는 공제되지 않습니다. 시행령 제84조 제5항은 의제매입세액 공제신고서와 함께 매입처별 계산서합계표, 신용카드매출전표등 수령명세서, 매입자발행계산서합계표 중 해당 서류를 제출하도록 정하고 있습니다. 농어민에게서 직접 사서 계산서를 받기 어려운 경우에는 매입자발행계산서를 발행해 두는 방법이 있습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>제조업도 의제매입세액공제를 받을 수 있나요?</summary>
+        <div class="ans">받을 수 있습니다. 제과점·도정·제분·떡방앗간을 하는 개인사업자는 6/106, 그 밖의 제조업을 하는 중소기업·개인사업자는 4/104입니다. 제조업은 1월 1일부터 12월 31일까지 계속 영위하고 제1기 매입 비중이 75% 이상이거나 25% 미만인 경우, 제2기 확정신고 때 연간 매입액 기준으로 다시 계산하는 정산 규정이 따로 있습니다(시행령 제84조 제3항).</div>
+      </details>
+
+      <details class="faq">
+        <summary>공제 한도는 어떻게 계산하나요?</summary>
+        <div class="ans">공제 대상 매입액은 그 과세기간에 면세농산물등과 관련해 공급한 과세표준에 한도율을 곱한 금액까지입니다. 개인 음식점은 2027년 12월 31일까지 과세표준 1억 원 이하 75%, 1억 원 초과 2억 원 이하 70%, 2억 원 초과 60%가 적용되고, 법인은 50%입니다. 그 금액과 실제 면세 매입액 중 작은 금액에 공제율을 곱한 것이 공제액입니다.</div>
+      </details>
+
+      <p style="margin-top:12px">
+        의제매입·카드 공제·예정고지 차감까지 한 파일에서 확인하려면 아래 체크대장을,
+        숫자만 빠르게 비교하려면 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰세요.
+      </p>
+    </div>
+
+    <section class="cta" aria-label="부가세 체크대장 안내">
+      <span class="cta-kicker">신고 전 점검용 엑셀</span>
+      <h2>면세 식재료 매입의 의제매입 공제부터 카드 공제·예정고지 차감까지 한 파일에서 — 소상공인 부가세·적격증빙 예상세액 체크대장</h2>
+      <p>
+        설정 시트에서 <b>과세유형과 공제율(9/109)</b>을 고르고 장부에 면세매입을 적으면
+        <b>의제매입세액 공제</b>가 자동으로 잡히고, <b>간이과세자를 고르면 0원</b>으로 처리됩니다.
+        매입 건별 공제가능·증빙불비경고·불공제 판정, 카드·현금영수증 매출 공제, 예정고지 차감을 한 파일에서 계산합니다.
+        매크로 없는 엑셀 파일(엑셀 2016 이상·구글 시트 호환)입니다.
+      </p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">체크대장 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">무료 부가세 계산기</a>
+        <a class="cta-btn ghost" href="/kr/guide/card-sales-vat/">카드 매출 1.3% 공제 가이드</a>
+        <a class="cta-btn ghost" href="/kr/guide/simplified-vat/">간이과세자 매입 공제 가이드</a>
+      </div>
+      <p class="cta-note">
+        결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.
+        이 파일은 세무 상담을 대신하지 않습니다.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2 style="border-top:0;padding-top:0"><span class="no">＋</span> 같이 보면 좋은 무료 도구</h2>
+      <div class="rel">
+        <a class="relcard" href="/kr/vat-calc/">
+          <span class="tag">무료 · 부가세</span>
+          <strong>부가세 예상세액 계산기</strong>
+          <span class="desc">과세매출·적격증빙 매입·카드 매출로 일반과세자와 간이과세자 예상 납부(환급)세액을 나란히 계산합니다.</span>
+          <span class="go">무료로 계산하기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/card-sales-vat/">
+          <span class="tag">가이드 · 카드 매출 공제</span>
+          <strong>카드 매출 많으면 세금도 줄어들어요</strong>
+          <span class="desc">카드·현금영수증 매출의 1.3%를 세액에서 빼는 조건과 연 1,000만 원 한도를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="disc">
+      <b>참고 정보입니다.</b> 이 글은 국세청 부가가치세 안내와 부가가치세법 제42조·제63조, 시행령 제84조를 2026년 12월 17일 기준으로 정리한 것입니다.
+      2026년 12월 2일 국회 본회의 의결 내용은 국회 본회의회의록(의안 2223411)과 재정경제부 보도참고자료를 참고했으며, 2026년 12월 17일 기준 공포 전입니다.
+      세무 상담을 대신하지 않으며, 최종 신고 전 홈택스 또는 세무 전문가 확인이 필요합니다.
+      제도·공제율·한도는 개정될 수 있으니 신고 시점의 국세청 안내를 함께 확인하세요.
+    </p>
+  </article>
+
+
+  <p class="pagefoot">
+    실무서식랩 · <a href="/kr/">무료 계산기 모음</a> · <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  var KEY = "guide_theme";
+  var modes = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem(KEY) || "auto"; } catch(e){}
+  function apply(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    icon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    label.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    try { localStorage.setItem(KEY, m); } catch(e){}
+    cur = m;
+  }
+  apply(cur);
+  btn.addEventListener("click", function(){
+    apply(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+})();
+</script>
+</body>
+</html>
