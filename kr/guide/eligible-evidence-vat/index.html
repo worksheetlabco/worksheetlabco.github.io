@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="1월 부가세 확정신고 전에 영수증은 모았는데 공제가 안 되는 이유를 정리했습니다. 부가세 매입세액 공제의 4대 적격증빙(세금계산서·계산서·신용카드매출전표·현금영수증)과, 간이영수증·거래명세서·이체확인증이 공제되지 않는 이유, 소득공제용 현금영수증의 지출증빙용 전환, 홈택스 사업용 신용카드 등록, 종이 세금계산서 수동 입력, 접대비·비영업용 소형승용차 불공제까지 체크 5가지로 정리했습니다.">
+<meta name="keywords" content="부가세 적격증빙, 1월 확정신고, 매입세액 공제, 간이영수증 공제, 거래명세서 공제, 이체확인증 공제, 현금영수증 지출증빙용, 현금영수증 소득공제용 전환, 사업용 신용카드 등록, 종이 세금계산서, 세금계산서합계표, 접대비 불공제, 비영업용 소형승용차, 부가가치세법 제39조, 소상공인 부가세, 체크대장 엑셀">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='19' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3EGDE%3C/text%3E%3C/svg%3E">
+<title>영수증은 모았는데 공제가 안 된다고요? — 1월 부가세 확정신고 전 적격증빙 5가지 체크</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="영수증은 모았는데 공제가 안 된다고요? — 신고 전 적격증빙 5가지">
+<meta property="og:description" content="부가세 매입세액 공제는 '돈을 썼다'가 아니라 '적격증빙을 갖췄다'로 결정됩니다. 간이영수증·이체확인증, 소득공제용 현금영수증, 미등록 카드, 종이 세금계산서, 접대비·승용차까지 신고 전 점검 5가지.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/guide/eligible-evidence-vat/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/guide/eligible-evidence-vat/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="영수증은 모았는데 공제가 안 된다고요?">
+<meta name="twitter:description" content="1월 부가세 확정신고 전 적격증빙 5가지 — 간이영수증·현금영수증 용도·사업용 카드 등록·종이 세금계산서·접대비 불공제.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "영수증은 모았는데 공제가 안 된다고요? — 1월 부가세 확정신고 전 적격증빙 5가지 체크",
+  "description": "부가가치세 매입세액 공제는 지출 사실이 아니라 법에서 정한 적격증빙(세금계산서·계산서·신용카드매출전표·현금영수증)으로 결정됩니다. 간이영수증·거래명세서·이체확인증이 공제되지 않는 이유, 소득공제용 현금영수증의 지출증빙용 용도변경, 홈택스 사업용 신용카드 등록과 등록 전 사용분 처리, 종이 세금계산서와 매입처별 세금계산서합계표 수동 입력, 접대비·비영업용 소형승용차·면세사업 관련 매입의 불공제(부가가치세법 제39조)까지 신고 전 점검 5가지로 정리한 참고 가이드입니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "실무서식랩",
+    "url": "https://worksheetlabco.github.io/kr/",
+    "logo": { "@type": "ImageObject", "url": "https://worksheetlabco.github.io/assets/logo-512.png", "width": 512, "height": 512 }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://worksheetlabco.github.io/kr/guide/eligible-evidence-vat/" },
+  "about": "부가가치세 적격증빙과 매입세액 공제(부가가치세법 제39조·제46조)"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "간이영수증이나 거래명세서, 계좌이체 확인증만 있으면 매입세액 공제가 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공제되지 않습니다. 부가가치세법 제39조 제1항 제2호는 세금계산서를 발급받지 않았거나 필요적 기재사항이 빠진 경우의 매입세액을 공제하지 않는다고 정하고, 신용카드매출전표·현금영수증은 같은 법 제46조 제3항의 요건(부가세액이 구분된 전표, 수령명세서 제출, 보관)을 갖출 때 매입세액으로 인정합니다. 간이영수증·거래명세서·이체확인증은 이 목록에 없습니다. 국세청 상담 사례에서도 일반영수증 수취분은 공제되지 않는다고 안내합니다. 신고 전에 거래처에 전자세금계산서 발행이나 지출증빙용 현금영수증 발급을 요청해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소득공제용으로 잘못 받은 현금영수증을 지출증빙용으로 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "홈택스에서 용도를 바꿀 수 있습니다. 경로는 홈택스 → 계산서·영수증·카드 → 현금영수증(근로자·소비자) → 근로자·소비자 조회/변경 → 현금영수증 사업자용으로 용도변경입니다(국세청 안내). 사업장이 여러 개이거나 개인 발급수단(휴대전화번호 등)으로 지출증빙용을 받은 경우에는 '지출증빙 귀속 사업장' 지정이 따로 필요합니다. 기간이 지나면 처리 방법이 달라질 수 있으니 신고 직전에 몰아서 보지 말고 결제 직후 확인하는 편이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사업용 신용카드로 등록하지 않은 개인카드 매입은 공제를 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공제는 받을 수 있지만 자동으로 올라오지 않습니다. 사업용 신용카드 등록은 사용내역을 국세청이 모아 주는 편의 제도이고, 공제 요건 자체는 부가세액이 구분된 매출전표와 수령명세서 제출·보관입니다(법 제46조 제3항). 등록 전 사용분과 등록하지 않은 카드분은 홈택스에서 조회되지 않으므로, 카드사 이용대금명세서를 받아 '신용카드매출전표등 수령명세서'에 직접 적어야 합니다. 개인사업자는 본인 명의 카드를 최대 50개까지 등록할 수 있고, 등록한 다음 달부터 사용내역이 조회됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종이 세금계산서는 왜 홈택스 매입 조회에 안 보이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세청으로 전송되는 전자세금계산서만 홈택스에 자동으로 올라오기 때문입니다. 종이로 받은 세금계산서와 계산서(면세 매입)는 매입처별 세금계산서합계표·계산서합계표에 직접 기재해야 신고에 반영됩니다. 합계표를 내지 않았거나 거래처별 등록번호·공급가액이 빠지거나 사실과 다르면 그 부분은 공제되지 않으므로(법 제39조 제1항 제1호), 장부에 적어 두었다는 사실만으로 끝내지 말고 합계표 입력까지 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "접대비나 승용차 비용은 세금계산서가 있는데도 왜 공제가 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부가가치세법 제39조 제1항이 증빙과 별개로 공제하지 않는 매입세액을 정해 두었기 때문입니다. 기업업무추진비(접대비)와 이와 유사한 비용(제6호), 개별소비세법상 자동차의 구입·임차·유지 비용(제5호), 면세사업 관련 매입세액(제7호), 사업과 직접 관련 없는 지출(제4호)이 여기에 해당합니다. 운수업처럼 그 자동차를 직접 영업에 쓰는 등 예외가 있으므로, 업종과 사용 목적에 따라 판단이 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 농산물 매입은 매입세액이 0원인데 어떻게 챙기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "면세 매입에는 부가세가 없어 뺄 매입세액도 없습니다. 대신 과세 상품을 만들어 파는 일반과세자 음식점·제과점·식품 제조업이라면 의제매입세액공제로 면세 매입가액의 일부를 매입세액으로 인정받을 수 있습니다(부가가치세법 제42조). 이때도 계산서·신용카드매출전표·현금영수증 같은 적격증빙이 있어야 하고, 간이과세자는 2021년 7월 1일 이후 적용 대상이 아닙니다. 공제율과 한도는 의제매입세액공제 가이드에서 정리했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1월 확정신고 기한은 언제까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개인 일반과세자의 제2기 확정신고는 2026년 7월 1일부터 12월 31일까지를 과세대상기간으로 하여 2027년 1월 1일부터 1월 25일까지입니다. 간이과세자도 2026년 1년분을 같은 기간(1월 1일~1월 25일)에 신고합니다. 개인 일반과세자는 4월·10월 예정고지로 미리 낸 세액을 이 확정신고에서 기납부세액으로 차감합니다(국세청 신고납부기한 안내)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무서식랩", "item": "https://worksheetlabco.github.io/kr/" },
+    { "@type": "ListItem", "position": 2, "name": "부가세 가이드", "item": "https://worksheetlabco.github.io/kr/guide/simplified-vat/" },
+    { "@type": "ListItem", "position": 3, "name": "영수증은 모았는데 공제가 안 된다고요?" }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (계산기 페이지와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  html[data-theme="dark"] .seal{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{color:#08130f}}
+  .brand .bname{margin:0;font-size:15px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--ink-3);margin:0 0 12px;line-height:1.5}
+  .crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb span.sep{color:var(--ink-3);opacity:.7}
+
+  article{display:grid;gap:14px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:var(--shadow);min-width:0;
+  }
+  @media (min-width:640px){.card{padding:24px 24px 26px}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 9px;margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:23px;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
+  @media (min-width:640px){h1{font-size:28px}}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font-size:11px;color:var(--ink-3);
+    font-family:var(--font-mono);letter-spacing:.01em;
+  }
+  .lead{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+  .lead b{color:var(--ink)}
+
+  h2{
+    margin:26px 0 10px;font-size:16px;line-height:1.45;letter-spacing:-.015em;
+    padding-top:16px;border-top:1px solid var(--line);word-break:keep-all;
+  }
+  h2 .no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);
+    margin-right:7px;letter-spacing:.06em;
+  }
+  h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.01em;word-break:keep-all}
+  p{margin:0 0 11px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  p b,li b{color:var(--ink);font-weight:700}
+  ul,ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  li{margin-bottom:5px;word-break:keep-all}
+  .q{
+    margin:0 0 12px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.7;color:var(--ink);word-break:keep-all;
+  }
+  .q b{font-weight:700}
+  article p a, .disc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+  /* 표 */
+  .tablewrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);margin:0 0 12px;max-width:100%;
+  }
+  table.cmp{
+    width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink);
+  }
+  table.cmp th,table.cmp td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);
+    vertical-align:top;line-height:1.6;word-break:keep-all;
+  }
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05)}
+  table.cmp thead th.simple{color:var(--accent);background:rgba(15,92,67,.1)}
+  table.cmp td:first-child,table.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:24%}
+  table.cmp td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tnote{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:-4px 0 12px}
+
+  /* 계산 예시 영수증 */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 15px 20px;margin:0 0 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rlabel{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase;margin:0 0 9px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12px;
+  }
+  .row span:first-child{color:var(--paper-ink-2);min-width:0;word-break:keep-all}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:4px;padding-top:10px;font-size:12.5px}
+  .row.total span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:17px;font-weight:700;color:var(--paper-ink)}
+  .rfoot{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+
+  .warnbox{
+    border:1px dashed color-mix(in srgb, var(--warn) 45%, transparent);
+    background:color-mix(in srgb, var(--warn) 9%, transparent);
+    border-radius:11px;padding:12px 13px;margin:0 0 14px;
+  }
+  .warnbox p{margin:0;font-size:12px;line-height:1.75;color:var(--ink)}
+  .warnbox p+p{margin-top:6px}
+
+  /* FAQ */
+  details.faq{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;padding:0 13px;overflow:hidden}
+  details.faq>summary{
+    cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:700;color:var(--ink);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.6;word-break:keep-all;
+  }
+  details.faq>summary::-webkit-details-marker{display:none}
+  details.faq>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px;flex:0 0 auto}
+  details.faq[open]>summary::after{content:"−"}
+  details.faq .ans{padding:0 0 13px;font-size:12px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+  details.faq .ans b{color:var(--ink)}
+
+  /* CTA */
+  .cta{
+    display:grid;gap:10px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);margin:4px 0 0;
+  }
+  .cta .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;
+  }
+  .cta h2{margin:2px 0 0;font-size:15.5px;line-height:1.45;border-top:0;padding-top:0;letter-spacing:-.01em;word-break:keep-all}
+  .cta p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+    line-height:1.35;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0}
+
+  .disc{
+    margin:4px 0 0;padding:13px 14px;border-radius:11px;background:var(--paper-2);
+    font-size:11px;line-height:1.75;color:var(--ink-2);border:1px solid var(--line);word-break:keep-all;
+  }
+  .disc b{color:var(--ink)}
+  .rel{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+  a.relcard{
+    display:grid;gap:3px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0;
+  }
+  a.relcard:hover,a.relcard:focus-visible{border-color:var(--accent);outline:none}
+  .relcard .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .relcard strong{font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .relcard .desc{font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .relcard .go{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+
+  .pagefoot{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;text-align:center}
+  .pagefoot a{color:var(--ink-2)}
+
+  @media print{.topbar,.cta,.rel,.themeBtn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/kr/">
+      <div class="seal" aria-hidden="true">GDE</div>
+      <div>
+        <div class="bname">실무서식랩 부가세 가이드</div>
+        <p>신고 전에 읽는 계산 구조</p>
+      </div>
+    </a>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="/kr/">실무서식랩</a>
+    <span class="sep">›</span>
+    <span>부가세 가이드</span>
+    <span class="sep">›</span>
+    <span>적격증빙 점검</span>
+  </nav>
+
+  <article>
+    <div class="card">
+      <span class="kicker">부가세 · 적격증빙</span>
+      <h1>영수증은 모았는데 공제가 안 된다고요?</h1>
+      <p class="meta">
+        <span>2026-12-17 기준</span>
+        <span>읽는 시간 약 9분</span>
+        <span>개인 일반과세자 2기 확정신고 1.1~1.25</span>
+      </p>
+      <p class="lead">
+        신고 기간이 다가오면 서랍 속 영수증부터 꺼내 정리하게 됩니다. 그런데 막상 해 보면
+        <b>“영수증을 다 모았는데 왜 공제가 안 되지?”</b> 하는 건이 꼭 나옵니다.
+        부가세 매입세액 공제는 <b>돈을 썼다는 사실</b>이 아니라
+        <b>법에서 정한 적격증빙을 갖췄는지</b>로 결정되기 때문입니다.
+        이 글은 신고 전에 걸리기 쉬운 <b>다섯 가지</b>를, 어떤 증빙이 인정되고 어디서 확인하는지까지
+        한 번에 정리했습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span> 먼저 원칙 — 공제를 결정하는 건 증빙입니다</h2>
+      <p>
+        사업을 위해 지출한 부가세는 매출세액에서 빼 줍니다(부가가치세법 제38조). 다만
+        실제로 뺄 수 있으려면 <b>그 세금을 냈다는 사실이 법이 정한 증빙으로 확인</b>되어야 합니다.
+        현금영수증 가맹점이 아닌 가게에서 현금으로 사고 간이영수증만 받았다면,
+        부가세를 냈더라도 <b>공제로 돌려받을 근거가 없는</b> 셈입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">증빙</th>
+              <th scope="col">인정 여부</th>
+              <th scope="col" class="simple">메모</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>세금계산서 (전자·종이)</td>
+              <td>적격 — 매입세액 공제</td>
+              <td class="simple">공급가액과 부가세가 나뉘어 기재. 매입처별 세금계산서합계표 제출 필요</td>
+            </tr>
+            <tr>
+              <td>계산서</td>
+              <td>적격 — 면세 매입 증빙</td>
+              <td class="simple">부가세가 없는 농산물 등. 음식점·제조업은 의제매입 공제의 기초</td>
+            </tr>
+            <tr>
+              <td>신용카드매출전표</td>
+              <td>적격 — 부가세액 구분분</td>
+              <td class="simple">수령명세서 제출·보관 요건 (법 제46조 제3항)</td>
+            </tr>
+            <tr>
+              <td>현금영수증</td>
+              <td>적격 — <b>지출증빙용(사업자번호)</b>만</td>
+              <td class="simple">소득공제용(휴대폰·주민번호)은 매입세액 공제 대상 아님</td>
+            </tr>
+            <tr>
+              <td>간이영수증·거래명세서·이체확인증</td>
+              <td>부적격 — 공제 불가</td>
+              <td class="simple">적격증빙 목록에 없음. 경비로는 쓸 수 있어도 부가세 공제는 안 됨</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        근거: 부가가치세법 제39조 제1항(공제하지 아니하는 매입세액), 제46조 제3항(신용카드매출전표등) ·
+        국세청 자주묻는Q&amp;A(일반영수증 수취분 공제 불가) · 2026-12-17 확인.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span> 증빙이 있어도 빠지는 지출이 있습니다</h2>
+      <p>
+        반대 경우도 흔합니다. 세금계산서를 제대로 받았는데 공제가 되지 않는 지출입니다.
+        법은 증빙과 별개로 <b>공제하지 않는 매입세액</b>을 따로 정해 두었습니다(법 제39조 제1항).
+      </p>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">불공제 사유</th>
+              <th scope="col">예</th>
+              <th scope="col" class="simple">근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>기업업무추진비·접대비</td>
+              <td>거래처 식사·선물·골프</td>
+              <td class="simple">법 제39조 제1항 제6호</td>
+            </tr>
+            <tr>
+              <td>비영업용 소형승용차</td>
+              <td>승용차 구입·임차·보험·주유·정비 (운수업 등 직접 영업 사용 제외)</td>
+              <td class="simple">법 제39조 제1항 제5호</td>
+            </tr>
+            <tr>
+              <td>면세사업 관련 매입</td>
+              <td>면세 매출용 포장재 등 — 겸영 사업자는 공통매입세액 안분</td>
+              <td class="simple">법 제39조 제1항 제7호</td>
+            </tr>
+            <tr>
+              <td>사업과 직접 관련 없는 지출</td>
+              <td>가사용·개인용 구매</td>
+              <td class="simple">법 제39조 제1항 제4호</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        홈택스 사업용 신용카드 화면도 이런 업종(음식·숙박·주유·차량유지 등)을
+        ‘선택 불공제’로 미리 표시합니다. 사업 용도면 공제로 바꿀 수 있지만, 접대성·가사 지출은
+        공제로 돌리면 나중에 추징 대상이 됩니다(국세청 사업용 신용카드 개요).
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span> 1월 신고 전에 챙길 5가지</h2>
+      <p>
+        개인 일반과세자의 제2기 확정신고는 <b>2027년 1월 1일부터 1월 25일까지</b>입니다
+        (과세대상기간 2026.7.1~12.31). 간이과세자도 같은 기간에 1년분을 신고합니다.
+        아래 다섯 가지는 그 전에 정리해 두면 실제로 공제 금액이 달라지는 항목들입니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">체크</th>
+              <th scope="col">증상</th>
+              <th scope="col" class="simple">신고 전 할 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 간이영수증·거래명세서·이체확인증</td>
+              <td>계좌이체하고 명세서만 받음 → 공제 0원</td>
+              <td class="simple">거래처에 전자세금계산서·지출증빙용 현금영수증 요청</td>
+            </tr>
+            <tr>
+              <td>② 현금영수증 용도</td>
+              <td>소득공제용으로 발급 → 매입 조회에 안 잡힘</td>
+              <td class="simple">홈택스에서 사업자용(지출증빙용)으로 용도변경</td>
+            </tr>
+            <tr>
+              <td>③ 사업용 신용카드 미등록</td>
+              <td>개인카드 매입이 자동 집계에서 빠짐</td>
+              <td class="simple">카드 등록 + 등록 전 사용분은 명세서로 직접 입력</td>
+            </tr>
+            <tr>
+              <td>④ 종이 세금계산서</td>
+              <td>홈택스 자동 조회에 없음</td>
+              <td class="simple">매입처별 세금계산서합계표에 직접 기재</td>
+            </tr>
+            <tr>
+              <td>⑤ 면세·불공제 구분</td>
+              <td>적격증빙인데도 공제 안 되는 지출</td>
+              <td class="simple">접대비·승용차·면세사업분 분리, 면세 매입은 의제매입 검토</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>① 간이영수증·거래명세서·이체확인증으로는 공제되지 않습니다</h3>
+      <p>
+        가장 흔한 누락입니다. 거래처에 <b>계좌이체</b>를 하고 거래명세서나 이체확인증만 받아 둔 경우,
+        돈이 나간 사실은 남지만 <b>적격증빙은 없는</b> 상태입니다. 국세청도 일반영수증 수취분은
+        매입세액으로 공제되지 않는다고 안내합니다.
+        공급시기가 속한 과세기간 안에 세금계산서를 발급받으면 인정되는 예외가 있지만,
+        기한을 넘기면 수정신고·경정청구 절차를 밟아야 하므로 <b>신고 전에 받아 두는 것</b>이 가장 간단합니다.
+      </p>
+
+      <h3>② 현금영수증은 ‘지출증빙용(사업자번호)’이어야 합니다</h3>
+      <p>
+        현금 결제 후 휴대폰번호나 주민등록번호로 <b>소득공제용</b>을 받으면,
+        그건 연말정산·종합소득세용 자료일 뿐 <b>부가세 매입세액 공제 자료가 아닙니다</b>.
+        결제할 때 사업자등록번호를 대는 습관이 가장 확실하고, 이미 잘못 받았다면
+        아래 04에서 홈택스에서 용도를 바꾸는 방법을 정리했습니다.
+      </p>
+
+      <h3>③ 사업용 신용카드 등록 — ‘등록 전 사용분’이 함정입니다</h3>
+      <p>
+        대표자 개인 명의 카드로 사업 경비를 썼다면 홈택스에 <b>사업용 신용카드</b>로 등록해 두어야
+        사용내역이 자동으로 모입니다. 다만 <b>등록은 공제 요건이 아니라 편의 기능</b>입니다.
+        등록한 다음 달부터 조회가 되므로, <b>등록 전에 쓴 금액과 등록하지 않은 카드분</b>은
+        조회에 나오지 않습니다. 이 금액은 카드사 이용대금명세서를 받아
+        <b>신용카드매출전표등 수령명세서</b>에 직접 적어 넣어야 공제됩니다.
+        신고 직전에 등록하면 올해 자료는 자동으로 잡히지 않는다는 뜻입니다.
+      </p>
+
+      <h3>④ 종이 세금계산서는 직접 입력해야 합니다</h3>
+      <p>
+        홈택스 매입 조회에 자동으로 올라오는 것은 국세청으로 전송된 <b>전자세금계산서</b>입니다.
+        종이로 받은 세금계산서와 면세 매입의 <b>계산서</b>는
+        <b>매입처별 세금계산서합계표·계산서합계표</b>에 직접 적어야 신고에 반영됩니다.
+        합계표를 내지 않았거나 거래처별 등록번호·공급가액이 빠지거나 사실과 다르면
+        <b>그 부분은 공제되지 않습니다</b>(법 제39조 제1항 제1호). 장부에 적어 두었더라도
+        합계표 입력까지 확인해야 끝난 것입니다.
+      </p>
+
+      <h3>⑤ 면세 매입과 불공제 항목을 갈라 놓습니다</h3>
+      <p>
+        면세 농산물 같은 매입은 부가세가 없어 <b>뺄 매입세액이 없습니다</b>. 대신 과세 상품을 만들어 파는
+        일반과세자 음식점·제과점·식품 제조업이라면 <a href="/kr/guide/deemed-input-vat/">의제매입세액공제</a>로
+        면세 매입가액의 일부를 매입세액으로 인정받을 수 있습니다.
+        반대로 02에서 본 접대비·비영업용 소형승용차·면세사업 관련 지출은
+        적격증빙이 있어도 공제에서 빠지므로, <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>의
+        기준으로 미리 분리해 두면 신고할 때 헷갈리지 않습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span> 홈택스에서 실제로 하는 일 — 용도변경과 카드 등록</h2>
+      <p>
+        말로만 “확인하세요”라고 하면 막막하니, 실제 메뉴 경로를 적어 둡니다.
+        2026-12-17 국세청 안내 기준입니다.
+      </p>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">할 일</th>
+              <th scope="col">경로</th>
+              <th scope="col" class="simple">메모</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>현금영수증 용도변경</td>
+              <td>계산서·영수증·카드 → 현금영수증(근로자·소비자) → 근로자·소비자 조회/변경 → <b>현금영수증 사업자용으로 용도변경</b></td>
+              <td class="simple">소득공제용으로 잘못 받은 건을 지출증빙용으로</td>
+            </tr>
+            <tr>
+              <td>지출증빙 귀속 사업장 지정</td>
+              <td>계산서·영수증·카드 → 현금영수증(근로자·소비자) → 현금영수증 지출증빙거래지정</td>
+              <td class="simple">개인 발급수단으로 받았거나 사업장이 여러 개일 때</td>
+            </tr>
+            <tr>
+              <td>사업용 신용카드 등록</td>
+              <td>계산서·영수증·카드 → 신용카드 매입 → 사업용신용카드 등록 및 조회</td>
+              <td class="simple">개인사업자 본인 명의 카드 최대 50개(직불·가족카드 제외) · 법인은 등록 절차 없음</td>
+            </tr>
+            <tr>
+              <td>카드 매입 공제 확인/변경</td>
+              <td>계산서·영수증·카드 → 신용카드 매입 → 사업용신용카드 사용내역 → <b>매입세액 공제 확인/변경</b></td>
+              <td class="simple">접대성·가사 지출을 불공제로 돌리는 화면</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        손택스에서도 전체메뉴 → 전자(세금)계산서·현금영수증·신용카드 → 신용카드 매입 경로로 같게 처리할 수 있습니다.
+        국세청은 공제·불공제를 미리 분류해 주지만 최종 판단은 사업자 몫이라고 안내합니다.
+      </p>
+      <p>
+        화면 분류를 그대로 믿고 넘기면 두 방향으로 틀릴 수 있습니다.
+        사업용으로 쓴 식사·주유가 불공제로 남아 <b>공제를 놓치거나</b>,
+        접대성 지출이 공제로 올라가 <b>나중에 추징</b>당하는 경우입니다.
+        신고 마감일에 몰아서 보지 말고, 사용내역이 열릴 때 건별로 확인해 두는 편이 안전합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">05</span> 손으로 정리할 때 빠지는 지점 — 예시로 확인</h2>
+      <p>
+        다섯 가지를 알았어도, 장부에 증빙 유형을 함께 적어 두지 않으면 신고 직전에 다시 뒤지게 됩니다.
+        아래는 흔한 다섯 건을 그대로 적었을 때 공제가 어떻게 갈리는지 본 예시입니다.
+      </p>
+      <div class="receipt">
+        <p class="rlabel">예시 · 과세매입 5건 (가상의 숫자)</p>
+        <div class="row"><span>전자세금계산서 2,000,000원 (부가세 200,000원)</span><span class="v">공제 200,000원</span></div>
+        <div class="row"><span>사업용 카드 550,000원 (부가세 50,000원)</span><span class="v">공제 50,000원</span></div>
+        <div class="row"><span>간이영수증만 받은 330,000원 (부가세 30,000원)</span><span class="v">공제 0원</span></div>
+        <div class="row"><span>소득공제용으로 받은 현금영수증 220,000원 (부가세 20,000원)</span><span class="v">공제 0원</span></div>
+        <div class="row"><span>거래처 접대 전자세금계산서 250,000원 (부가세 25,000원)</span><span class="v">공제 0원</span></div>
+        <div class="row total"><span>공제 가능한 매입세액 합계</span><span class="v">250,000원</span></div>
+        <p class="rfoot">
+          증빙이 없어 빠진 30,000원·20,000원과, 증빙은 있지만 접대비라 빠진 25,000원 —
+          합계 <b>75,000원</b>이 이번 신고에서 돌려받지 못하는 금액입니다.
+          소득공제용으로 받은 건은 용도를 바꾸면 20,000원이 살아납니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">06</span> 체크대장 엑셀에서는 증빙유형·불공제 사유만 고르면 자동 집계</h2>
+      <p>
+        소상공인 부가세·적격증빙 예상세액 체크대장은 <b>매출_매입_증빙장부</b>에 매입을 적을 때
+        증빙유형과 불공제 사유를 함께 고르게 되어 있습니다. 360줄까지 입력할 수 있고,
+        공제 가능 여부와 누락 건수가 대시보드에 자동으로 잡힙니다. 실제 파일 구조를 확인해 정리했습니다.
+      </p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">위치</th>
+              <th scope="col">칸</th>
+              <th scope="col" class="simple">역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>매출_매입_증빙장부</td>
+              <td>구분 (C열)</td>
+              <td class="simple">과세매출 / 영세·면세 / 과세매입 / 면세매입 중 선택</td>
+            </tr>
+            <tr>
+              <td>매출_매입_증빙장부</td>
+              <td>증빙유형 (D열)</td>
+              <td class="simple">전자세금계산서·계산서·카드·현금영수증(적격) / <b>간이영수증·무증빙(부적격)</b></td>
+            </tr>
+            <tr>
+              <td>매출_매입_증빙장부</td>
+              <td>공제가능여부 (I열)</td>
+              <td class="simple">자동 판정 — <b>공제가능 / 증빙불비경고 / 불공제</b> (구분이 매출이면 해당없음)</td>
+            </tr>
+            <tr>
+              <td>매출_매입_증빙장부</td>
+              <td>불공제 사유 (J열)</td>
+              <td class="simple">해당없음·접대비·비영업용 소형승용차·면세사업 관련·기타 — 고르면 적격증빙이어도 불공제</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>증빙누락 경고 건수</td>
+              <td class="simple">‘증빙불비경고’ + ‘불공제’ 건수 합계</td>
+            </tr>
+            <tr>
+              <td>예상부가세_신고_대시보드</td>
+              <td>추정 손실세액 / 증빙유형별 표</td>
+              <td class="simple">그 건들의 부가세 합계와, 증빙유형 6종별 매입·공제현황</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">
+        파일에서 ‘증빙불비경고’는 <b>간이영수증</b>, ‘불공제’는 <b>무증빙</b>이거나 J열에 불공제 사유를 고른 경우입니다.
+        앞의 예시 5건을 그대로 넣으면 공제가능 250,000원 · 경고 3건 · 추정 손실세액 75,000원이 나옵니다.
+      </p>
+      <p>
+        숫자를 맞추다 보면 파일의 한계도 보입니다. 세 가지는 알고 쓰셔야 합니다.
+      </p>
+      <p>
+        <b>첫째, 소득공제용 현금영수증은 증빙유형을 ‘현금영수증’으로 고르면 공제가능으로 판정됩니다.</b>
+        홈택스에서 용도를 바꾸기 전이라면 증빙유형을 ‘무증빙’으로 두거나, 용도변경을 마친 뒤 적으세요.
+        <b>둘째, 증빙유형에는 ‘전자세금계산서’만 있어 종이 세금계산서를 따로 고를 수 없습니다.</b>
+        둘 다 적격증빙이므로 ‘전자세금계산서’로 적되 비고에 ‘종이’라고 남겨 두면 합계표 입력 때 찾기 쉽습니다.
+        <b>셋째, ‘증빙누락 경고 건수’에는 증빙이 없는 건뿐 아니라 접대비처럼 증빙은 있지만 불공제인 건도 함께 세어집니다.</b>
+        경고 숫자를 ‘증빙이 없는 건수’로 읽으면 실제보다 많아 보입니다.
+      </p>
+
+      <h3>함께 보면 좋은 항목</h3>
+      <p>
+        카드·현금영수증 <b>매출</b>에서 한 번 더 줄이는 공제는
+        <a href="/kr/guide/card-sales-vat/">카드 매출 1.3% 공제 가이드</a>,
+        4월·10월에 미리 낸 세금을 빼는 방법은
+        <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>,
+        간이과세자의 0.5% 구조는
+        <a href="/kr/guide/simplified-vat/">간이과세자 매입세액 공제 가이드</a>에 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">07</span> 자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>간이영수증이나 거래명세서, 계좌이체 확인증만 있으면 매입세액 공제가 안 되나요?</summary>
+        <div class="ans">공제되지 않습니다. 부가가치세법 제39조 제1항 제2호는 세금계산서를 발급받지 않았거나 필요적 기재사항이 빠진 경우의 매입세액을 공제하지 않는다고 정하고, 신용카드매출전표·현금영수증은 같은 법 제46조 제3항의 요건(부가세액이 구분된 전표, 수령명세서 제출, 보관)을 갖출 때 매입세액으로 인정합니다. 간이영수증·거래명세서·이체확인증은 이 목록에 없습니다. 국세청 상담 사례에서도 일반영수증 수취분은 공제되지 않는다고 안내합니다. 신고 전에 거래처에 전자세금계산서 발행이나 지출증빙용 현금영수증 발급을 요청해 보세요.</div>
+      </details>
+
+      <details class="faq">
+        <summary>소득공제용으로 잘못 받은 현금영수증을 지출증빙용으로 바꿀 수 있나요?</summary>
+        <div class="ans">홈택스에서 용도를 바꿀 수 있습니다. 경로는 홈택스 → 계산서·영수증·카드 → 현금영수증(근로자·소비자) → 근로자·소비자 조회/변경 → 현금영수증 사업자용으로 용도변경입니다(국세청 안내). 사업장이 여러 개이거나 개인 발급수단(휴대전화번호 등)으로 지출증빙용을 받은 경우에는 ‘지출증빙 귀속 사업장’ 지정이 따로 필요합니다. 기간이 지나면 처리 방법이 달라질 수 있으니 신고 직전에 몰아서 보지 말고 결제 직후 확인하는 편이 안전합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>사업용 신용카드로 등록하지 않은 개인카드 매입은 공제를 못 받나요?</summary>
+        <div class="ans">공제는 받을 수 있지만 자동으로 올라오지 않습니다. 사업용 신용카드 등록은 사용내역을 국세청이 모아 주는 편의 제도이고, 공제 요건 자체는 부가세액이 구분된 매출전표와 수령명세서 제출·보관입니다(법 제46조 제3항). 등록 전 사용분과 등록하지 않은 카드분은 홈택스에서 조회되지 않으므로, 카드사 이용대금명세서를 받아 ‘신용카드매출전표등 수령명세서’에 직접 적어야 합니다. 개인사업자는 본인 명의 카드를 최대 50개까지 등록할 수 있고, 등록한 다음 달부터 사용내역이 조회됩니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>종이 세금계산서는 왜 홈택스 매입 조회에 안 보이나요?</summary>
+        <div class="ans">국세청으로 전송되는 전자세금계산서만 홈택스에 자동으로 올라오기 때문입니다. 종이로 받은 세금계산서와 계산서(면세 매입)는 매입처별 세금계산서합계표·계산서합계표에 직접 기재해야 신고에 반영됩니다. 합계표를 내지 않았거나 거래처별 등록번호·공급가액이 빠지거나 사실과 다르면 그 부분은 공제되지 않으므로(법 제39조 제1항 제1호), 장부에 적어 두었다는 사실만으로 끝내지 말고 합계표 입력까지 확인하세요.</div>
+      </details>
+
+      <details class="faq">
+        <summary>접대비나 승용차 비용은 세금계산서가 있는데도 왜 공제가 안 되나요?</summary>
+        <div class="ans">부가가치세법 제39조 제1항이 증빙과 별개로 공제하지 않는 매입세액을 정해 두었기 때문입니다. 기업업무추진비(접대비)와 이와 유사한 비용(제6호), 개별소비세법상 자동차의 구입·임차·유지 비용(제5호), 면세사업 관련 매입세액(제7호), 사업과 직접 관련 없는 지출(제4호)이 여기에 해당합니다. 운수업처럼 그 자동차를 직접 영업에 쓰는 등 예외가 있으므로, 업종과 사용 목적에 따라 판단이 달라질 수 있습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>면세 농산물 매입은 매입세액이 0원인데 어떻게 챙기나요?</summary>
+        <div class="ans">면세 매입에는 부가세가 없어 뺄 매입세액도 없습니다. 대신 과세 상품을 만들어 파는 일반과세자 음식점·제과점·식품 제조업이라면 의제매입세액공제로 면세 매입가액의 일부를 매입세액으로 인정받을 수 있습니다(부가가치세법 제42조). 이때도 계산서·신용카드매출전표·현금영수증 같은 적격증빙이 있어야 하고, 간이과세자는 2021년 7월 1일 이후 적용 대상이 아닙니다. 공제율과 한도는 <a href="/kr/guide/deemed-input-vat/">의제매입세액공제 가이드</a>에서 정리했습니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary>1월 확정신고 기한은 언제까지인가요?</summary>
+        <div class="ans">개인 일반과세자의 제2기 확정신고는 2026년 7월 1일부터 12월 31일까지를 과세대상기간으로 하여 2027년 1월 1일부터 1월 25일까지입니다. 간이과세자도 2026년 1년분을 같은 기간(1월 1일~1월 25일)에 신고합니다. 개인 일반과세자는 4월·10월 예정고지로 미리 낸 세액을 이 확정신고에서 기납부세액으로 차감합니다(국세청 신고납부기한 안내).</div>
+      </details>
+
+      <p style="margin-top:12px">
+        증빙 누락 건수와 예상 납부세액을 한 파일에서 확인하려면 아래 체크대장을,
+        숫자만 빠르게 비교하려면 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>를 쓰세요.
+      </p>
+    </div>
+
+    <section class="cta" aria-label="부가세 체크대장 안내">
+      <span class="cta-kicker">신고 전 점검용 엑셀</span>
+      <h2>적격증빙 누락부터 공제 가능 여부·예상세액까지 한 파일에서 — 소상공인 부가세·적격증빙 예상세액 체크대장</h2>
+      <p>
+        장부에 <b>증빙유형</b>과 <b>불공제 사유</b>만 고르면 <b>공제가능·증빙불비경고·불공제</b>가 자동 판정되고,
+        증빙 누락 건수와 추정 손실세액, 예상 납부(환급) 세액이 대시보드에 잡힙니다.
+        카드·현금영수증 매출 공제와 예정고지 기납부세액 차감까지 한 파일에서 계산합니다.
+        매크로 없는 엑셀 파일(엑셀 2016 이상·구글 시트 호환)입니다.
+      </p>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">체크대장 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">무료 부가세 계산기</a>
+        <a class="cta-btn ghost" href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>
+        <a class="cta-btn ghost" href="/kr/guide/deemed-input-vat/">의제매입세액공제 가이드</a>
+      </div>
+      <p class="cta-note">
+        결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.
+        이 파일은 세무 상담을 대신하지 않습니다.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2 style="border-top:0;padding-top:0"><span class="no">＋</span> 같이 보면 좋은 무료 도구</h2>
+      <div class="rel">
+        <a class="relcard" href="/kr/vat-calc/">
+          <span class="tag">무료 · 부가세</span>
+          <strong>부가세 예상세액 계산기</strong>
+          <span class="desc">과세매출·적격증빙 매입·카드 매출로 일반과세자와 간이과세자 예상 납부(환급)세액을 나란히 계산합니다.</span>
+          <span class="go">무료로 계산하기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/non-deductible-vat/">
+          <span class="tag">가이드 · 불공제</span>
+          <strong>세금계산서 받았는데 왜 공제가 안 되죠?</strong>
+          <span class="desc">접대비·비영업용 소형승용차·면세사업 관련 지출이 왜 매입세액 공제에서 빠지는지 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/deemed-input-vat/">
+          <span class="tag">가이드 · 의제매입</span>
+          <strong>면세 농산물 사도 세금 공제받을 수 있어요</strong>
+          <span class="desc">계산서만 받는 면세 식재료 매입을 매입세액으로 인정받는 의제매입세액공제 9/109와 한도를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+        <a class="relcard" href="/kr/guide/prepaid-vat/">
+          <span class="tag">가이드 · 기납부세액</span>
+          <strong>예정고지 낸 거 빼먹으면 세금 두 번 내요</strong>
+          <span class="desc">4월·10월 예정고지로 미리 낸 부가세를 1월 확정신고에서 차감하는 구조를 정리했습니다.</span>
+          <span class="go">가이드 읽기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="disc">
+      <b>참고 정보입니다.</b> 이 글은 국세청 부가가치세 안내(적격증빙·사업용 신용카드·현금영수증·신고납부기한)와
+      부가가치세법 제39조·제46조를 2026년 12월 17일 기준으로 정리한 것입니다.
+      조문 번호와 처리 방법은 개정될 수 있고, 개별 거래의 공제 여부는 업종·사용 목적·거래 상대방의 과세유형에 따라 달라집니다.
+      세무 상담을 대신하지 않으며, 최종 신고 전 홈택스 또는 세무 전문가 확인이 필요합니다.
+      예시 금액은 모두 가상의 숫자입니다.
+    </p>
+  </article>
+
+
+  <p class="pagefoot">
+    실무서식랩 · <a href="/kr/">무료 계산기 모음</a> · <a href="https://www.latpeed.com/stores/PNlZb" target="_blank" rel="noopener">스토어 전체 보기</a>
+  </p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  var KEY = "guide_theme";
+  var modes = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem(KEY) || "auto"; } catch(e){}
+  function apply(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); }
+    else { doc.setAttribute("data-theme", m); }
+    icon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    label.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    try { localStorage.setItem(KEY, m); } catch(e){}
+    cur = m;
+  }
+  apply(cur);
+  btn.addEventListener("click", function(){
+    apply(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+})();
+</script>
+</body>
+</html>
