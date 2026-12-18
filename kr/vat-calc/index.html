@@ -296,6 +296,27 @@
   }
   .pick b{color:var(--accent)}
 
+  /* ---------- receipt 안쪽 상품 연결 ---------- */
+  .rcta{
+    margin:14px 0 0;padding:12px 12px 11px;border-radius:11px;
+    border:1px solid rgba(27,42,35,.2);background:rgba(255,255,255,.52);
+  }
+  .rcta-k{margin:0 0 9px;font-size:11px;line-height:1.6;color:var(--paper-ink-2)}
+  .rcta-k b{color:var(--paper-ink);font-weight:700}
+  .rcta-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;
+    padding:9px 12px;border-radius:9px;background:var(--accent);color:#f2fbf5;
+    text-decoration:none;font-size:12px;font-weight:700;line-height:1.4;
+  }
+  .rcta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .rcta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rcta-btn{color:#08130f}}
+  .rcta-price{
+    font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+    font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:6px;padding:3px 6px;
+  }
+  .rcta-note{margin:7px 0 0;font-size:10px;line-height:1.55;color:var(--paper-ink-2)}
+
   /* ---------- basis ---------- */
   details.basis{
     margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -526,6 +547,15 @@
         <div class="row"><span>두 유형 차액 (일반 − 간이)</span><span class="v" id="outDiff">—</span></div>
         <div class="pick" id="outPick">값을 넣으면 유리한 과세유형을 알려 드립니다.</div>
         <p class="rfoot" id="outFoot">금액을 입력하면 계산됩니다.</p>
+
+        <div class="rcta">
+          <p class="rcta-k"><b>매입 건별 공제 판정까지 필요하면</b> — 이 계산기는 합계 금액으로 예상세액만 냅니다. 증빙유형별 공제가능·불공제 판정과 빠뜨린 증빙은 엑셀 체크대장에서 확인합니다.</p>
+          <a class="rcta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">
+            <span>부가세·적격증빙 체크대장 보기 →</span>
+            <span class="rcta-price">15,000원</span>
+          </a>
+          <p class="rcta-note">매크로 없는 엑셀 · 홈택스와 자동 연동되지 않으며 신고를 대신하지 않습니다.</p>
+        </div>
       </section>
 
       <details class="basis">
@@ -601,16 +631,16 @@
       <p class="cmp-note">체크대장의 예상 납부세액 = 매출세액 − 공제가능 매입세액 − 카드 발행세액공제로, 이 계산기와 같은 방식입니다.</p>
       <div class="cta-links">
         <a class="cta-btn" href="https://www.latpeed.com/products/K2VDk" target="_blank" rel="noopener">부가세 체크대장 15,000원 보기 →</a>
-        <a class="cta-btn ghost" href="https://www.latpeed.com/products/Jvfjl" target="_blank" rel="noopener">부가세 자동집계 엑셀 (9,900원)</a>
+        <a class="cta-btn ghost" href="/kr/guide/eligible-evidence-vat/">적격증빙 5가지 가이드</a>
       </div>
       <p class="cta-note">결제 즉시 등록한 이메일로 파일이 자동 발송됩니다 · 매크로(VBA) 없음 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.</p>
     </div>
 
     <div class="pro-mini">
-      <span class="cta-kicker">함께 쓰면 좋은 파일</span>
-      <h3>1인사업자 부가세 자동집계 엑셀 (9,900원)</h3>
-      <p>매출·매입 장부를 적으면 분기 납부세액이 자동으로 계산되는 엑셀입니다. 이 계산기에서 확인한 예상세액을 장부에 그대로 쌓아 두면 신고 때 다시 더할 필요가 없습니다.</p>
-      <a class="cta-btn ghost" href="https://www.latpeed.com/products/Jvfjl" target="_blank" rel="noopener">부가세 자동집계 엑셀 보기 →</a>
+      <span class="cta-kicker">신고 전 확인</span>
+      <h3>어떤 매입이 공제되는지 헷갈린다면 — 적격증빙 5가지 가이드</h3>
+      <p>세금계산서·계산서·신용카드매출전표·현금영수증 중 무엇이 매입세액 공제로 인정되는지, 간이영수증과 거래명세서가 왜 공제되지 않는지 체크 5가지로 정리했습니다.</p>
+      <a class="cta-btn ghost" href="/kr/guide/eligible-evidence-vat/">적격증빙 가이드 읽기 →</a>
     </div>
   </section>
 
@@ -691,7 +721,7 @@
     <p><b>음식점 의제매입세액공제는 얼마인가요?</b><br>음식점을 하는 개인사업자가 계산서·신용카드매출전표·현금영수증을 받고 면세 농축수산물을 사면 9/109(과세표준 2억 원 이하, 2028년 12월 31일까지 공급분 — 2026년 12월 2일 국회 의결로 2년 연장, 2027년 1월 1일 시행 예정·공포 대기)를 매입세액으로 인정받습니다. 과세표준이 2억 원을 넘으면 8/108이고, 과세표준의 75%·70%·60% 한도 안에서만 공제됩니다. 간이과세자는 받을 수 없습니다.</p>
     <p><b>신용카드·현금영수증 발행세액공제는 얼마까지 되나요?</b><br>2027년 12월 31일까지 발행금액의 1.3%, 연 1,000만 원 한도입니다(2026년 12월 2일 국회 의결로 1년 연장, 2027년 1월 1일 시행 예정·공포 대기). 2028년 1월 1일 이후 발행분부터는 1%로 바뀝니다. 법인사업자와 직전 연도 공급가액 10억 원 초과 개인사업자는 대상이 아닙니다.</p>
 
-    <p class="more">입력한 값은 서버로 전송되지 않고 이 기기(브라우저)에만 저장됩니다. 배달앱 수수료와 월 손익분기점은 <a href="/kr/bep-calc/">무료 배달앱·BEP 계산기</a>에서, 메뉴 원가와 마진은 <a href="/kr/menu-calc/">식자재·메뉴원가 계산기</a>에서, 프리랜서 원천징수·4대보험은 <a href="/kr/">1인사업자 실무 계산기 6종</a>에서 무료로 쓸 수 있습니다. 3.3% 원천징수 프리랜서의 5월 종합소득세 환급액은 <a href="/kr/tax-calc/">프리랜서 종합소득세 계산기</a>에서 계산할 수 있습니다. 간이과세자인데 매입세액이 왜 0.5%만 빠지는지는 <a href="/kr/guide/simplified-vat/">간이과세자 매입세액 공제 가이드</a>에서, 접대비·비영업용 소형승용차처럼 증빙이 있어도 공제되지 않는 지출은 <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>에서, 4월·10월 예정고지로 미리 낸 세액을 확정신고에서 차감하는 방법은 <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>에서 정리했습니다.</p>
+    <p class="more">입력한 값은 서버로 전송되지 않고 이 기기(브라우저)에만 저장됩니다. 배달앱 수수료와 월 손익분기점은 <a href="/kr/bep-calc/">무료 배달앱·BEP 계산기</a>에서, 메뉴 원가와 마진은 <a href="/kr/menu-calc/">식자재·메뉴원가 계산기</a>에서, 프리랜서 원천징수·4대보험은 <a href="/kr/">1인사업자 실무 계산기 6종</a>에서 무료로 쓸 수 있습니다. 3.3% 원천징수 프리랜서의 5월 종합소득세 환급액은 <a href="/kr/tax-calc/">프리랜서 종합소득세 계산기</a>에서 계산할 수 있습니다. 간이과세자인데 매입세액이 왜 0.5%만 빠지는지는 <a href="/kr/guide/simplified-vat/">간이과세자 매입세액 공제 가이드</a>에서, 접대비·비영업용 소형승용차처럼 증빙이 있어도 공제되지 않는 지출은 <a href="/kr/guide/non-deductible-vat/">매입세액 불공제 가이드</a>에서, 4월·10월 예정고지로 미리 낸 세액을 확정신고에서 차감하는 방법은 <a href="/kr/guide/prepaid-vat/">예정고지·기납부세액 가이드</a>에서 정리했습니다. 매출·매입을 분기별로 자동 집계하는 엑셀이 필요하면 <a href="https://www.latpeed.com/products/Jvfjl" target="_blank" rel="noopener">1인사업자 부가세 자동집계 엑셀(9,900원)</a>도 있습니다.</p>
   </section>
 
   <p class="pagefoot">
