@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10241d">
+<meta name="description" content="예상 월매출·매입과 직원 유무, 사업자 유형(간이·일반)을 넣으면 2027년 첫해 예상 부가세·4대보험·종합소득세, 매달 떼어 둘 세금 적립액, 신고·납부 일정을 바로 계산합니다. 2027년 요율은 확정(국민연금 10.0%·건강보험 7.19% 동결·최저임금 10,700원)과 미확정·예상(노인장기요양 13.90%·고용보험 1.8%·산재 1.47%)을 구분 표시. 회원가입·설치 없이 무료, 입력값은 이 기기에만 저장됩니다.">
+<meta name="keywords" content="창업 세금 계산기, 예비창업자 세금, 4대보험 계산기, 창업 총부담, 간이과세 일반과세 비교, 2027 최저임금, 국민연금 10%, 부가세 적립, 종합소득세 계산, 1인사업자, 사업자등록 20일, 창업 세금 체크리스트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="실무서식랩">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f5c43'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='17' font-weight='700' fill='%23f4fbf6' text-anchor='middle'%3ETAX%3C/text%3E%3C/svg%3E">
+<title>무료 창업 세금·4대보험 총부담 계산기 — 2027 예비창업자 부가세·4대보험·종소세·월 적립액</title>
+<!-- Open Graph / SNS 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실무서식랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 창업 세금·4대보험 총부담 계산기 — 2027 예비창업자">
+<meta property="og:description" content="월매출·매입·직원 유무·간이/일반을 넣으면 2027년 첫해 예상 부가세·4대보험·종합소득세, 월 적립 권장액, 신고 일정을 바로 계산합니다. 무료.">
+<meta property="og:url" content="https://worksheetlabco.github.io/kr/startup-tax-calc/">
+<link rel="canonical" href="https://worksheetlabco.github.io/kr/startup-tax-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 창업 세금·4대보험 총부담 계산기 — 2027 예비창업자">
+<meta name="twitter:description" content="2027년 첫해 예상 부가세·4대보험·종합소득세와 매달 떼어 둘 적립액, 신고 일정을 계산합니다. 무료.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "무료 창업 세금·4대보험 총부담 계산기 (2027 예비창업자)",
+  "url": "https://worksheetlabco.github.io/kr/startup-tax-calc/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "예상 월매출·매입, 직원 유무, 사업자 유형(간이·일반)을 넣으면 2027년 첫해 예상 부가세·4대보험·종합소득세, 월 적립 권장액, 신고·납부 일정을 계산하는 무료 웹 계산기.",
+  "featureList": [
+    "간이과세·일반과세 2027년 첫해 예상 부가세 계산",
+    "대표자 지역가입자·직원 사업주 부담 4대보험 추정",
+    "종합소득세(기본세율 6~45% + 지방소득세 10%) 예상액 계산",
+    "월 적립 권장액과 2027~2028년 신고·납부 일정 안내",
+    "2027 최저임금 월 환산액 2,236,300원 미달 경고"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "실무서식랩", "url": "https://worksheetlabco.github.io/kr/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "간이과세자와 일반과세자 중 뭐가 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "매입 증빙을 거의 받지 않는 업종은 간이과세가, 매입 증빙이 많은 업종은 일반과세가 유리할 수 있습니다. 계산기에서 유형을 바꿔 예상 부담과 순이익을 비교해 보세요. 직전 연도 공급대가가 1억 400만 원 이상이면 일반과세자이고, 2027년 신규 창업은 2028년 7월 1일에 2027년 매출로 다시 판정합니다. 간이과세는 전문직·도매업·부동산매매업 등 배제업종과 국세청장이 정하는 배제지역·규모(부동산임대업·과세유흥장소는 4,800만 원 기준)가 제외되고, 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산한 금액이 연 1억 400만 원 미만이어야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "직원이 없는데 4대보험료가 왜 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "직원이 없는 개인사업자도 대표자 본인이 국민연금·건강보험·노인장기요양 3종의 지역가입자로 보험료를 냅니다(고용보험·산재보험은 별도 임의가입). 이 계산기는 대표자의 월 사업소득(소득월액)을 기준으로 지역가입자 보험료를 추정하며, 국민연금 기준소득월액 41만~659만 원 범위·1,000원 절사만 반영합니다. 재산(주택·토지)·자동차 보험료, 소득최저보험료, 납부예외는 반영하지 않습니다. 직원이 있으면 사업주가 직원에 대해 국민연금·건강보험·장기요양·고용보험·산재보험 5종을 부담합니다. 직원이 1명 이상인 사업장의 대표자는 국민연금·건강보험 사업장가입자이며, 계산기는 대표자 월 사업소득을 보수월액으로 가정해 추정합니다(실제 보수월액 신고액에 따라 변동)." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 요율은 확정된 건가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국민연금 10.0%, 건강보험 7.19% 동결, 최저임금 10,700원은 확정입니다. 노인장기요양 13.90%는 위원회 의결 후 시행령 개정 전(미확정·예상)이고, 고용보험 실업급여(2027년 2.0% 개정안)와 산재보험료율은 2027년 공포·고시 전이어서 2026년 고시 기준(1.8%·업종 평균 1.47%, 미확정·예상)으로 계산합니다." }
+    }
+  ]
+}
+</script>
+<style>
+
+  /* ---------- tokens (bep-calc/alba-calc와 같은 팔레트) ---------- */
+  :root{
+    --font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Consolas,"D2Coding",monospace;
+    --bg:#e8e4d9;
+    --bg-2:#efece3;
+    --ink:#17231e;
+    --ink-2:#54655c;
+    --ink-3:#7d8b82;
+    --line:rgba(23,35,30,.16);
+    --card:#fbf9f3;
+    --input:#fffdf7;
+    --paper:#fdfbf3;
+    --paper-2:#f4f0e2;
+    --paper-ink:#1b2a23;
+    --paper-ink-2:#5d6b62;
+    --accent:#0f5c43;
+    --accent-2:#17795a;
+    --accent-soft:#dde9e0;
+    --gold:#8a6a1f;
+    --stamp:#a34a34;
+    --warn:#8a4b12;
+    --shadow:0 1px 2px rgba(18,28,23,.07),0 14px 30px -20px rgba(18,28,23,.45);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1614;
+      --bg-2:#111c19;
+      --ink:#e9efe8;
+      --ink-2:#a6b5ac;
+      --ink-3:#7e8f85;
+      --line:rgba(233,239,232,.16);
+      --card:#16211d;
+      --input:#1b2823;
+      --paper:#f6f2e8;
+      --paper-2:#e9e3d3;
+      --paper-ink:#182219;
+      --paper-ink-2:#5b665c;
+      --accent:#65c79b;
+      --accent-2:#8bdab7;
+      --accent-soft:#1d3a30;
+      --gold:#e0be72;
+      --stamp:#b75a41;
+      --warn:#e0a86a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1614; --bg-2:#111c19; --ink:#e9efe8; --ink-2:#a6b5ac; --ink-3:#7e8f85;
+    --line:rgba(233,239,232,.16); --card:#16211d; --input:#1b2823;
+    --paper:#f6f2e8; --paper-2:#e9e3d3; --paper-ink:#182219; --paper-ink-2:#5b665c;
+    --accent:#65c79b; --accent-2:#8bdab7; --accent-soft:#1d3a30; --gold:#e0be72;
+    --stamp:#b75a41; --warn:#e0a86a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -22px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font-sans);color:var(--ink);
+    background:
+      radial-gradient(1200px 420px at 110% -8%, var(--accent-soft) 0%, transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- top ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+  }
+  .topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .seal{
+    flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#f4fbf6;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+  }
+  .brand h1{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .themeBtn{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;line-height:1;
+  }
+  .themeBtn:active{transform:translateY(1px)}
+  .livebar{background:var(--accent);color:#f3fbf6}
+  html[data-theme="dark"] .livebar{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .livebar{color:#08130f}}
+  .livebar-in{max-width:1080px;margin:0 auto;padding:7px 14px 8px;display:flex;align-items:baseline;gap:10px;min-width:0}
+  .liveLabel{font-size:10.5px;font-weight:600;letter-spacing:.06em;opacity:.72;white-space:nowrap}
+  .liveValue{margin-left:auto;font-size:15.5px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+  .calc{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:880px){.calc{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start}}
+  .stack{display:grid;gap:12px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 15px 17px;box-shadow:var(--shadow);
+  }
+  .card h2{margin:0 0 3px;font-size:15px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .card h2 .badge{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 7px;
+  }
+  .lead{margin:0 0 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  h3.sec{margin:16px 0 9px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ink-2);text-transform:uppercase}
+
+  /* ---------- fields ---------- */
+  .field{display:grid;gap:6px;margin-bottom:11px}
+  .field > label{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .field .hint{font-weight:500;color:var(--ink-3);font-size:11px}
+  .inputwrap{position:relative;display:flex;align-items:center}
+  input[type="text"]{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--input);border:1px solid var(--line);border-radius:10px;
+    padding:11px 34px 11px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+  input[data-num]{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;letter-spacing:-.01em}
+  .inputwrap .unit{position:absolute;right:11px;font-size:11.5px;color:var(--ink-3);pointer-events:none;font-weight:600}
+  .grid2{display:grid;gap:11px;grid-template-columns:1fr}
+  @media (min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+  select{
+    width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--input);
+    border:1px solid var(--line);border-radius:10px;padding:11px 10px;min-height:44px;
+  }
+  select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .check{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink);margin:2px 0 6px;cursor:pointer;line-height:1.45}
+  .check input{width:19px;height:19px;accent-color:var(--accent);margin:0;flex:0 0 auto}
+  .tip{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+  .tip.gap{margin-bottom:12px}
+
+  /* 과세유형 segmented */
+  .seg{display:grid;gap:3px;background:var(--accent-soft);border-radius:11px;padding:3px;margin-bottom:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg button{
+    border:0;background:transparent;color:var(--ink-2);min-width:0;
+    font:inherit;font-size:12px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer;
+    line-height:1.3;word-break:keep-all;
+  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]{background:#254034;color:#eaf6ee}
+
+  .fixedSum{
+    margin:0 0 8px;font-size:11.5px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;
+    border-top:1px dashed var(--line);padding-top:9px;
+  }
+  .fixedSum b{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    padding:9px 13px;border-radius:9px;
+  }
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- receipt ---------- */
+  .receipt{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:var(--radius) var(--radius) 3px 3px;padding:15px 16px 22px;margin-bottom:12px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 40px -26px rgba(10,20,15,.7);min-width:0;
+  }
+  .receipt::before{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background-image:radial-gradient(circle at 7px 0,var(--paper) 6px,transparent 6.5px);
+    background-size:14px 10px;background-repeat:repeat-x;
+  }
+  .rhead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:11px}
+  .rlabel{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink);text-transform:uppercase}
+  .rdate{font-family:var(--font-mono);font-size:10px;color:var(--paper-ink-2);letter-spacing:.04em}
+  .stamp{
+    position:absolute;right:13px;top:-11px;transform:rotate(-7deg);
+    border:2px solid var(--stamp);color:var(--stamp);border-radius:7px;padding:5px 8px 4px;
+    font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.06em;
+    box-shadow:inset 0 0 0 1px rgba(163,74,52,.35),inset 0 0 0 3px rgba(253,251,243,.85);
+    background:rgba(253,251,243,.72);opacity:.9;white-space:nowrap;
+  }
+  .rsec{margin:14px 0 4px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--paper-ink-2);text-transform:uppercase}
+  .rsec:first-of-type{margin-top:2px}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:7px 0;border-bottom:1px dashed rgba(27,42,35,.18);font-size:12.5px;
+  }
+  .row > span:first-child{color:var(--paper-ink-2);min-width:0}
+  .row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;letter-spacing:-.01em}
+  .row.total{border-bottom:0;border-top:1.5px solid rgba(27,42,35,.5);margin-top:5px;padding-top:10px;font-size:13px}
+  .row.total > span:first-child{color:var(--paper-ink);font-weight:700}
+  .row.total .v{font-size:18px;font-weight:700;color:var(--paper-ink);letter-spacing:-.02em}
+  .row.total.minus .v{color:var(--accent)}
+  .row.sub{font-size:11.5px;padding:5px 0;border-bottom:0}
+  .row.sub .v{color:var(--paper-ink-2)}
+  .rdiv{height:1px;background:repeating-linear-gradient(90deg,rgba(27,42,35,.32) 0 5px,transparent 5px 10px);margin:12px 0 9px}
+  .rfoot{margin:12px 0 0;font-size:10.5px;line-height:1.65;color:var(--paper-ink-2);border-top:1px dashed rgba(27,42,35,.2);padding-top:9px}
+  .rfoot b{color:var(--paper-ink);font-weight:700}
+  .pick{
+    margin:10px 0 0;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--paper-ink);
+    background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+    border-radius:9px;padding:9px 11px;line-height:1.5;
+  }
+  .pick b{color:var(--accent)}
+
+  /* ---------- receipt 안쪽 상품 연결 ---------- */
+  .rcta{
+    margin:14px 0 0;padding:12px 12px 11px;border-radius:11px;
+    border:1px solid rgba(27,42,35,.2);background:rgba(255,255,255,.52);
+  }
+  .rcta-k{margin:0 0 9px;font-size:11px;line-height:1.6;color:var(--paper-ink-2)}
+  .rcta-k b{color:var(--paper-ink);font-weight:700}
+  .rcta-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;
+    padding:9px 12px;border-radius:9px;background:var(--accent);color:#f2fbf5;
+    text-decoration:none;font-size:12px;font-weight:700;line-height:1.4;
+  }
+  .rcta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .rcta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rcta-btn{color:#08130f}}
+  .rcta-price{
+    font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+    font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:6px;padding:3px 6px;
+  }
+  .rcta-note{margin:7px 0 0;font-size:10px;line-height:1.55;color:var(--paper-ink-2)}
+
+  /* ---------- basis ---------- */
+  details.basis{
+    margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0 14px;overflow:hidden;
+  }
+  details.basis > summary{
+    cursor:pointer;list-style:none;padding:13px 0;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  details.basis > summary::-webkit-details-marker{display:none}
+  details.basis > summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-size:13px}
+  details.basis[open] > summary::after{content:"−"}
+  details.basis > summary span{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:999px;padding:2px 7px;letter-spacing:.03em;
+  }
+  .basisBody{padding:0 0 14px}
+  .basisBody table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0 10px}
+  .basisBody th,.basisBody td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+  .basisBody th{color:var(--ink-2);font-weight:600;font-size:11px}
+  .basisBody th:first-child{width:42%}
+  .basisBody td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:normal;text-align:right;overflow-wrap:anywhere}
+  .basisBody p{margin:8px 0;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+  .basisBody ul{margin:6px 0 10px;padding-left:16px;font-size:11.5px;color:var(--ink-2);line-height:1.65}
+  .basisBody li{margin-bottom:3px}
+  .note{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin:10px 0 0}
+
+  /* ---------- pro / cta ---------- */
+  section.pro{margin-top:22px;display:grid;gap:12px}
+  .pro-card{
+    display:grid;gap:12px;padding:18px 16px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 62%),
+      var(--card);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    box-shadow:var(--shadow);
+  }
+  .pro-head{display:grid;gap:6px}
+  .cta-kicker{
+    justify-self:start;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;white-space:nowrap;
+  }
+  .pro-head h2{margin:0;font-size:16px;line-height:1.4;letter-spacing:-.01em}
+  .pro-head p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.65}
+  .pro-head p b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+  table.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:11.5px;color:var(--paper-ink)}
+  .cmp th,.cmp td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(27,42,35,.12);vertical-align:top;line-height:1.55}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp thead th{font-size:10.5px;font-weight:700;color:var(--paper-ink-2);background:rgba(27,42,35,.05);white-space:nowrap}
+  .cmp thead th.procol{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);white-space:normal}
+  .cmp td:first-child,.cmp th:first-child{font-weight:700;color:var(--paper-ink);width:26%}
+  .cmp td.procol{background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:600}
+  .cmp .yes{color:var(--accent);font-weight:700}
+  .cmp .no{color:var(--paper-ink-2);opacity:.7}
+  .cmp-note{font-size:10px;color:var(--paper-ink-2);line-height:1.5;margin:0}
+  .cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:10px 14px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;background:var(--accent);color:#f2fbf5;border:1px solid transparent;
+  }
+  .cta-btn:active{transform:translateY(1px)}
+  html[data-theme="dark"] .cta-btn{color:#08130f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-btn{color:#08130f}}
+  .cta-btn.ghost{background:var(--card);color:var(--ink-2);border-color:var(--line);font-weight:600}
+  .cta-note{font-size:10px;line-height:1.55;color:var(--ink-3);margin:0}
+  .cta-note a{color:var(--ink-2)}
+  .pro-mini{
+    display:grid;gap:6px;padding:15px 16px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .pro-mini h3{margin:0;font-size:13.5px;letter-spacing:-.01em}
+  .pro-mini p{margin:0;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+  .pro-mini .cta-btn{justify-self:start;margin-top:4px}
+
+  /* ---------- lineup ---------- */
+  .lineup{margin-top:22px}
+  .lineup-head{display:grid;gap:6px;margin-bottom:10px}
+  .lineup-head h2{margin:0;font-size:15px;letter-spacing:-.01em}
+  .lineup-grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:600px){.lineup-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:980px){.lineup-grid{grid-template-columns:repeat(4,1fr)}}
+  a.prod{
+    display:grid;gap:5px;align-content:start;min-width:0;padding:13px 13px 12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+  }
+  a.prod:hover,a.prod:focus-visible{border-color:var(--accent);outline:none}
+  .prod-tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .prod strong{font-size:12.5px;line-height:1.4;word-break:keep-all}
+  .prod-desc{font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .prod-go{margin-top:2px;font-size:11px;font-weight:700;color:var(--accent)}
+
+  /* ---------- about ---------- */
+  .about{margin-top:22px}
+  .about h2{font-size:14px;margin:0 0 8px;letter-spacing:-.01em}
+  .about h3{font-size:12.5px;margin:14px 0 4px;letter-spacing:-.01em}
+  .about dl{margin:0;display:grid;gap:8px;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+  .about dt{font-weight:700;color:var(--ink)}
+  .about dd{margin:0 0 2px}
+  .about p{margin:0 0 8px;font-size:11.5px;line-height:1.7;color:var(--ink-2)}
+  .about .more{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7}
+  .about .more a{color:var(--ink-2)}
+  .pagefoot{max-width:1080px;margin:14px auto 0;font-size:10.5px;color:var(--ink-3);line-height:1.7}
+  .pagefoot b{color:var(--ink-2)}
+
+  @media print{.topbar,.actions,.pro,.lineup,.about,details.basis{display:none}body{background:#fff}}
+
+  /* ---------- startup-tax-calc 전용 ---------- */
+  .seg button small{display:block;font-weight:500;opacity:.72;font-size:10.5px;margin-top:2px}
+  .notice{margin:10px 0 0;padding:10px 11px;border:1px solid var(--line);border-radius:10px;
+    font-size:11.5px;line-height:1.62;background:var(--input);color:var(--ink-2)}
+  .notice b{color:var(--ink)}
+  .notice.warn{border-color:#d9a58a;background:#fbf0e9;color:#7a3c20}
+  html[data-theme="dark"] .notice.warn{background:#3a261d;color:#f0c1a6;border-color:#6a4433}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .notice.warn{background:#3a261d;color:#f0c1a6;border-color:#6a4433}}
+  .notice:empty{display:none}
+  .wageNote{margin:2px 0 0;font-size:11px;color:var(--ink-3)}
+  .wageNote.bad{color:#9a4426;font-weight:700}
+  .sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .sched li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 9px;align-items:baseline;
+    font-size:11.5px;color:var(--paper-ink);border-bottom:1px dashed rgba(15,92,67,.22);padding-bottom:8px}
+  .sched li:last-child{border-bottom:0;padding-bottom:0}
+  .sched .d{font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#0f5c43;white-space:nowrap}
+  .sched .t{line-height:1.45;word-break:keep-all}
+  .sched .a{font-family:var(--font-mono);font-weight:700;white-space:nowrap}
+  .sched .n{grid-column:2 / -1;font-size:10.5px;color:var(--paper-ink-2);line-height:1.5}
+  .soon{opacity:.85;cursor:default}
+  .badge-soon{display:inline-block;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;
+    color:#8a6a1f;background:#f6ecd2;border-radius:999px;padding:2px 6px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+  /* 확정 / 미확정·예상 배지 — 두 상태를 색·문구로 분리 */
+  .rateBadges{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;padding:9px 10px;border:1px solid var(--line);
+    border-radius:10px;background:var(--input);min-width:0}
+  .rb-group{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+  .rb-title{display:inline-block;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.03em;
+    border-radius:999px;padding:2px 7px;white-space:nowrap;border:1px solid transparent;line-height:1.5}
+  .rb-title.ok{color:#0b3d2c;background:#cdebd9;border-color:#8fc9a8}
+  .rb-title.soon{color:#5c3c08;background:#f3e0b4;border-color:#d8bd7d}
+  .rb-item{font-size:10.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+  .rb-item b{color:var(--ink);font-weight:700}
+  .receiptBadges{display:flex;flex-wrap:wrap;gap:5px 10px;margin:8px 0 11px;padding:8px 9px;
+    border:1px solid rgba(27,42,35,.18);border-radius:9px;background:rgba(255,255,255,.55);min-width:0}
+  .receiptBadges .rb-item{color:#5d6b62;font-size:10px}
+  .receiptBadges .rb-item b{color:#1b2a23}
+  .rb-tag{display:inline-block;font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.02em;
+    border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:middle;white-space:nowrap;border:1px solid transparent}
+  .rb-tag.ok{color:#0b3d2c;background:#cdebd9;border-color:#8fc9a8}
+  .rb-tag.soon{color:#5c3c08;background:#f3e0b4;border-color:#d8bd7d}
+  .basisBody .exList li{margin-bottom:5px}
+  .big{font-size:12.5px;line-height:1.6;margin:0 0 10px;color:var(--ink-2)}
+  .big b{color:var(--ink)}
+  .priceRow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+  .priceTag{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:10px;
+    padding:8px 11px;background:var(--input);font-size:11.5px;color:var(--ink-2)}
+  .priceTag b{font-family:var(--font-mono);font-size:13px;color:var(--accent)}
+  .brand > div{min-width:0}
+  @media (max-width:430px){
+    .topbar-in{gap:8px}
+    .brand h1{font-size:14px;line-height:1.25}
+    .brand p{white-space:normal;font-size:10.5px;line-height:1.35}
+    .seal{width:34px;height:34px;font-size:10px}
+    .themeBtn{padding:6px 8px;font-size:11px}
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">TAX</div>
+      <div>
+        <h1>무료 창업 세금·4대보험 총부담 계산기</h1>
+        <p>2027 예비창업자 · 부가세 · 4대보험 · 종합소득세 · 월 적립액</p>
+      </div>
+    </div>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">자동</span>
+    </button>
+  </div>
+  <div class="livebar">
+    <div class="livebar-in">
+      <span class="liveLabel" id="liveLabel">월 세금 적립 권장액 (부가세+종소세)</span>
+      <span class="liveValue num" id="liveValue">—</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="calc">
+    <section class="card" aria-labelledby="calcTitle">
+      <h2 id="calcTitle">창업 첫해 총부담 계산 <span class="badge">무료 · 2027년 요율</span></h2>
+      <p class="lead">예상 월매출·매입과 직원 유무, 사업자 유형(간이·일반)을 넣으면 <b>2027년 첫해 예상 부가세·4대보험·종합소득세</b>와 <b>매달 떼어 둘 세금 적립액</b>, <b>신고·납부 일정</b>을 바로 보여 줍니다. 신고서에 찍히는 값이 아니라 신고 전에 미리 잡아 보는 예상액입니다.</p>
+
+      <div class="rateBadges" id="rateBadges" aria-label="2027년 요율 확정·미확정 구분">
+        <div class="rb-group">
+          <span class="rb-title ok">확정</span>
+          <span class="rb-item"><b>국민연금 10.0%</b></span>
+          <span class="rb-item"><b>건강보험 7.19% 동결</b></span>
+          <span class="rb-item"><b>최저임금 10,700원</b></span>
+        </div>
+        <div class="rb-group">
+          <span class="rb-title soon">미확정·예상</span>
+          <span class="rb-item">노인장기요양 13.90% (의결·시행령 개정 전)</span>
+          <span class="rb-item">고용보험 실업급여 1.8%·산재 평균 1.47% (2026년 고시 기준)</span>
+        </div>
+      </div>
+
+      <h3 class="sec">01 · 사업자 유형</h3>
+      <div class="seg" role="group" aria-label="사업자 유형 선택">
+        <button type="button" data-type="simple" aria-pressed="true">간이과세자</button>
+        <button type="button" data-type="general" aria-pressed="false">일반과세자</button>
+      </div>
+      <p class="tip gap" id="typeNote">간이과세자는 공급대가에 업종별 부가가치율과 10%를 곱해 계산합니다. 직전 연도 공급대가 1억 400만 원 미만 개인사업자가 대상이고, 4,800만 원 미만이면 납부가 면제됩니다(신고는 필요). 다만 전문직·도매업·부동산매매업 등 배제업종과 국세청장이 정하는 배제지역·규모(부동산임대업·과세유흥장소는 4,800만 원 기준)는 제외되며, 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산한 금액이 연 1억 400만 원 미만이어야 합니다.</p>
+
+      <h3 class="sec">02 · 월 매출과 매입 <span style="text-transform:none;font-weight:500">(부가세 포함 금액 · 한 달 평균)</span></h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="inSales">월 매출 <span class="hint">(공급대가 · 부가세 포함)</span></label>
+          <div class="inputwrap">
+            <input id="inSales" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="6,000,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inPurchases">월 매입 <span class="hint">(공급대가 · 부가세 포함)</span></label>
+          <div class="inputwrap">
+            <input id="inPurchases" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="2,500,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inElig">적격증빙 매입 비율 <span class="hint">(세금계산서·카드·현금영수증 받는 비중)</span></label>
+        <div class="inputwrap">
+          <input id="inElig" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="80">
+          <span class="unit">%</span>
+        </div>
+      </div>
+      <p class="tip">월 매출·매입은 부가세를 포함해 통장에 들어오고 나가는 금액(공급대가)입니다. 부가세 제외 금액으로 알고 있으면 1.1을 곱해 넣으세요. 면세 매출(도서·의료 등)은 빼고 넣습니다.</p>
+
+      <h3 class="sec">03 · 업종 (간이과세 부가가치율)</h3>
+      <div class="field">
+        <label for="inIndustry">업종 선택 <span class="hint" id="industryHint">부가가치율 15%</span></label>
+        <select id="inIndustry" data-keep>
+          <option value="retail" selected>도·소매업 · 음식점업 (15%)</option>
+          <option value="manufacture">제조업 · 농림어업 · 소화물운송 (20%)</option>
+          <option value="lodging">숙박업 (25%)</option>
+          <option value="service30">건설 · 운수·창고 · 정보통신 · 기타 서비스업 (30%)</option>
+          <option value="service40">금융 · 전문서비스 · 부동산 관련 (40%)</option>
+        </select>
+      </div>
+      <p class="tip">간이과세자일 때만 쓰입니다. 일반과세자는 업종과 관계없이 매출·매입 세액 10%로 계산합니다.</p>
+
+      <h3 class="sec">04 · 직원</h3>
+      <div class="seg" role="group" aria-label="직원 유무 선택">
+        <button type="button" data-emp="0" aria-pressed="true">직원 없음<small>1인 사업자</small></button>
+        <button type="button" data-emp="1" aria-pressed="false">직원 있음<small>1명 이상</small></button>
+      </div>
+      <div id="empFields" style="display:none">
+        <div class="grid2">
+          <div class="field">
+            <label for="inEmpCount">직원 수 <span class="hint">(명)</span></label>
+            <div class="inputwrap">
+              <input id="inEmpCount" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="1">
+              <span class="unit">명</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inWage">직원 1인 월 급여 <span class="hint">(보수월액)</span></label>
+            <div class="inputwrap">
+              <input id="inWage" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="2,300,000">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <p class="wageNote" id="wageNote">2027년 최저임금 월 환산액 2,236,300원(시간급 10,700원 × 209시간) 이상이어야 합니다.</p>
+      </div>
+      <p class="tip">직원이 있으면 사업주 부담 4대보험(2027년 약 11.71%)과 매월 10일 원천세 신고가 더해집니다. 대표자 본인은 직원 0명이면 지역가입자, 직원 1명 이상이면 사업장가입자(대표자 월 사업소득을 보수월액으로 가정 — 실제 보수월액 신고액에 따라 변동)로 계산합니다.</p>
+
+      <h3 class="sec">05 · 기타 경비와 소득공제</h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="inOther">기타 월 경비 <span class="hint">(임대료·통신비 등)</span></label>
+          <div class="inputwrap">
+            <input id="inOther" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="500,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inDeduction">연 종합소득공제 <span class="hint">(본인 기본공제 등)</span></label>
+          <div class="inputwrap">
+            <input id="inDeduction" data-num data-keep type="text" inputmode="numeric" autocomplete="off" value="1,500,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+      <p class="tip">기타 월 경비는 부가세 포함 금액(공급대가) 기준의 매입세액공제 제외 비용(임대료·통신비 등 면세·비공제)으로, 필요경비에는 전액 빼고 매입세액공제에는 넣지 않습니다. 연 종합소득공제는 종합소득세 과세표준에서 뺍니다. 노란우산·세액공제·감면은 반영하지 않았습니다.</p>
+
+      <div class="actions">
+        <button class="btn" type="button" id="resetBtn">입력값 초기화</button>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="receipt" aria-label="창업 총부담 계산 결과">
+        <div class="rhead"><span class="rlabel">2027 창업 세금·4대보험 계산서</span><span class="rdate">2027년 요율 · 월 입력 기준 · 12개월 환산</span></div>
+        <div class="stamp">무료 계산기</div>
+
+        <div class="receiptBadges" id="resultBadges" aria-label="적용 요율 확정 구분">
+          <div class="rb-group"><span class="rb-title ok">확정</span>
+            <span class="rb-item"><b>국민연금 10.0% · 건강보험 7.19% 동결 · 최저임금 10,700원</b></span></div>
+          <div class="rb-group"><span class="rb-title soon">미확정·예상</span>
+            <span class="rb-item">노인장기요양 13.90%(의결·시행령 개정 전) · 고용보험 실업급여 1.8% · 산재 평균 1.47%(2026년 고시 기준)</span></div>
+        </div>
+
+        <div class="row total" id="reserveRow"><span>월 세금 적립 권장액 (부가세 + 종소세)</span><span class="v" id="outReserve">—</span></div>
+        <p class="rfoot" style="margin:4px 0 10px">연 예상 부가가치세와 종합소득세를 12개월로 나눈 금액입니다(4대보험·퇴직적립 제외). 세금 통장에 매달 이만큼 떼어 두세요.</p>
+
+        <div class="rsec">1년(12개월) 예상</div>
+        <div class="row"><span>연 매출 (공급대가)</span><span class="v" id="outSales">—</span></div>
+        <div class="row"><span>연 매입 (공급대가)</span><span class="v" id="outPurch">—</span></div>
+        <div class="row"><span>사업소득금액 (수입 − 필요경비 · 일반은 부가세 차감 후)</span><span class="v" id="outIncome">—</span></div>
+        <div class="row"><span>예상 부가가치세</span><span class="v" id="outVat">—</span></div>
+        <div class="row"><span>예상 종합소득세 (지방소득세 포함)</span><span class="v" id="outTax">—</span></div>
+        <div class="row sub"><span>4대보험 — 대표자 본인 (<span id="ownerInsTag">지역가입자 추정: 국민연금·건강보험·장기요양</span>)</span><span class="v" id="outOwnerIns">—</span></div>
+        <div class="row sub" id="empInsRow"><span>4대보험 — 직원 사업주 부담 (국민연금·건강보험·장기요양·고용보험·산재)</span><span class="v" id="outEmpIns">—</span></div>
+        <div class="row"><span>1년차 총 세금·보험 부담 (퇴직적립 제외)</span><span class="v" id="outTotal">—</span></div>
+        <div class="row total" id="netRow"><span>예상 순이익 (세후 · 현금흐름 기준)</span><span class="v" id="outNet">—</span></div>
+        <p class="rfoot" style="margin:4px 0 10px">공급대가 매출 − 공급대가 매입 − 기타 경비 − 직원 급여 − 직원 사업주 4대보험 − 부가세 − 종합소득세 − 대표자 4대보험(손에 남는 돈)입니다. 일반과세는 사업소득금액이 이미 부가세가 빠진 공급가액 기준이라 부가세를 다시 빼지 않습니다(이중 차감 없음).</p>
+
+        <div class="rsec">매달</div>
+        <div class="row"><span>부가세 적립</span><span class="v" id="outVatMonth">—</span></div>
+        <div class="row"><span>소득세 적립</span><span class="v" id="outTaxMonth">—</span></div>
+        <div class="row"><span>4대보험료 합계 (대표자 3종 + 직원 사업주 5종)</span><span class="v" id="outInsMonth">—</span></div>
+        <div class="row"><span>월 총 현금부담 (세금 적립 + 4대보험)</span><span class="v" id="outMonthReserve">—</span></div>
+        <div class="row sub" id="retireRow" style="display:none"><span>퇴직급여 적립 참고 (직원 급여 × 8.33%, 비용 미반영)</span><span class="v" id="outRetireMonth">—</span></div>
+
+        <div class="rdiv"></div>
+        <div class="rsec">신고·납부 일정 (2027 ~ 2028)</div>
+        <ul class="sched" id="outSchedule"></ul>
+
+        <div class="pick" id="outPick">값을 넣으면 2027년 첫해 예상 부담과 적립액을 알려 드립니다.</div>
+        <p class="rfoot" id="outFoot">금액을 입력하면 계산됩니다.</p>
+        <div class="notice" id="outNotice"></div>
+
+        <div class="rcta">
+          <p class="rcta-k"><b>12개월 캘린더와 월별 적립 대장까지 필요하면</b> — 이 계산기는 월 평균 숫자로 예상액만 냅니다. 첫해 기한 30개 체크리스트·간이·일반·법인 비교·월별 적립 대장이 담긴 엑셀 세팅 대장이 래피드에서 판매 중입니다.</p>
+          <a class="rcta-btn" href="https://www.latpeed.com/products/rFkQ8" target="_blank" rel="noopener" data-cta="ledger-single">
+            <span>예비창업자 세금·4대보험 세팅 대장 보기 →</span>
+            <span class="rcta-price">15,000원</span>
+          </a>
+          <p class="rcta-note">래피드 스토어에서 15,000원에 판매 중 · 매크로 없는 엑셀 · 결제 즉시 파일이 발송됩니다.</p>
+        </div>
+      </section>
+
+      <details class="basis">
+        <summary>계산 기준·요율 <span>2026.12.20 확인</span></summary>
+        <div class="basisBody">
+          <p style="margin:2px 0 6px"><span class="rb-title ok">확정</span> 국민연금 10.0% · 건강보험 7.19% 동결 · 최저임금 10,700원은 법령·고시·의결로 확정된 값입니다. <span class="rb-title soon">미확정·예상</span> 노인장기요양 13.90%(의결·시행령 개정 전), 고용보험 실업급여 1.8%·산재보험 평균 1.47%(2026년 고시 기준)는 2027년 확정 전이라 예상으로 계산합니다.</p>
+          <table>
+            <tr><th>국민연금 <span class="rb-tag ok">확정</span></th><td class="n">9.5%(2026) → 10.0%(2027) · 근로자·사업주 각 1/2 (국민연금법 부칙 법률 제20903호)</td></tr>
+            <tr><th>건강보험 <span class="rb-tag ok">확정</span></th><td class="n">7.19%(2026·2027 동결) · 근로자·사업주 각 3.595%</td></tr>
+            <tr><th>최저임금 <span class="rb-tag ok">확정</span></th><td class="n">2027년 시간급 10,700원 · 월 환산 2,236,300원(209시간, 고용노동부 고시 제2026-60호)</td></tr>
+            <tr><th>노인장기요양 <span class="rb-tag soon">미확정·예상</span></th><td class="n">건강보험료의 13.14%(2026) → 13.90%(2027년 의결·시행령 개정 전)</td></tr>
+            <tr><th>고용보험 <span class="rb-tag soon">미확정·예상</span></th><td class="n">실업급여 1.8%(노사 각 0.9%) + 고용안정·직업능력개발 0.25%(150인 미만·사업주) — 2027년 2.0% 개정안 공포 전이라 2026년 고시 기준(2027년 고시 시 갱신 필요)</td></tr>
+            <tr><th>산재보험 <span class="rb-tag soon">미확정·예상</span></th><td class="n">업종별 — 전 업종 평균 1.47%(출퇴근재해 0.06% 포함, 2026년 고시 기준). 2027년 고시 시 갱신 필요</td></tr>
+            <tr><th>일반과세 부가세</th><td class="n">(연 매출 − 연 매입 × 적격증빙 비율) ÷ 1.1 × 10% · 매출·매입 모두 공급대가(부가세 포함). 적격증빙 비율(기본 80%)은 매입 중 세금계산서·카드·현금영수증 등 적격증빙을 받은 비중에만 매입세액공제 적용(나머지 매입은 공제 없음). 기타 경비는 매입세액공제 대상에 넣지 않음</td></tr>
+            <tr><th>간이과세 부가세</th><td class="n">연 공급대가 4,800만 원 미만이면 납부 면제(신고 필요) · 그 외 연 매출 × 업종별 부가가치율 × 10% − 매입(적격증빙 비중) × 0.5% · 환급 없음 · 기타 경비는 공제 대상 아님</td></tr>
+            <tr><th>종합소득세</th><td class="n">(사업소득금액 − 연 종합소득공제) × 기본세율 6~45% + 지방소득세 10% · 사업소득금액 = 수입(간이 공급대가 / 일반 공급대가 ÷ 1.1) − 매입 필요경비 − 기타 경비 − 직원 급여 − 직원 사업주 4대보험. 매입 필요경비는 간이 공급대가 그대로, 일반은 적격증빙 받은 매입만 공급가액(÷1.1) + 적격증빙 못 받은 매입은 공급대가 그대로(매입세액공제 못 받은 부가세는 비용) · 기타 경비는 공급대가 기준·매입세액공제 제외 비용. 직원 급여·사업주 4대보험료는 필요경비로 빠져 종합소득세를 줄임(대표자 본인 4대보험료는 미반영)</td></tr>
+            <tr><th>대표자 4대보험 <span class="rb-tag soon">지역/사업장가입자 추정</span></th><td class="n">대표자 본인은 원칙적으로 국민연금·건강보험·장기요양 3종만 부담(고용보험·산재보험은 별도 임의가입) · 직원 0명은 지역가입자, 직원 1명 이상은 사업장가입자(직원 1인 이상 · 대표자 월 사업소득 기준 추정, 실제 보수월액 신고액에 따라 변동) — 계산기는 월 사업소득을 보수월액으로 가정 · 사업장가입자 대표자도 국민연금 10%·건강보험 7.19%를 전액 본인 부담하므로 요율은 같음 · 국민연금 = 기준소득월액(월 사업소득, 41만~659만 원 범위·1,000원 절사) × 10% + 건강보험 = 월 사업소득 × 7.19% + 장기요양 = 건강보험료 × 13.90% · 소득월액 기준 추정으로 재산(주택·토지)·자동차 보험료, 소득최저보험료, 국민연금 납부예외 미반영</td></tr>
+            <tr><th>예상 순이익 (세후)</th><td class="n">공급대가 매출 − 공급대가 매입 − 기타 경비(공급대가 기준·매입세액공제 제외) − 직원 급여 − 직원 사업주 4대보험 − 예상 부가가치세 − 예상 종합소득세 − 대표자 4대보험 — 간이·일반 공통 현금흐름 기준(손에 남는 돈)입니다. 일반과세는 사업소득금액이 이미 부가세가 빠진 공급가액 기준이라 부가세를 다시 빼지 않습니다(이중 차감 없음). 공급대가 현금유입(매출 − 매입 − 기타 − 직원 비용) − 납부 부가세 = 공급가액 기준 사업소득금액이 됩니다(예: 72,000,000 − 30,000,000 − 6,000,000 − 4,363,636 = 31,636,364원).</td></tr>
+            <tr><th>반올림 규칙</th><td class="n">공급가액 환산·적격/비적격 매입 분리·사업소득금액 같은 중간 계산은 반올림하지 않고 그대로 더하고 빼며, 최종 세액(부가세·종합소득세)·4대보험료·월 적립액만 원 단위로 반올림합니다(중간 비반올림 후 최종 원 단위 반올림). 화면에 정수로 표시된 중간값끼리 더하거나 빼면 1원 차이가 날 수 있습니다(예: 일반 부가세는 표시값 6,545,455 − 2,181,818 = 4,363,637로 보이지만 비반올림 값 6,545,454.55 − 2,181,818.18 = 4,363,636.36 → 4,363,636원).</td></tr>
+            <tr><th>직원 사업주 4대보험</th><td class="n">월 급여(보수월액) × 11.71% (국민연금 5% + 건강보험 3.595% + 장기요양 0.4997% + 고용보험 실업급여 0.9% + 고용안정 0.25% + 산재 1.47%) — 직원에 대해 사업주가 부담하는 5종 · 퇴직급여 적립 8.33%는 비용 미반영 참고</td></tr>
+          </table>
+          <p><b>월 세금 적립 권장액 산식 예시 (줄별 계산)</b></p>
+          <ul class="exList">
+            <li><b>기본 간이과세 438,875원</b> = (간이 부가세 960,000원 + 종합소득세 4,306,500원) ÷ 12. 입력값: 월 매출 6,000,000·월 매입 2,500,000(공급대가)·적격증빙 80%·기타 월 경비 500,000·연 소득공제 1,500,000·직원 없음. 부가세 = 72,000,000 × 15% × 10% − 30,000,000 × 80% × 0.5% = 1,080,000 − 120,000 = 960,000원. 사업소득 = 72,000,000 − 30,000,000 − 6,000,000 = 36,000,000원 → 과세표준 34,500,000원 → 종소세 (34,500,000 × 15% − 1,260,000) × 1.1 = 4,306,500원. 대표자 4대보험 6,548,188원은 세금 적립에 섞지 않고 따로 표시합니다(월 545,682원 → 월 총 현금부담 984,557원).</li>
+            <li><b>일반과세 662,511원</b> = (일반 부가세 4,363,636원 + 종합소득세 3,586,500원) ÷ 12. 위와 같은 입력값에서 유형만 일반과세로 바꾼 값입니다. 매출 72,000,000원 ÷ 1.1 = 65,454,545원(공급가액) · 매입 필요경비 = 적격증빙 80%(24,000,000 ÷ 1.1 = 21,818,182원) + 비적격 20%(6,000,000원, 매입세액공제 못 받은 부가세는 비용) = 27,818,182원 · 기타 경비 6,000,000원 → 사업소득 = 65,454,545 − 27,818,182 − 6,000,000 = 31,636,364원 → 과세표준 30,136,364원 → 종소세 (30,136,364 × 15% − 1,260,000) × 1.1 = 3,586,500원. 부가세 = 65,454,545 × 10% − 21,818,182 × 10% = 6,545,455 − 2,181,818 → 비반올림 값 4,363,636.36 = 4,363,636원. 대표자 4대보험 5,754,032원은 별도(월 총 현금부담 1,142,014원). 예상 순이익 22,295,832원 = 72,000,000 − 30,000,000 − 6,000,000 − 4,363,636 − 3,586,500 − 5,754,032(사업소득금액 31,636,364원은 이미 부가세가 빠진 금액이라 다시 빼지 않음).</li>
+            <li><b>일반과세 + 직원 1명 893,963원</b> = (부가세 7,854,545원 + 종합소득세 2,873,012원) ÷ 12. 입력값: 월 매출 12,000,000·월 매입 6,000,000(공급대가)·적격증빙 80%·기타 월 경비 500,000·직원 1명 월 급여 2,300,000·연 소득공제 1,500,000. 수입 144,000,000 ÷ 1.1 = 130,909,091원 · 매입 필요경비 = 적격 57,600,000 ÷ 1.1 = 52,363,636원 + 비적격 14,400,000원 = 66,763,636원 → 부가세 = 130,909,091 × 10% − 52,363,636 × 10% = 7,854,545원. 직원 사업주 4대보험 = 27,600,000 × 11.7147% = 3,233,259원(필요경비 반영). 사업소득 = 130,909,091 − 66,763,636 − 6,000,000 − 급여 27,600,000 − 사업주 4대보험 3,233,259 = 27,312,196원 → 과세표준 25,812,196원 → 종소세 (25,812,196 × 15% − 1,260,000) × 1.1 = 2,873,012원. 급여·사업주 4대보험은 필요경비로 처리되어 종소세가 줄어든 결과입니다. 대표자 4대보험 4,967,908원(직원 1명 이상 사업장가입자 추정·대표자 월 사업소득 기준, 실제 보수월액 신고액에 따라 변동)·직원 사업주 4대보험 3,233,259원은 별도(월 총 현금부담 1,577,394원), 퇴직급여 적립 참고 191,590원/월(연 2,299,080원·비용 미반영). 예상 순이익 19,471,276원 = 144,000,000 − 72,000,000 − 6,000,000 − 27,600,000 − 3,233,259 − 7,854,545 − 2,873,012 − 4,967,908(사업소득금액 27,312,196원은 이미 부가세가 빠진 금액이라 다시 빼지 않음).</li>
+          </ul>
+          <ul>
+            <li>기준일 2026-12-20 · 국세청 2027년 세무일정, 법제처 국가법령정보센터, 4대사회보험 정보연계센터(4insure.or.kr), 국민연금공단, 국민건강보험공단, 보건복지부·고용노동부 공식 자료로 확인했습니다.</li>
+            <li>기타 경비(임대료·통신비 등)는 부가세 포함 금액(공급대가) 기준의 매입세액공제 제외 비용(면세·비공제)으로, 매입세액공제에는 넣지 않고 종합소득세 필요경비로만 전액 뺍니다. 직원 급여·사업주 4대보험도 부가세 매입세액공제 대상이 아니며, 직원 급여를 경비로 처리하면 사업소득금액이 줄어 종합소득세(지방소득세 포함)도 함께 줄어듭니다. 대표자 본인 4대보험료는 필요경비에 반영하지 않았습니다.</li>
+            <li>예상 순이익(세후) = 공급대가 매출 − 공급대가 매입 − 기타 경비(공급대가 기준·매입세액공제 제외) − 직원 급여 − 직원 사업주 4대보험 − 예상 부가세 − 예상 종합소득세 − 대표자 4대보험. 간이·일반 같은 현금흐름 기준(손에 남는 돈)이며, 일반과세는 사업소득금액이 이미 부가세가 빠진 공급가액 기준이라 부가세를 다시 빼지 않습니다(이중 차감 없음). 적자인 해에는 사업소득금액은 0으로 보지만 예상 순이익은 음수로 표시됩니다.</li>
+            <li>반올림 규칙 — 중간 계산(공급가액 환산·적격/비적격 매입 분리·사업소득금액 등)은 반올림하지 않고, 최종 세액(부가세·종합소득세)·4대보험료·월 적립액만 원 단위 반올림합니다(중간 비반올림 후 최종 원 단위 반올림). 표시된 정수끼리 더하거나 빼면 1원 차이가 날 수 있습니다.</li>
+            <li>명칭 구분 — <b>월 세금 적립 권장액</b>은 부가세+종합소득세만, <b>월 총 현금부담</b>은 세금 적립+4대보험(대표자 3종+직원 사업주 5종)입니다. 퇴직급여 적립(8.33%)은 비용 미반영 참고로만 따로 표시하며 어느 합계에도 섞지 않습니다.</li>
+            <li>간이과세 판정 — 직전 연도 공급대가 합계액 1억 400만 원 미만 개인사업자(부동산임대업·과세유흥장소는 4,800만 원 미만). 전문직·도매업·부동산매매업·건설업 등 배제업종과 국세청장이 정하는 배제지역·규모는 제외됩니다. 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산(1개월 미만 끝수는 1개월)한 금액이 연 1억 400만 원 미만이어야 간이과세 대상입니다.</li>
+            <li>신용카드·현금영수증 발행세액공제(1.3%, 연 1,000만 원 한도 — 2027-12-31까지 연장), 음식점 의제매입세액공제, 예정고지·재고매입세액, 세액공제·감면, 재산보험료·소득최저보험료는 반영하지 않았습니다.</li>
+            <li>간이과세 기준을 2억 원으로 올리는 법안(2026-10-06 발의)은 심사 중이라 현행 1억 400만 원을 적용했습니다. 2027년 고용보험·산재 요율은 시행령 공포·고시 후 바뀔 수 있습니다.</li>
+            <li>참고용 계산기입니다. <b>예상 참고치이며 세무·노무 자문이 아닙니다.</b> 예상 참고치이며 실제 신고는 홈택스·세무사 확인, 고시 확정 시 갱신이 필요합니다. 신고 전에는 홈택스 신고서와 세무·노무 전문가 확인으로 실제 세액을 확인하세요. 입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ 세팅 대장 CTA ============ -->
+  <section class="pro" aria-labelledby="proTitle">
+    <div class="pro-card">
+      <div class="pro-head">
+        <span class="cta-kicker">무료 계산기 → 예비창업자 세팅 대장</span>
+        <h2 id="proTitle">사업자등록부터 첫 종합소득세까지 — 2027 예비창업자 세금·4대보험 세팅 대장</h2>
+        <p>이 무료 계산기는 한 달 평균 매출·매입으로 예상액만 냅니다. <b>12개월 캘린더(30개 일정·D-day·체크리스트)</b>, <b>간이·일반·법인 1년차 비교와 매출 수준별 손익 시뮬레이션</b>, <b>월별 매출·매입·4대보험·부가세/종소세 적립 대장</b>, <b>인쇄용 A4 요약표</b>가 한 파일에 들어간 매크로 없는 엑셀입니다.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">기능</th><th scope="col">무료 창업 총부담 계산기</th><th scope="col" class="procol">세팅 대장 엑셀</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>예상 부가세·4대보험·종소세</td>
+              <td><span class="yes">제공</span> — 간이·일반 나란히, 월 입력 기준</td>
+              <td class="procol">간이·일반·법인 3가지 유형을 1년 단위로 비교</td>
+            </tr>
+            <tr>
+              <td>첫해 신고 일정</td>
+              <td><span class="yes">제공</span> — 유형별 핵심 일정과 예상 금액</td>
+              <td class="procol">2027년 12개월 캘린더 30개 일정 — D-day·대상·준비물·완료 체크 자동</td>
+            </tr>
+            <tr>
+              <td>월별 적립 대장</td>
+              <td><span class="no">—</span> (월 평균으로 나눈 값)</td>
+              <td class="procol">12개월 매출·매입·인건비·4대보험·부가세/종소세 적립·누적 + 납부 일정표</td>
+            </tr>
+            <tr>
+              <td>매출 수준별 손익</td>
+              <td><span class="no">—</span></td>
+              <td class="procol">월매출 300만~2,000만 원 5단계 간이 vs 일반 순이익 비교</td>
+            </tr>
+            <tr>
+              <td>인쇄용 요약</td>
+              <td><span class="no">—</span></td>
+              <td class="procol">A4 1장 연간 요약표 + 첫해 체크리스트 8개</td>
+            </tr>
+            <tr>
+              <td>가격</td>
+              <td>무료</td>
+              <td class="procol">단품 15,000원 / 창업·세무 올인원 세트 24,000원 · 엑셀 2016 이상·구글 시트 · 매크로 없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">2027년 요율(확정: 국민연금 10.0%·건강보험 7.19% 동결·최저임금 10,700원 / 미확정·예상: 노인장기요양 13.90% 의결·시행령 개정 전, 고용보험 1.8%·산재 1.47%는 2026년 고시 기준)과 국세청 2027년 세무일정을 확인일 2026-12-20 기준으로 반영했습니다. 예상 참고치이며 실제 신고는 홈택스·세무사 확인, 고시 확정 시 갱신이 필요하고 세무·노무 자문이 아닙니다.</p>
+      <div class="priceRow">
+        <span class="priceTag">단품 <b>15,000원</b></span>
+        <span class="priceTag">창업·세무 올인원 세트 <b>24,000원</b></span>
+        <span class="priceTag">기존 부가세·적격증빙 체크대장과 조합 가능</span>
+      </div>
+      <div class="cta-links">
+        <a class="cta-btn" href="https://www.latpeed.com/products/rFkQ8" target="_blank" rel="noopener" data-cta="ledger-single">세팅 대장 단품 15,000원 보기 →</a>
+        <a class="cta-btn ghost" href="https://www.latpeed.com/products/Bzb1W" target="_blank" rel="noopener" data-cta="bundle">사업자 세금·증빙 올인원 세트 24,000원 보기 →</a>
+        <a class="cta-btn ghost" href="/kr/vat-calc/">부가세 계산기 (무료)</a>
+      </div>
+      <p class="cta-note">래피드 스토어에서 판매 중 · 매크로(VBA) 없음 · 디지털 파일 특성상 다운로드 후 단순 변심 환불은 어렵습니다.</p>
+    </div>
+
+    <div class="pro-mini">
+      <span class="cta-kicker">매출·매입이 정해졌다면</span>
+      <h3>부가세 공제·직원 급여는 무료 계산기로 더 자세히</h3>
+      <p>매입 건별 공제 판정과 카드 발행세액공제는 부가세 예상세액 계산기에서, 주휴수당·직원 4대보험 공제는 알바 주휴수당·4대보험 계산기에서 확인하세요.</p>
+      <a class="cta-btn ghost" href="/kr/alba-calc/">알바 주휴수당·4대보험 계산기 →</a>
+    </div>
+  </section>
+
+  <!-- ============ 다른 무료 계산기 ============ -->
+  <section class="lineup" aria-label="다른 무료 계산기와 도구">
+    <div class="lineup-head">
+      <span class="cta-kicker">실무서식랩 무료 도구</span>
+      <h2>다른 무료 계산기와 도구</h2>
+    </div>
+    <div class="lineup-grid">
+      <a class="prod" href="/kr/">
+        <span class="prod-tag">무료 · 계산기 6종</span>
+        <strong>1인사업자 실무 계산기</strong>
+        <span class="prod-desc">부가세·프리랜서 원천징수(3.3%·2.2%)·최소 견적가 역산·정산 실수령·4대보험·목표 매출을 한 화면에서.</span>
+        <span class="prod-go">무료로 계산하기 →</span>
+      </a>
+      <a class="prod" href="/kr/vat-calc/">
+        <span class="prod-tag">무료 · 부가세</span>
+        <strong>부가세 예상세액 계산기</strong>
+        <span class="prod-desc">과세매출·적격증빙 매입·카드 매출로 일반과세자와 간이과세자 예상 부가세를 나란히 비교합니다.</span>
+        <span class="prod-go">무료로 계산하기 →</span>
+      </a>
+      <a class="prod" href="/kr/alba-calc/">
+        <span class="prod-tag">무료 · 인건비</span>
+        <strong>알바 주휴수당·4대보험 계산기</strong>
+        <span class="prod-desc">시급과 주간 근무시간으로 주휴수당·월급·4대보험 공제와 사장님 총 인건비를 계산합니다.</span>
+        <span class="prod-go">무료로 계산하기 →</span>
+      </a>
+      <a class="prod" href="/kr/tax-calc/">
+        <span class="prod-tag">무료 · 종합소득세</span>
+        <strong>프리랜서 종합소득세 계산기</strong>
+        <span class="prod-desc">3.3% 원천징수 프리랜서가 5월 신고 때 받을 환급액을 단순·기준경비율·간편장부로 비교합니다.</span>
+        <span class="prod-go">무료로 계산하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 검색 유입용 정적 설명 ============ -->
+  <section class="about" aria-label="무료 창업 세금·4대보험 총부담 계산기 안내">
+    <h2>무료 창업 세금·4대보험 총부담 계산기 — 무엇을 계산하나요</h2>
+    <dl>
+      <dt>2027년 첫해 예상 부가세</dt>
+      <dd>간이과세자는 연 공급대가(부가세 포함 매출)에 업종별 부가가치율(15~40%)과 10%를 곱한 세액에서 적격증빙 매입 공급대가의 0.5%를 뺍니다. 연 공급대가 4,800만 원 미만이면 납부가 면제되고(신고는 필요), 환급은 없습니다. 일반과세자는 공급대가 기준 (연 매출 − 연 매입 × 적격증빙 비율) ÷ 1.1 × 10%로 계산하며, 적격증빙 비율만큼의 매입에만 매입세액공제를 적용하고 기타 경비는 매입세액공제에서 뺍니다. 간이과세는 전문직·도매업·부동산매매업 등 배제업종과 국세청장이 정하는 배제지역·규모(부동산임대업·과세유흥장소는 4,800만 원 기준)가 제외되며, 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산한 금액이 연 1억 400만 원 미만이어야 합니다.</dd>
+      <dt>4대보험 — 대표자와 직원</dt>
+      <dd>대표자 본인은 원칙적으로 국민연금(2027년 10%)·건강보험(7.19%)·노인장기요양(건강보험료의 13.90%) 3종만 부담합니다(고용보험·산재보험은 별도 임의가입). 직원이 없는 사업장의 대표자는 지역가입자이고, 직원이 1명 이상인 사업장의 대표자는 국민연금·건강보험 사업장가입자입니다(지역가입자가 아님). 실제 보수월액 신고액을 입력받기 전이므로 계산기는 어느 경우든 대표자 월 사업소득을 기준으로 추정하며, 직원 1명 이상이면 '사업장가입자(직원 1인 이상 · 대표자 월 사업소득 기준 추정, 실제 보수월액 신고액에 따라 변동)'으로 표시합니다. 사업장가입자인 개인사업자 대표자도 국민연금 10%·건강보험 7.19%를 원칙적으로 본인이 전액 부담하므로 요율은 같습니다. 추정은 소득월액(월 사업소득) 기준이며 국민연금 기준소득월액 41만~659만 원 범위·1,000원 절사, 재산(주택·토지)·자동차 보험료, 소득최저보험료, 국민연금 납부예외는 반영하지 않았습니다. 직원을 두면 사업주가 직원 급여의 약 11.71%(국민연금 5% + 건강보험 3.595% + 장기요양 0.4997% + 고용보험 1.15% + 산재 1.47%)를 5종으로 추가 부담합니다.</dd>
+      <dt>예상 종합소득세와 매달 적립액</dt>
+      <dd>사업소득금액 = 수입(간이 공급대가 / 일반 공급대가 ÷ 1.1) − 매입 필요경비 − 기타 경비(공급대가 기준·매입세액공제 제외) − 직원 급여 − 직원 사업주 4대보험. 매입 필요경비는 간이 공급대가 그대로, 일반은 적격증빙 받은 매입만 공급가액(÷1.1) + 적격증빙 못 받은 매입은 공급대가 그대로(매입세액공제 못 받은 부가세는 비용)입니다. 이 사업소득금액에서 종합소득공제를 뺀 과세표준에 기본세율 6~45%를 적용하고 지방소득세 10%를 더합니다. 직원 급여와 사업주 4대보험료는 필요경비로 빠져 종합소득세가 줄어듭니다. (연 예상 부가세 + 연 예상 종합소득세) ÷ 12가 매달 세금 통장에 떼어 둘 <b>월 세금 적립 권장액</b>이고, 여기에 4대보험료를 더한 값은 <b>월 총 현금부담</b>으로 따로 표시합니다(퇴직급여 적립은 비용 미반영 참고).</dd>
+      <dt>예상 순이익(세후)</dt>
+      <dd>공급대가 매출 − 공급대가 매입 − 기타 경비 − 직원 급여 − 직원 사업주 4대보험 − 예상 부가세 − 예상 종합소득세 − 대표자 4대보험으로, 간이·일반 같은 현금흐름 기준(손에 남는 돈)입니다. 일반과세는 사업소득금액이 이미 부가세가 빠진 공급가액 기준이라 부가세를 다시 빼지 않습니다(이중 차감 없음). 중간 계산은 반올림하지 않고 최종 세액·보험료·월 적립액만 원 단위 반올림하므로, 화면에 정수로 표시된 중간값끼리 더·빼면 1원 차이가 날 수 있습니다.</dd>
+      <dt>2027년 신고·납부 일정</dt>
+      <dd>2027년 신규 창업자는 사업자등록(사업 개시일부터 20일 이내), 7월 26일 1기 부가세 확정신고(일반), 10월 25일 2기 예정신고·예정고지(일반), 2028년 1월 25일 2기 확정신고(간이는 2027년 1년분), 2028년 5월 31일 첫 종합소득세 신고를 기억하세요. 직원이 있으면 매월 10일 원천세 신고·4대보험료 납부가 더해집니다.</dd>
+    </dl>
+
+    <h3>자주 묻는 질문</h3>
+    <p><b>간이과세자와 일반과세자 중 뭐가 유리한가요?</b><br>매입 증빙을 거의 받지 않는 업종은 간이과세가 유리할 수 있고, 매입 증빙이 많은 업종은 일반과세가 유리할 수 있습니다. 이 계산기에서 유형을 바꿔 가며 예상 부담과 순이익을 비교해 보세요. 직전 연도 공급대가가 1억 400만 원 이상이면 일반과세자이고, 2027년 신규 창업은 2028년 7월 1일에 2027년 매출로 다시 판정합니다. 간이과세는 전문직·도매업·부동산매매업 등 배제업종과 국세청장이 정하는 배제지역·규모(부동산임대업·과세유흥장소는 4,800만 원 기준)가 제외되고, 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산한 금액이 연 1억 400만 원 미만이어야 합니다.</p>
+    <p><b>직원이 없는데 4대보험료가 왜 나오나요?</b><br>직원이 없는 개인사업자도 대표자 본인이 국민연금·건강보험·노인장기요양 3종의 지역가입자로 보험료를 냅니다(고용보험·산재보험은 별도 임의가입). 이 계산기는 대표자의 월 사업소득(소득월액)을 기준으로 지역가입자 보험료를 추정하며, 국민연금 기준소득월액 41만~659만 원 범위·1,000원 절사만 반영합니다. 재산(주택·토지)·자동차 보험료, 소득최저보험료, 국민연금 납부예외는 반영하지 않았습니다. 직원이 있으면 사업주가 직원에 대해 국민연금·건강보험·장기요양·고용보험·산재보험 5종을 부담합니다.</p>
+    <p><b>직원이 있으면 대표자도 지역가입자인가요?</b><br>아니요. 직원이 1명 이상인 사업장의 대표자는 국민연금·건강보험 사업장가입자입니다(지역가입자가 아님). 실제 보수월액 신고액을 입력받기 전이므로 이 계산기는 대표자 월 사업소득을 보수월액으로 가정해 '사업장가입자(직원 1인 이상 · 대표자 월 사업소득 기준 추정, 실제 보수월액 신고액에 따라 변동)'으로 추정합니다. 사업장가입자인 개인사업자 대표자도 국민연금 10%·건강보험 7.19%를 원칙적으로 본인이 전액 부담하므로 요율은 지역가입자 추정과 같습니다.</p>
+    <p><b>2027년 요율은 확정된 건가요?</b><br><span class="rb-tag ok">확정</span> 국민연금 10.0%, 건강보험 7.19% 동결, 최저임금 10,700원은 확정입니다. <span class="rb-tag soon">미확정·예상</span> 노인장기요양 13.90%는 위원회 의결 후 시행령 개정 전이고, 고용보험 실업급여(2027년 2.0% 개정안)와 산재보험료율은 2027년 공포·고시 전이어서 2026년 고시 기준(1.8%·업종 평균 1.47%)으로 계산합니다. 고시가 확정되면 갱신이 필요합니다.</p>
+    <p class="more">입력한 값은 서버로 전송되지 않고 이 기기(브라우저)에만 저장됩니다. 부가세 공제 항목별 계산은 <a href="/kr/vat-calc/">무료 부가세 예상세액 계산기</a>에서, 직원 급여·주휴수당은 <a href="/kr/alba-calc/">알바 주휴수당·4대보험 계산기</a>에서, 5월 종합소득세 환급은 <a href="/kr/tax-calc/">프리랜서 종합소득세 계산기</a>에서 확인할 수 있습니다. 모든 무료 도구는 <a href="/kr/">1인사업자 실무 계산기 허브</a>에 모아 두었습니다.</p>
+  </section>
+
+  <p class="pagefoot">
+    <b>참고용 계산기입니다.</b> 2026-12-20 확인한 2027년 요율을 <b>확정</b>(국민연금 10.0%·건강보험 7.19% 동결·최저임금 10,700원)과 <b>미확정·예상</b>(노인장기요양 13.90% 의결·시행령 개정 전, 고용보험 실업급여 1.8%·산재 1.47%는 2026년 고시 기준)으로 구분해 반영했고, 국세청 2027년 세무일정을 사용했습니다. 중간 계산은 반올림하지 않고 최종 세액·보험료·월 적립액만 원 단위 반올림하며, 예상 순이익은 간이·일반 같은 현금흐름 기준입니다. 예상 참고치이며 실제 신고는 홈택스·세무사 확인, 고시 확정 시 갱신이 필요하며 세무·노무 자문이 아닙니다 — 실제 신고세액은 홈택스 신고서와 세무·노무 전문가 확인으로 정해집니다.
+    입력한 값은 서버로 전송되지 않고 이 기기에만 저장됩니다.
+  </p>
+</main>
+
+<noscript><p style="padding:16px;font-size:13px">이 계산기는 자바스크립트가 필요합니다. 브라우저 설정에서 스크립트를 켜 주세요.</p></noscript>
+
+<script id="calc-core">
+/* 순수 계산 코어 — DOM과 분리되어 있어 테스트에서 그대로 불러 쓸 수 있습니다. */
+var StartupTax = (function(){
+  "use strict";
+
+  /* 2027년 적용 요율 — 확인일 2026-12-20 (0_사용안내·엑셀 세팅 대장과 동일) */
+  var R = {
+    npTotal: 0.10,        /* 국민연금 전체 10% (2026년 9.5% → 2027년 10%, 법률 제20903호) */
+    hiTotal: 0.0719,      /* 건강보험 7.19% (2027년 동결) */
+    ltRatio: 0.1390,      /* 장기요양 = 건강보험료의 13.90% (2027년 의결, 시행령 개정 전) */
+    eiTotal: 0.018,       /* 고용보험 실업급여 1.8% (2027년 2.0% 개정안 공포 전 → 2026년 고시 기준) */
+    eiStab: 0.0025,       /* 고용안정·직업능력개발 150인 미만 (사업주) */
+    acc: 0.0147,          /* 산재보험 전 업종 평균 1.47% (출퇴근재해 0.06% 포함, 2026년 고시 기준) */
+    vat: 0.10,            /* 부가가치세율 10% */
+    sbuy: 0.005,          /* 간이과세 매입 공제율 0.5% */
+    local: 0.10,          /* 지방소득세 = 소득세의 10% */
+    slimit: 104000000,    /* 간이과세 기준 (직전 연도 공급대가 1억 400만 원) */
+    sexempt: 48000000,    /* 간이과세 납부면제 (연 공급대가 4,800만 원 미만) */
+    retire: 0.0833,       /* 퇴직급여 적립률 (참고, 비용 미반영) */
+    minWageHour: 10700,   /* 2027년 최저임금 시간급 (고용노동부 고시 제2026-60호) */
+    minWageMonth: 2236300,/* 2027년 최저임금 월 환산 (209시간) */
+    npMin: 410000,        /* 국민연금 기준소득월액 하한 (2026.7~2027.6) */
+    npMax: 6590000        /* 국민연금 기준소득월액 상한 (2026.7~2027.6) */
+  };
+
+  /* 종합소득세 기본세율 — 소득세법 제55조 (2026-12 확인, 2027년 귀속도 현행 유지) */
+  var BRACKETS = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ];
+
+  /* 간이과세 업종별 부가가치율 — 부가가치세법 시행령 제111조 제2항 */
+  var INDUSTRY = {
+    retail:      { label: "도·소매업·음식점업", rate: 15 },
+    manufacture: { label: "제조업·농림어업·소화물운송", rate: 20 },
+    lodging:     { label: "숙박업", rate: 25 },
+    service30:   { label: "건설·운수·정보통신·기타 서비스업", rate: 30 },
+    service40:   { label: "금융·전문서비스·부동산 관련", rate: 40 }
+  };
+
+  function num(v){
+    if (typeof v === "number") return isFinite(v) ? v : 0;
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+  function nonNeg(v){ v = num(v); return v > 0 ? v : 0; }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function rnd(v){ return Math.floor(v + 0.5); }   /* 양수 반올림 (엑셀 ROUND와 동일) */
+
+  function industryRate(id){
+    var row = INDUSTRY[id] || INDUSTRY.retail;
+    return row.rate;
+  }
+
+  function taxMain(x){
+    if (x <= 0) return 0;
+    for (var i = 0; i < BRACKETS.length; i++){
+      if (x <= BRACKETS[i][0]) return x * BRACKETS[i][1] - BRACKETS[i][2];
+    }
+    return 0;
+  }
+
+  /* 대표자 지역가입자 4대보험 연간 추정 (국민연금 + 건강보험 + 장기요양) */
+  function ownerIns(annualIncome){
+    var inc = annualIncome > 0 ? annualIncome : 0;
+    var monthly = inc / 12;
+    var base = Math.floor(monthly / 1000) * 1000;
+    if (base < R.npMin) base = R.npMin;
+    if (base > R.npMax) base = R.npMax;
+    return rnd(12 * (base * R.npTotal + monthly * R.hiTotal + monthly * R.hiTotal * R.ltRatio));
+  }
+
+  /* 직원 1명당 사업주 부담률 */
+  function empRate(){
+    return R.npTotal / 2 + R.hiTotal / 2 + R.hiTotal / 2 * R.ltRatio + R.eiTotal / 2 + R.eiStab + R.acc;
+  }
+
+  function calc(o){
+    o = o || {};
+    var type = o.type === "general" ? "general" : "simple";
+    var sales = nonNeg(o.sales);
+    var purchases = nonNeg(o.purchases);
+    var elig = clamp(num(o.elig), 0, 100) / 100;
+    var svRate = industryRate(o.industry) / 100;
+    var employees = Math.max(0, Math.floor(num(o.employees)));
+    var wage = nonNeg(o.wage);
+    var other = nonNeg(o.other);
+    var deduction = nonNeg(o.deduction);
+
+    var salesY = sales * 12;
+    var purY = purchases * 12;
+    var otherY = other * 12;
+    var wageY = employees * wage * 12;
+    var erate = empRate();
+    var empIns = rnd(wageY * erate);
+
+    /* 공급대가 영업 현금유입 (기타 경비·직원 급여·직원 사업주 4대보험 차감 후, 부가세·소득세·대표 보험 차감 전) — 간이·일반 공통 현금흐름 기준 */
+    var cashIn = salesY - purY - otherY - wageY - empIns;
+    var income, vat, purElig = 0, purNon = 0;
+    if (type === "simple"){
+      /* 간이: 수입금액·매입 필요경비 모두 공급대가 그대로 (부가세는 별도로 계산해 한 번만 차감) */
+      income = Math.max(0, cashIn);
+      vat = salesY < R.sexempt ? 0 : Math.max(0, rnd(salesY * svRate * R.vat - purY * elig * R.sbuy));
+    } else {
+      /* 일반: 수입금액 = 공급대가 ÷ 1.1. 매입 필요경비 = 적격증빙 매입 공급가액(÷1.1) + 비적격 매입 공급대가
+         (매입세액공제를 못 받은 부가세는 비용). 사업소득금액은 이미 부가세가 빠진 공급가액 기준이라
+         순이익에서 부가세를 다시 빼지 않음(이중 차감 없음). */
+      purElig = purY * elig / 1.1;
+      purNon = purY * (1 - elig);
+      income = Math.max(0, salesY / 1.1 - purElig - purNon - otherY - wageY - empIns);
+      vat = Math.max(0, rnd(salesY / 1.1 * R.vat - purElig * R.vat));
+    }
+
+    var taxable = Math.max(0, income - deduction);
+    var tax = rnd(taxMain(taxable) * (1 + R.local));
+    var owner = ownerIns(income);
+    var total = empIns + owner + vat + tax;
+    /* 예상 순이익(세후) = 공급대가 영업 현금유입 − 납부 부가세 − 종합소득세 − 4대보험 (간이·일반 공통 현금흐름 기준·손에 남는 돈) */
+    var net = cashIn - vat - tax - owner;
+
+    var reserveMonth = rnd((vat + tax) / 12);
+    var vatMonth = vat / 12;
+    var taxMonth = tax / 12;
+    var insMonth = (owner + empIns) / 12;
+
+    /* 신고·납부 일정 (2027년 ~ 2028년) */
+    var sched = [];
+    if (type === "simple"){
+      sched.push({ date: "2028-01-25", title: "2027년 1년분 부가가치세 확정신고", amount: vat,
+        note: salesY < R.sexempt ? "연 공급대가 4,800만 원 미만 — 납부 면제(신고는 필요)" : "간이과세 1년분 확정신고·납부" });
+      if (salesY >= R.sexempt){
+        sched.push({ date: "2027-07-26", title: "(참고) 세금계산서를 발급했다면 1~6월분 예정신고", amount: null,
+          note: "세금계산서를 발급하지 않은 신규 간이과세자는 7월 예정부과가 없습니다" });
+      }
+    } else {
+      var h1 = rnd(vat / 2);
+      var h2 = vat - h1;
+      var prepay = (h1 / 2 < 500000) ? 0 : rnd(h1 / 2);
+      sched.push({ date: "2027-07-26", title: "1기 부가가치세 확정신고 (1~6월분)", amount: h1,
+        note: "월평균 기준 1~6월분 단순 안분 · 7/25가 일요일이라 7/26" });
+      sched.push({ date: "2027-10-25", title: "2기 예정고지 (1기 납부세액의 1/2, 50만 원 미만 제외)", amount: prepay,
+        note: prepay ? "10월에 미리 내고 2028년 1월 확정신고에서 차감" : "고지세액 50만 원 미만 — 2028년 1월에 전액 신고·납부" });
+      sched.push({ date: "2028-01-25", title: "2기 부가가치세 확정신고 (7~12월분)", amount: Math.max(0, h2 - prepay),
+        note: "10월 예정고지 차감 후 잔액" });
+    }
+    sched.push({ date: "2028-05-31", title: "2027년 귀속 종합소득세 확정신고 — 첫 종합소득세", amount: tax,
+      note: "지방소득세 10% 포함 · 성실신고확인 대상은 2028-06-30" });
+    sched.push({ date: "매월 10일", title: employees > 0 ? "4대보험료 납부 · 직원 급여 지급 시 원천세 신고납부" : "4대보험료 납부 (지역가입자 본인 부담)",
+      amount: rnd((owner + empIns) / 12), note: "휴일이면 다음 날" });
+    if (employees > 0){
+      sched.push({ date: "채용 시", title: "4대보험 사업장 성립·직원 취득신고", amount: null,
+        note: "건강보험 취득일부터 14일 이내 · 국민연금·고용·산재는 사유 발생 달 다음 달 15일까지" });
+    }
+
+    var flags = {
+      notEligibleSimple: type === "simple" && salesY >= R.slimit,
+      exempt: type === "simple" && salesY < R.sexempt,
+      minWageShort: employees > 0 && wage < R.minWageMonth,
+      hasEmp: employees > 0,
+      retireYear: rnd(wageY * R.retire)
+    };
+
+    return {
+      type: type, salesY: salesY, purY: purY, otherY: otherY, wageY: wageY,
+      erate: erate, empIns: empIns, cashIn: cashIn, purElig: purElig, purNon: purNon,
+      income: income, taxable: taxable,
+      vat: vat, tax: tax, ownerIns: owner, total: total, net: net,
+      reserveMonth: reserveMonth, vatMonth: vatMonth, taxMonth: taxMonth, insMonth: insMonth,
+      schedule: sched, flags: flags
+    };
+  }
+
+  return {
+    R: R, BRACKETS: BRACKETS, INDUSTRY: INDUSTRY,
+    num: num, nonNeg: nonNeg, clamp: clamp, round: rnd,
+    taxMain: taxMain, ownerIns: ownerIns, empRate: empRate,
+    industryRate: industryRate, calc: calc
+  };
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var doc = document.documentElement;
+  var nf;
+  try { nf = new Intl.NumberFormat("ko-KR"); } catch(e){ nf = { format: function(n){ return String(n); } }; }
+  function el(id){ return document.getElementById(id); }
+  function won(v){
+    if (v == null || !isFinite(v)) return "—";
+    var r = Math.round(v);
+    return (r < 0 ? "-" : "") + nf.format(Math.abs(r)) + "원";
+  }
+  function numVal(id){ var n = el(id); return n ? StartupTax.num(n.value) : 0; }
+  function fmtDigits(input){
+    var raw = input.value.replace(/[^0-9]/g, "");
+    if (raw === ""){ input.value = ""; return; }
+    input.value = nf.format(Number(raw));
+  }
+
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem("st:" + k); } catch(e){ return null; } },
+    set: function(k, v){ try { window.localStorage.setItem("st:" + k, v); } catch(e){} },
+    del: function(k){ try { window.localStorage.removeItem("st:" + k); } catch(e){} }
+  };
+
+  var TYPE_NOTE = {
+    simple: "간이과세자는 공급대가(부가세 포함 매출)에 업종별 부가가치율과 10%를 곱해 계산합니다. 직전 연도 공급대가 1억 400만 원 미만 개인사업자가 대상이고, 4,800만 원 미만이면 납부가 면제됩니다(신고는 필요). 다만 전문직·도매업·부동산매매업 등 배제업종과 국세청장이 정하는 배제지역·규모(부동산임대업·과세유흥장소는 4,800만 원 기준)는 제외되며, 신규 사업자는 개업일부터 과세기간 종료일까지의 공급대가를 12개월로 환산한 금액이 연 1억 400만 원 미만이어야 합니다.",
+    general: "일반과세자는 공급대가(부가세 포함) 기준 매출세액 10%에서 적격증빙을 받은 매입의 매입세액만 빼고, 남는 금액이 마이너스면 환급받습니다. 소득세 계산에서는 매출·적격증빙 매입을 공급가액(÷1.1)으로, 적격증빙을 못 받은 매입은 공급대가 그대로를 필요경비로 봅니다(매입세액공제를 못 받은 부가세는 비용). 직전 연도 공급대가 1억 400만 원 이상이거나 법인이면 일반과세자입니다."
+  };
+  var curType = "simple";
+  var curEmp = "0";
+  var typeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-type]"));
+  var empBtns = Array.prototype.slice.call(document.querySelectorAll("[data-emp]"));
+
+  function setType(id){
+    if (!TYPE_NOTE[id]) id = "simple";
+    curType = id;
+    typeBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-type") === id ? "true" : "false"); });
+    el("typeNote").textContent = TYPE_NOTE[id];
+    recalc();
+  }
+  function setEmp(id){
+    curEmp = id === "1" ? "1" : "0";
+    empBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-emp") === curEmp ? "true" : "false"); });
+    el("empFields").style.display = curEmp === "1" ? "" : "none";
+    recalc();
+  }
+  typeBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); saveAll(); });
+  });
+  empBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setEmp(b.getAttribute("data-emp")); saveAll(); });
+  });
+
+  function onIndustry(){
+    var id = el("inIndustry").value;
+    el("industryHint").textContent = "부가가치율 " + StartupTax.industryRate(id) + "%";
+    recalc();
+  }
+  el("inIndustry").addEventListener("change", function(){ onIndustry(); saveAll(); });
+
+  function recalc(){
+    var employees = curEmp === "1" ? Math.max(0, Math.floor(numVal("inEmpCount"))) : 0;
+    var r = StartupTax.calc({
+      type: curType,
+      sales: numVal("inSales"),
+      purchases: numVal("inPurchases"),
+      elig: numVal("inElig"),
+      industry: el("inIndustry").value,
+      employees: employees,
+      wage: numVal("inWage"),
+      other: numVal("inOther"),
+      deduction: numVal("inDeduction")
+    });
+
+    el("outReserve").textContent = won(r.reserveMonth);
+    el("liveValue").textContent = won(r.reserveMonth);
+
+    el("outSales").textContent = won(r.salesY);
+    el("outPurch").textContent = won(r.purY);
+    el("outIncome").textContent = won(r.income);
+    el("outVat").textContent = won(r.vat);
+    el("outTax").textContent = won(r.tax);
+    el("outOwnerIns").textContent = won(r.ownerIns);
+    var outOwnerTag = el("ownerInsTag");
+    if (outOwnerTag){
+      outOwnerTag.textContent = r.flags.hasEmp
+        ? "사업장가입자(직원 1인 이상 · 대표자 월 사업소득 기준 추정, 실제 보수월액 신고액에 따라 변동): 국민연금·건강보험·장기요양"
+        : "지역가입자 추정: 국민연금·건강보험·장기요양";
+    }
+    el("outEmpIns").textContent = won(r.empIns);
+    el("empInsRow").style.display = r.flags.hasEmp ? "" : "none";
+    el("outTotal").textContent = won(r.total);
+    el("outNet").textContent = won(r.net);
+    if (r.net < 0){ el("netRow").classList.add("minus"); } else { el("netRow").classList.remove("minus"); }
+
+    el("outVatMonth").textContent = won(r.vatMonth);
+    el("outTaxMonth").textContent = won(r.taxMonth);
+    el("outInsMonth").textContent = won(r.insMonth);
+    el("outMonthReserve").textContent = won(r.reserveMonth + r.insMonth);
+    el("outRetireMonth").textContent = won(r.flags.retireYear / 12);
+    el("retireRow").style.display = r.flags.hasEmp ? "" : "none";
+
+    /* 신고 일정 */
+    var box = el("outSchedule");
+    while (box.firstChild) box.removeChild(box.firstChild);
+    r.schedule.forEach(function(s){
+      var li = document.createElement("li");
+      var d = document.createElement("span"); d.className = "d"; d.textContent = s.date;
+      var t = document.createElement("span"); t.className = "t"; t.textContent = s.title;
+      var a = document.createElement("span"); a.className = "a"; a.textContent = s.amount == null ? "—" : won(s.amount);
+      var n = document.createElement("span"); n.className = "n"; n.textContent = s.note || "";
+      li.appendChild(d); li.appendChild(t); li.appendChild(a); li.appendChild(n);
+      box.appendChild(li);
+    });
+
+    /* 최저임금 안내 */
+    var wn = el("wageNote");
+    if (r.flags.minWageShort){
+      wn.textContent = "⚠ 직원 급여가 2027년 최저임금 월 환산액 2,236,300원(시간급 10,700원 × 209시간) 미만입니다.";
+      wn.className = "wageNote bad";
+    } else {
+      wn.textContent = "2027년 최저임금 월 환산액 2,236,300원(시간급 10,700원 × 209시간) 이상이어야 합니다.";
+      wn.className = "wageNote";
+    }
+
+    /* 안내 문구 */
+    var pick = el("outPick");
+    var notice = el("outNotice");
+    var msgs = [];
+    var pickHtml;
+    if (curType === "simple" && r.flags.notEligibleSimple){
+      msgs.push("<b>⚠ 연 공급대가 " + won(r.salesY) + "은 간이과세 기준(직전 연도 1억 400만 원) 이상입니다.</b> 간이과세 대상이 아니므로 일반과세자로 바꿔 계산해 보세요. 아래 금액은 간이과세라고 가정한 참고값입니다.");
+      pickHtml = "이 조건은 <b>일반과세자</b> 구간입니다. 일반과세자로 바꿔 예상 부담을 확인하세요.";
+    } else if (curType === "simple" && r.flags.exempt){
+      msgs.push("연 공급대가 " + won(r.salesY) + "은 4,800만 원 미만이라 <b>간이과세 부가가치세 납부가 면제</b>됩니다. 신고 의무는 남아 있습니다.");
+      pickHtml = "간이과세 납부면제 구간입니다. 부가세는 0원이지만 2028년 1월 25일 확정신고는 해야 합니다.";
+    } else if (curType === "simple"){
+      pickHtml = "간이과세 가능 구간입니다. 세금계산서 발급·매입 증빙이 많다면 일반과세자가 유리할 수 있으니 유형을 바꿔 비교해 보세요.";
+    } else {
+      pickHtml = "일반과세 — 적격증빙 매입세액을 전액 공제하고, 매입세액이 더 크면 환급받을 수 있습니다. 세금계산서 발급 의무가 있습니다.";
+    }
+    if (r.flags.minWageShort){
+      msgs.push("⚠ 직원 급여가 2027년 최저임금 월 환산액(2,236,300원) 미만입니다.");
+    }
+    if (r.flags.hasEmp){
+      msgs.push("직원이 있으면 사업장 4대보험 성립·취득신고(건강보험 14일, 국민연금·고용·산재 다음 달 15일)와 매월 10일 원천세 신고가 필요합니다. 대표자 본인은 국민연금·건강보험·장기요양 3종(직원 1명 이상 사업장가입자 · 대표자 월 사업소득 기준 추정, 실제 보수월액 신고액에 따라 변동)이고, 직원에 대해서만 사업주가 고용·산재를 포함한 5종을 부담합니다.");
+    }
+    pick.innerHTML = pickHtml;
+    notice.innerHTML = msgs.join("<br>");
+    notice.className = "notice" + ((r.flags.notEligibleSimple || r.flags.exempt || r.flags.minWageShort) ? " warn" : "");
+
+    el("outFoot").textContent = "2027년 첫해 예상 부가세 " + won(r.vat) + " · 4대보험 " + won(r.ownerIns + r.empIns) +
+      " · 종합소득세 " + won(r.tax) + " — 매달 약 " + won(r.reserveMonth) + "을 세금 통장에 떼어 두세요(월 세금 적립 권장액 · 4대보험·퇴직적립 별도).";
+  }
+
+  /* ---------- 저장·초기화 ---------- */
+  var keeps = Array.prototype.slice.call(document.querySelectorAll("[data-keep]"));
+  var defaults = {};
+  keeps.forEach(function(node){
+    defaults[node.id] = node.value;
+  });
+  function saveAll(){
+    keeps.forEach(function(node){ store.set(node.id, node.value); });
+    store.set("type", curType);
+    store.set("emp", curEmp);
+  }
+  function onField(ev){
+    var t = ev.target;
+    if (!t || !t.id) return;
+    if (t.matches && t.matches("input[data-num]")) fmtDigits(t);
+    saveAll();
+    recalc();
+  }
+  document.addEventListener("input", onField, false);
+  document.addEventListener("change", onField, false);
+
+  keeps.forEach(function(node){
+    var saved = store.get(node.id);
+    if (saved === null) return;
+    node.value = saved;
+  });
+
+  el("resetBtn").addEventListener("click", function(){
+    keeps.forEach(function(node){
+      var d = defaults[node.id];
+      if (d === undefined) return;
+      node.value = d;
+      store.del(node.id);
+    });
+    store.del("type"); store.del("emp");
+    setType("simple");
+    setEmp("0");
+    el("inIndustry").value = "retail";
+    onIndustry();
+  });
+
+  /* ---------- CTA(스토어 링크) ---------- */
+  Array.prototype.slice.call(document.querySelectorAll("[data-cta]")).forEach(function(a){
+    a.addEventListener("click", function(e){
+      if (a.getAttribute("href") === "#") e.preventDefault();
+    });
+  });
+
+  /* ---------- 테마 ---------- */
+  var themeBtn = el("themeBtn"), themeIcon = el("themeIcon"), themeLabel = el("themeLabel");
+  var modes = ["auto", "light", "dark"];
+  var cur = store.get("theme") || "auto";
+  function applyTheme(m){
+    if (m === "auto"){ doc.removeAttribute("data-theme"); } else { doc.setAttribute("data-theme", m); }
+    themeIcon.textContent = m === "auto" ? "◐" : (m === "light" ? "☀" : "☾");
+    themeLabel.textContent = m === "auto" ? "자동" : (m === "light" ? "밝게" : "어둡게");
+    store.set("theme", m);
+    cur = m;
+  }
+  applyTheme(cur);
+  themeBtn.addEventListener("click", function(){
+    applyTheme(modes[(modes.indexOf(cur) + 1) % modes.length]);
+  });
+
+  /* ---------- init ---------- */
+  var savedType = store.get("type");
+  if (savedType && TYPE_NOTE[savedType]) curType = savedType;
+  var savedEmp = store.get("emp");
+  if (savedEmp === "1") curEmp = "1";
+  typeBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-type") === curType ? "true" : "false"); });
+  empBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-emp") === curEmp ? "true" : "false"); });
+  el("typeNote").textContent = TYPE_NOTE[curType];
+  el("empFields").style.display = curEmp === "1" ? "" : "none";
+  onIndustry();
+})();
+</script>
+</body>
+</html>
